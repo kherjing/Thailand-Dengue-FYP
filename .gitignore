@@ -1,0 +1,10 @@
+# Model experiments and historical datasets should not be automatically uploaded
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.env
+*.joblib
+*.sqlite3
+artifacts_fyp/
+# Exclude Selenium temporary outputs; only validated data/recent CSVs are committed
+scripts/ddc_selenium_output/
