@@ -1,93 +1,145 @@
+
 name: Thailand DDC Weekly Dengue Collector
 
 on:
   schedule:
+    # Every Saturday at 8:00 PM Malaysia time
     - cron: "0 20 * * 6"
       timezone: "Asia/Kuala_Lumpur"
+
+  # Allows manual testing from GitHub Actions
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Prevent overlapping collection runs
 concurrency:
-  group: thailand-ddc-collection
+  group: thailand-ddc-weekly
   cancel-in-progress: false
 
 jobs:
   collect:
+    name: Collect Thailand Dengue Data
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 40
+
     steps:
-      - name: Checkout project with past collected data
+
+      # =========================================
+      # STEP 1 - Checkout repository
+      # =========================================
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: true
 
-      - name: Install Python
+      # =========================================
+      # STEP 2 - Set up Python
+      # =========================================
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      # =========================================
+      # STEP 3 - Install Selenium
+      # =========================================
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "selenium>=4.25,<5"
 
-      - name: Set up compatible Chrome and ChromeDriver
+      # =========================================
+      # STEP 4 - Install compatible Chrome
+      # =========================================
+      - name: Set up Chrome and ChromeDriver
         id: chrome
         uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: stable
           install-chromedriver: true
+          install-dependencies: true
 
-      - name: Verify browser and driver versions
+      # =========================================
+      # STEP 5 - Verify versions
+      # =========================================
+      - name: Verify Chrome and ChromeDriver
         run: |
           "${{ steps.chrome.outputs.chrome-path }}" --version
           "${{ steps.chrome.outputs.chromedriver-path }}" --version
 
+      # =========================================
+      # STEP 6 - Verify Python installation
+      # =========================================
+      - name: Verify Selenium installation
+        run: |
+          python -c "import selenium; print('Selenium version:', selenium.__version__)"
+          python -m py_compile scripts/ddc_auto_collector.py
+          python -m py_compile scripts/validate_and_publish.py
+
+      # =========================================
+      # STEP 7 - Create required directories
+      # =========================================
+      - name: Prepare output directories
+        run: |
+          mkdir -p scripts/ddc_selenium_output/downloads
+          mkdir -p scripts/ddc_selenium_output/raw_summary
+          mkdir -p scripts/ddc_selenium_output/click_recordings
+          mkdir -p data/recent
+
+      # =========================================
+      # STEP 8 - Run automatic DDC collector
+      # =========================================
       - name: Run DDC collector
         env:
           CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
           CHROMEDRIVER_BINARY: ${{ steps.chrome.outputs.chromedriver-path }}
-        run: python -u scripts/ddc_auto_collector.py
-
-
-      - name: Install Selenium
-        run: python -m pip install "selenium>=4.20,<5"
-
-      - name: Restore cumulative master for the collector
-        shell: bash
+          PYTHONUNBUFFERED: "1"
         run: |
-          mkdir -p scripts/ddc_selenium_output
-          if [ -f data/recent/thailand_ddc_weekly_master.csv ]; then
-            cp data/recent/thailand_ddc_weekly_master.csv scripts/ddc_selenium_output/
-          fi
+          python -u scripts/ddc_auto_collector.py
 
-      - name: Collect current DDC report (all 13 regions)
-        run: python -u scripts/ddc_auto_collector.py
+      # =========================================
+      # STEP 9 - Check and publish extracted data
+      # =========================================
+      - name: Validate and publish DDC data
+        run: |
+          python -u scripts/validate_and_publish.py
 
-      - name: Validate and persist current and cumulative CSVs
-        run: python scripts/validate_and_publish.py
-
-      - name: Commit updated CSVs back to repository
-        shell: bash
+      # =========================================
+      # STEP 10 - Commit updated data
+      # =========================================
+      - name: Commit collected data to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/recent/
+
           if git diff --cached --quiet; then
-            echo "No new DDC report to commit."
+            echo "No new dengue data to commit."
           else
-            git commit -m "data: update DDC dengue reporting records"
+            git commit -m "Update Thailand DDC dengue data"
             git push
           fi
 
-      - name: Upload run artifacts and debug screenshots
+      # =========================================
+      # STEP 11 - Upload debugging files
+      # =========================================
+      - name: Upload collection logs and downloads
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ddc-run-${{ github.run_number }}
+          name: thailand-ddc-run-${{ github.run_number }}
           path: |
-            scripts/ddc_selenium_output/thailand_ddc_summary_*.csv
-            scripts/ddc_selenium_output/raw_summary/*.csv
-            scripts/ddc_selenium_output/click_recordings/*.json
-            scripts/ddc_selenium_output/debug_*.png
-            scripts/ddc_selenium_output/downloads/*.csv
+            scripts/ddc_selenium_output/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
+
+      # =========================================
+      # STEP 12 - Show completion status
+      # =========================================
+      - name: Collection completed
+        run: |
+          echo "Thailand DDC workflow completed."
+          echo "Check data/recent/ for validated CSV files."
