@@ -10,6 +10,9 @@ otherwise use the manual fallback to open the View Data popup.
 The script clicks the recorded Tableau controls and Summary Download, validates 2 CSV columns,
 and adds selected reporting-week dates. No missing counts are imputed.
 """
+import os
+from selenium.webdriver.chrome.service 
+import Service
 import csv
 import json
 import re
@@ -54,7 +57,19 @@ def driver_start():
         'download.directory_upgrade': True,
         'safebrowsing.enabled': True,
     })
-    d = webdriver.Chrome(options=opts)
+    d = chrome_binary = os.environ.get("CHROME_BINARY")
+       driver_binary = os.environ.get("CHROMEDRIVER_BINARY")
+
+       if chrome_binary:
+           opts.binary_location = chrome_binary
+       
+       if driver_binary:
+           d = webdriver.Chrome(
+               service=Service(executable_path=driver_binary),
+               options=opts
+           )
+       else:
+           d = webdriver.Chrome(options=opts)
     d.execute_cdp_cmd('Page.setDownloadBehavior',
                       {'behavior': 'allow', 'downloadPath': str(DOWNLOADS.resolve())})
     return d
