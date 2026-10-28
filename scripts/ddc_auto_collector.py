@@ -11,8 +11,7 @@ The script clicks the recorded Tableau controls and Summary Download, validates 
 and adds selected reporting-week dates. No missing counts are imputed.
 """
 import os
-from selenium.webdriver.chrome.service 
-import Service
+from selenium.webdriver.chrome.service import Service
 import csv
 import json
 import re
