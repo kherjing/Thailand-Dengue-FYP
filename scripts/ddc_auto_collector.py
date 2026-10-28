@@ -43,35 +43,45 @@ MONTHS = {'มกราคม': 1, 'กุมภาพันธ์': 2, 'มี�
           'กันยายน': 9, 'ตุลาคม': 10, 'พฤศจิกายน': 11, 'ธันวาคม': 12}
 
 
+
 def driver_start():
     opts = Options()
-    opts.add_argument('--headless=new')
-    opts.add_argument('--window-size=1920,1080')
-    opts.add_argument('--disable-gpu')
-    opts.add_argument('--no-first-run')
-    opts.add_argument('--force-device-scale-factor=1')
-    opts.add_experimental_option('prefs', {
-        'download.default_directory': str(DOWNLOADS.resolve()),
-        'download.prompt_for_download': False,
-        'download.directory_upgrade': True,
-        'safebrowsing.enabled': True,
-    })
-    d = chrome_binary = os.environ.get("CHROME_BINARY")
-       driver_binary = os.environ.get("CHROMEDRIVER_BINARY")
 
-       if chrome_binary:
-           opts.binary_location = chrome_binary
-       
-       if driver_binary:
-           d = webdriver.Chrome(
-               service=Service(executable_path=driver_binary),
-               options=opts
-           )
-       else:
-           d = webdriver.Chrome(options=opts)
-    d.execute_cdp_cmd('Page.setDownloadBehavior',
-                      {'behavior': 'allow', 'downloadPath': str(DOWNLOADS.resolve())})
-    return d
+    opts.add_argument("--headless=new")
+    opts.add_argument("--no-sandbox")
+    opts.add_argument("--disable-dev-shm-usage")
+    opts.add_argument("--window-size=1920,1080")
+    opts.add_argument("--force-device-scale-factor=1")
+
+    opts.add_experimental_option("prefs", {
+        "download.default_directory": str(DOWNLOADS.resolve()),
+        "download.prompt_for_download": False,
+        "download.directory_upgrade": True,
+        "safebrowsing.enabled": True,
+    })
+
+    chrome_binary = os.environ.get("CHROME_BINARY")
+    driver_binary = os.environ.get("CHROMEDRIVER_BINARY")
+
+    if chrome_binary:
+        opts.binary_location = chrome_binary
+
+    if driver_binary:
+        driver = webdriver.Chrome(
+            service=Service(executable_path=driver_binary),
+            options=opts
+        )
+    else:
+        driver = webdriver.Chrome(options=opts)
+
+    driver.execute_cdp_cmd(
+        "Page.setDownloadBehavior",
+        {
+            "behavior": "allow",
+            "downloadPath": str(DOWNLOADS.resolve())
+        }
+    )
+    return driver
 
 
 def filter_value(d, zone):
