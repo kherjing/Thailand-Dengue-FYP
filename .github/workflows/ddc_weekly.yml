@@ -28,11 +28,25 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install headless Chrome and its driver
-        uses: browser-actions/setup-chrome@v1
+
+      - name: Set up compatible Chrome and ChromeDriver
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: stable
           install-chromedriver: true
+
+      - name: Verify browser and driver versions
+        run: |
+          "${{ steps.chrome.outputs.chrome-path }}" --version
+          "${{ steps.chrome.outputs.chromedriver-path }}" --version
+
+      - name: Run DDC collector
+        env:
+          CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
+          CHROMEDRIVER_BINARY: ${{ steps.chrome.outputs.chromedriver-path }}
+        run: python -u scripts/ddc_auto_collector.py
+
 
       - name: Install Selenium
         run: python -m pip install "selenium>=4.20,<5"
