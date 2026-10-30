@@ -88,6 +88,13 @@ jobs:
           mkdir -p scripts/ddc_selenium_output/click_recordings
           mkdir -p data/recent
 
+      - name: Restore previous DDC master
+        run: |
+          if [ -f data/recent/thailand_ddc_weekly_master.csv ]; then
+            cp data/recent/thailand_ddc_weekly_master.csv \
+               scripts/ddc_selenium_output/thailand_ddc_weekly_master.csv
+          fi
+          
       # =========================================
       # STEP 8 - Run automatic DDC collector
       # =========================================
