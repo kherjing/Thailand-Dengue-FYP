@@ -1,107 +1,130 @@
-"""Validate the latest 13-region DDC extraction and preserve historical reporting weeks."""
+"""Validate newly collected DDC week and safely merge it with historical master.
+
+A run may collect Week 43 even when a provisional Week 44 exists in the master.
+The *current run* is identified from its weekly CSV, NOT max(master.week).
+"""
 from pathlib import Path
+from datetime import date, timedelta
 import csv
 import os
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'scripts' / 'ddc_selenium_output'
 DST = ROOT / 'data' / 'recent'
-DST.mkdir(parents=True, exist_ok=True)
 NAME = 'thailand_ddc_weekly_master.csv'
-FIELDS = ['year', 'week', 'week_start', 'week_end', 'health_region',
-          'province_th', 'dengue_cases', 'source_status']
+FIELDS = ['year','week','week_start','week_end','health_region','province_th','dengue_cases','source_status']
+PATTERN = re.compile(r'thailand_ddc_summary_(\d{4})_W(\d{2})\.csv$')
 
 
-def load_records(path):
-    if not path.exists():
+def read_records(p):
+    if not p.exists():
         return []
-    with path.open(encoding='utf-8-sig', newline='') as handle:
-        reader = csv.DictReader(handle)
+    with p.open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
         if not set(FIELDS).issubset(reader.fieldnames or []):
-            raise SystemExit(f'FAILED: Invalid columns in {path}')
+            raise SystemExit(f'FAILED: invalid CSV columns: {p}')
         return list(reader)
 
 
 def period(row):
-    return (int(row['year']), int(row['week']), row['week_start'], row['week_end'])
+    return (int(row['year']),int(row['week']),row['week_start'],row['week_end'])
 
 
-def check_records(rows, label):
-    seen = set()
-    dates = {}
-    for row in rows:
+def check_records(rows,label,require_complete=False):
+    if not rows:
+        raise SystemExit(f'FAILED: {label} is empty')
+    seen=set(); week_dates={}; region_counts={}
+    for r in rows:
         try:
-            year, week, start, end = period(row)
-            region = int(row['health_region'])
-            count = int(row['dengue_cases'])
+            y,w,start,end=period(r)
+            region=int(r['health_region']);count=int(r['dengue_cases'])
+            a=date.fromisoformat(start);b=date.fromisoformat(end)
         except (ValueError, TypeError, KeyError) as exc:
-            raise SystemExit(f'FAILED: invalid {label} record: {exc}') from exc
-        if not (1 <= week <= 53 and 1 <= region <= 13 and count >= 0 and row['province_th'].strip()):
-            raise SystemExit(f'FAILED: invalid {label} record values')
-        year_week = (year, week)
-        if year_week in dates and dates[year_week] != (start, end):
-            raise SystemExit(f'FAILED: conflicting dates for week {year_week} in {label}')
-        dates[year_week] = (start, end)
-        key = (year, week, region, row['province_th'].strip())
-        if key in seen:
-            raise SystemExit(f'FAILED: duplicate record {key} in {label}')
-        seen.add(key)
+            raise SystemExit(f'FAILED: invalid {label} record {r!r}: {exc}') from exc
+        if not (1<=w<=53 and 1<=region<=13 and count>=0 and r['province_th'].strip()):
+            raise SystemExit(f'FAILED: invalid {label} record values {r!r}')
+        if a.weekday()!=6 or b.weekday()!=5 or b-a != timedelta(days=6):
+            raise SystemExit(f'FAILED: invalid Sunday–Saturday week in {label}: {start} to {end}')
+        if y != a.year:
+            raise SystemExit(f'FAILED: year does not match week_start in {label}: {r!r}')
+        key=(y,w)
+        if key in week_dates and week_dates[key]!=(start,end):
+            raise SystemExit(f'FAILED: conflicting period dates {key} in {label}')
+        week_dates[key]=(start,end)
+        unique=(y,w,region,r['province_th'].strip())
+        if unique in seen:
+            raise SystemExit(f'FAILED: duplicate {label} province {unique}')
+        seen.add(unique)
+        region_counts[(key,region)]=region_counts.get((key,region),0)+1
+    if require_complete:
+        if len(week_dates)!=1:
+            raise SystemExit(f'FAILED: expected exactly one week in {label}')
+        wk=next(iter(week_dates))
+        if {reg for ((yrwk,reg),n) in region_counts.items() if yrwk==wk}!=set(range(1,14)):
+            raise SystemExit(f'FAILED: {label} does not contain all 13 regions')
+        for region in range(1,14):
+            n=region_counts.get((wk,region),0)
+            if not 1<=n<=5:
+                raise SystemExit(f'FAILED: region {region} has {n} rows in {label}')
 
 
-collected = load_records(SRC / NAME)
-if not collected:
-    raise SystemExit('FAILED: collector master missing or empty')
-check_records(collected, 'collector')
+def record_key(r):
+    return (int(r['year']),int(r['week']),int(r['health_region']),r['province_th'].strip())
 
-latest = max((period(row) for row in collected), key=lambda p: p[3])
-current = [row for row in collected if period(row) == latest]
-regions = {int(row['health_region']) for row in current}
-if regions != set(range(1, 14)):
-    raise SystemExit(f'FAILED: latest week missing regions: {sorted(set(range(1,14))-regions)}')
-for region in range(1, 14):
-    n = sum(int(row['health_region']) == region for row in current)
-    if not 1 <= n <= 5:
-        raise SystemExit(f'FAILED: region {region} contains {n} rows')
 
-weekly = SRC / f'thailand_ddc_summary_{latest[0]}_W{latest[1]:02d}.csv'
-if not weekly.is_file():
-    raise SystemExit(f'FAILED: missing weekly CSV: {weekly}')
-weekly_records = load_records(weekly)
-check_records(weekly_records, 'weekly')
-if len(weekly_records) != len(current) or {
-    (int(r['health_region']), r['province_th'], int(r['dengue_cases']))
-    for r in weekly_records
-} != {
-    (int(r['health_region']), r['province_th'], int(r['dengue_cases']))
-    for r in current
-}:
-    raise SystemExit('FAILED: weekly CSV does not match current collector period')
+def record_values(r):
+    return tuple(str(r.get(c,'')) for c in FIELDS)
 
-previous = load_records(DST / NAME)
-check_records(previous, 'published master')
 
-# Preserve every older week, replacing only the freshly verified week.
-current_year_week = latest[:2]
-retained = [row for row in previous if (int(row['year']), int(row['week'])) != current_year_week]
-# If the collector output also contains older periods, retain those if the published
-# master does not yet have them; published records take precedence for existing periods.
-published_periods = {(int(r['year']), int(r['week'])) for r in retained}
-collector_older = [r for r in collected if (int(r['year']), int(r['week'])) != current_year_week
-                   and (int(r['year']), int(r['week'])) not in published_periods]
-merged = retained + collector_older + current
-check_records(merged, 'merged master')
-merged.sort(key=lambda r: (int(r['year']), int(r['week']), int(r['health_region']), r['province_th']))
+def main():
+    collected=read_records(SRC / NAME)
+    check_records(collected,'collector master')
 
-path = DST / NAME
-tmp = path.with_suffix('.tmp')
-with tmp.open('w', encoding='utf-8-sig', newline='') as handle:
-    writer = csv.DictWriter(handle, fieldnames=FIELDS)
-    writer.writeheader()
-    writer.writerows([{key: row.get(key, '') for key in FIELDS} for row in merged])
-os.replace(tmp, path)
-shutil.copy2(weekly, DST / weekly.name)
-print(f'VALIDATED: {latest}; current week {len(current)} rows / 13 regions')
-print(f'PUBLISHED: {len(merged)} cumulative records across '
-      f'{len({(r["year"], r["week"]) for r in merged})} reporting weeks')
-print('Published files to', DST)
+    # This directory normally has ONE weekly CSV generated by this Actions run.
+    # Avoid using max(master) because an existing provisional future week may
+    # already be preserved in the restored master.
+    files=sorted(p for p in SRC.glob('thailand_ddc_summary_*_W*.csv') if PATTERN.fullmatch(p.name))
+    if len(files)!=1:
+        raise SystemExit(f'FAILED: expected exactly one newly generated weekly CSV, found {len(files)}: {[p.name for p in files]}')
+    weekly=files[0]
+    fresh=read_records(weekly)
+    check_records(fresh,'new weekly CSV',require_complete=True)
+    new_period=period(fresh[0])
+    filename=PATTERN.fullmatch(weekly.name)
+    if int(filename.group(1))!=new_period[0] or int(filename.group(2))!=new_period[1]:
+        raise SystemExit(f'FAILED: weekly filename does not match its reporting period: {weekly.name}, {new_period}')
+
+    relevant=[r for r in collected if period(r)[:2]==new_period[:2]]
+    check_records(relevant,'collector current week',require_complete=True)
+    if len(relevant)!=len(fresh) or {record_key(r):record_values(r) for r in relevant}!={record_key(r):record_values(r) for r in fresh}:
+        raise SystemExit('FAILED: new weekly CSV does not match collector master records')
+
+    historical=read_records(DST / NAME)
+    if historical:
+        check_records(historical,'published master')
+    # Preserve every previous period, including higher-numbered provisional weeks.
+    retained=[r for r in historical if period(r)[:2]!=new_period[:2]]
+    retained_keys={period(r)[:2] for r in retained}
+    # Recover older collector periods only if absent in published master.
+    recovered=[r for r in collected if period(r)[:2]!=new_period[:2] and period(r)[:2] not in retained_keys]
+    merged=retained+recovered+fresh
+    check_records(merged,'merged historical master')
+    merged.sort(key=lambda r:(r['week_start'],int(r['health_region']),r['province_th']))
+
+    DST.mkdir(parents=True,exist_ok=True)
+    output=DST / NAME
+    temp=output.with_suffix('.tmp')
+    with temp.open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=FIELDS)
+        w.writeheader();w.writerows([{c:r.get(c,'') for c in FIELDS} for r in merged])
+    os.replace(temp,output)
+    shutil.copy2(weekly,DST / weekly.name)
+    print(f'VALIDATED new collection: {new_period}, {len(fresh)} rows / 13 regions')
+    print(f'PUBLISHED cumulative master: {len(merged)} rows, {len({period(r)[:2] for r in merged})} weeks')
+    print('Old weeks (including any newer provisional week) preserved unless explicitly re-collected.')
+
+
+if __name__=='__main__':
+    main()
