@@ -139,43 +139,27 @@ def reporting_cutoff():
 
 
 def activate_custom_week_mode(d):
-    """Choose 'เลือกสัปดาห์เอง' in the left week-mode filter.
-
-    Locate its combobox relative to the already recorded history-week filter,
-    to avoid hardcoding a new Tableau tabZoneId. If the layout changes, fail
-    with a screenshot rather than silently collecting a wrong week.
-    """
-    history = WebDriverWait(d, 20).until(
-        lambda drv: next((x for x in drv.find_elements(
-            By.CSS_SELECTOR, '#tabZoneId7 [role="combobox"]') if x.is_displayed()), None))
-    hx = history.rect['x']
-    candidates = []
-    for el in d.find_elements(By.CSS_SELECTOR, '[role="combobox"]'):
-        try:
-            r = el.rect
-            if el.is_displayed() and r['x'] < hx - 25 and abs(r['y'] - history.rect['y']) < 75:
-                candidates.append(el)
-        except WebDriverException:
-            pass
-    if not candidates:
-        d.save_screenshot(str(ROOT / 'debug_week_mode_not_found.png'))
-        raise RuntimeError('Cannot find week selection mode combobox')
-    combo = max(candidates, key=lambda x:x.rect['x'])
-    combo.click()
-    time.sleep(.6)
-    matches = [el for el in d.find_elements(By.XPATH,
-        '//*[@role="listbox"]//*[normalize-space(text())="เลือกสัปดาห์เอง"]')
-        if el.is_displayed()]
-    if not matches:
-        d.save_screenshot(str(ROOT / 'debug_custom_week_option.png'))
-        raise RuntimeError('Cannot find custom week selection: เลือกสัปดาห์เอง')
-    matches.sort(key=lambda el:len(el.text))
+    """Open the recorded Tableau parameter control (role=button, NOT combobox)."""
+    control_css = '#tableau_base_widget_ParameterControl_0 [role="button"].tabComboBox'
+    control = WebDriverWait(d, 30).until(lambda drv: next(
+        (el for el in drv.find_elements(By.CSS_SELECTOR, control_css) if el.is_displayed()), None))
+    if 'เลือกสัปดาห์เอง' in (control.get_attribute('aria-label') or ''):
+        print('Custom week mode already selected')
+        return
+    control.click()
+    menu_xpath = ('//*[@role="menu" and @aria-label="เลือกช่วงสัปดาห์"]'
+                  '//*[@role="menuitem"][.//*[normalize-space(text())="เลือกสัปดาห์เอง"]]')
+    option = WebDriverWait(d, 15).until(lambda drv: next(
+        (el for el in drv.find_elements(By.XPATH, menu_xpath) if el.is_displayed()), None))
     try:
-        matches[0].click()
+        option.click()
     except WebDriverException:
-        d.execute_script('arguments[0].click()',matches[0])
+        d.execute_script('arguments[0].click()', option)
+    WebDriverWait(d, 20).until(lambda drv: any(
+        'เลือกสัปดาห์เอง' in (el.get_attribute('aria-label') or '')
+        for el in drv.find_elements(By.CSS_SELECTOR, control_css) if el.is_displayed()))
     time.sleep(1.5)
-    print('Week selection mode: เลือกสัปดาห์เอง')
+    print('Week selection mode verified: เลือกสัปดาห์เอง')
 
 
 def select_latest_completed_week(d):
@@ -201,11 +185,11 @@ def select_latest_completed_week(d):
     combo.click()
     time.sleep(1)
     found = []
-    for css in ('[role="listbox"] [role="option"]', '[role="listbox"] *', '[role="option"]'):
+    for css in ('[role="listbox"] [role="option"] a[title]',):
         for el in d.find_elements(By.CSS_SELECTOR, css):
             try:
                 if not el.is_displayed():continue
-                label = ' '.join(el.text.split())
+                label = ' '.join((el.get_attribute('title') or el.text).split())
                 if not re.match(r'^\d{1,2}\s*:', label):continue
                 week,start,end = parse_week(label)
                 found.append((end,start,week,label,el))
