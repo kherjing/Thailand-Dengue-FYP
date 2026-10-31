@@ -18,6 +18,7 @@ import re
 import shutil
 import time
 from datetime import date, timedelta, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from selenium import webdriver
 from selenium.common.exceptions import WebDriverException, TimeoutException, ElementClickInterceptedException
@@ -120,81 +121,124 @@ def parse_week(label):
 
 
 
-def select_latest_week(d):
-    """Choose newest parseable Tableau week, never export (All).
+def reporting_cutoff():
+    """The most recent Saturday whose full week has had Sunday morning to publish.
 
-    The dashboard may initially show (All), even though a week is required
-    to create honest province-by-week records.  Search visible dropdown
-    entries, not today's calendar week (which may not yet be published).
+    DDC daily updates are reportedly available the following morning. Use a
+    conservative 10:00 Thailand-time publication cutoff; schedule at 11:00.
+    This is a safeguard, NOT proof that DDC has finished publishing.
+    """
+    now = datetime.now(ZoneInfo('Asia/Bangkok'))
+    effective_day = now.date() if now.hour >= 10 else now.date() - timedelta(days=1)
+    # Last Saturday strictly before effective_day, i.e. only finished weeks.
+    days_since_saturday = (effective_day.weekday() - 5) % 7
+    if days_since_saturday == 0:
+        days_since_saturday = 7
+    cutoff = effective_day - timedelta(days=days_since_saturday)
+    return now, cutoff
+
+
+def activate_custom_week_mode(d):
+    """Choose 'เลือกสัปดาห์เอง' in the left week-mode filter.
+
+    Locate its combobox relative to the already recorded history-week filter,
+    to avoid hardcoding a new Tableau tabZoneId. If the layout changes, fail
+    with a screenshot rather than silently collecting a wrong week.
+    """
+    history = WebDriverWait(d, 20).until(
+        lambda drv: next((x for x in drv.find_elements(
+            By.CSS_SELECTOR, '#tabZoneId7 [role="combobox"]') if x.is_displayed()), None))
+    hx = history.rect['x']
+    candidates = []
+    for el in d.find_elements(By.CSS_SELECTOR, '[role="combobox"]'):
+        try:
+            r = el.rect
+            if el.is_displayed() and r['x'] < hx - 25 and abs(r['y'] - history.rect['y']) < 75:
+                candidates.append(el)
+        except WebDriverException:
+            pass
+    if not candidates:
+        d.save_screenshot(str(ROOT / 'debug_week_mode_not_found.png'))
+        raise RuntimeError('Cannot find week selection mode combobox')
+    combo = max(candidates, key=lambda x:x.rect['x'])
+    combo.click()
+    time.sleep(.6)
+    matches = [el for el in d.find_elements(By.XPATH,
+        '//*[@role="listbox"]//*[normalize-space(text())="เลือกสัปดาห์เอง"]')
+        if el.is_displayed()]
+    if not matches:
+        d.save_screenshot(str(ROOT / 'debug_custom_week_option.png'))
+        raise RuntimeError('Cannot find custom week selection: เลือกสัปดาห์เอง')
+    matches.sort(key=lambda el:len(el.text))
+    try:
+        matches[0].click()
+    except WebDriverException:
+        d.execute_script('arguments[0].click()',matches[0])
+    time.sleep(1.5)
+    print('Week selection mode: เลือกสัปดาห์เอง')
+
+
+def select_latest_completed_week(d):
+    """Always choose an explicitly listed, *completed* Tableau week.
+
+    Never trust the dashboard's default current week, even if parseable.
+    Optional DDC_TARGET_WEEK_END=YYYY-MM-DD is for controlled manual backfills.
     """
     zone = 'tabZoneId7'
-    selector = f'#{zone} [role="combobox"]'
+    now, cutoff = reporting_cutoff()
+    override = os.environ.get('DDC_TARGET_WEEK_END','').strip()
+    if override:
+        target = date.fromisoformat(override)
+        if target.weekday() != 5:
+            raise ValueError('DDC_TARGET_WEEK_END must be a Saturday')
+        if target > cutoff:
+            raise ValueError(f'Target {target} not safe to collect yet; cutoff {cutoff}')
+        cutoff = target
+    print(f'Thailand local time {now.isoformat()}, most recent allowed Saturday {cutoff}')
     combo = WebDriverWait(d, 15).until(
-        lambda drv: next((e for e in drv.find_elements(By.CSS_SELECTOR, selector)
-                          if e.is_displayed()), None)
-    )
+        lambda drv: next((e for e in drv.find_elements(
+            By.CSS_SELECTOR, f'#{zone} [role="combobox"]') if e.is_displayed()), None))
     combo.click()
     time.sleep(1)
-
-    def options_and_labels():
-        candidates = []
-        selectors = [
-            '[role="listbox"] [role="option"]',
-            '[role="listbox"] *',
-            '[role="option"]',
-        ]
-        for css in selectors:
-            for el in d.find_elements(By.CSS_SELECTOR, css):
-                try:
-                    if not el.is_displayed():
-                        continue
-                    label = ' '.join(el.text.split())
-                    if not label or not re.match(r'^\d{1,2}\s*:', label):
-                        continue
-                    try:
-                        week, start, end = parse_week(label)
-                    except ValueError:
-                        continue
-                    # The text leaf often has a more reliable hit target than
-                    # the entire listbox, so retain each matching element.
-                    candidates.append((end, start, week, label, el))
-                except WebDriverException:
-                    continue
-        return candidates
-
-    found = options_and_labels()
-    # Preserve what Tableau actually offered for debugging.
-    choices = [{'label': row[3], 'start': row[1].isoformat(),
-                'end': row[0].isoformat()} for row in found]
-    with (RECORDS / 'week_dropdown_options.json').open('w', encoding='utf-8') as f:
-        json.dump(choices, f, ensure_ascii=False, indent=2)
-    if not found:
-        raise RuntimeError('No valid reporting-week options are visible in the dropdown')
-
-    latest_end = max(row[0] for row in found)
-    latest = [row for row in found if row[0] == latest_end]
-    # Prefer the smallest clickable exact-text match to avoid clicking a wrapper
-    # that might cover multiple week options.
-    latest.sort(key=lambda row: len(row[4].text))
-    end, start, week, label, element = latest[0]
-    print(f'Latest offered Tableau week: {label!r} ({start} to {end})')
+    found = []
+    for css in ('[role="listbox"] [role="option"]', '[role="listbox"] *', '[role="option"]'):
+        for el in d.find_elements(By.CSS_SELECTOR, css):
+            try:
+                if not el.is_displayed():continue
+                label = ' '.join(el.text.split())
+                if not re.match(r'^\d{1,2}\s*:', label):continue
+                week,start,end = parse_week(label)
+                found.append((end,start,week,label,el))
+            except (ValueError,WebDriverException):
+                continue
+    choices = [{'label':r[3],'start':r[1].isoformat(),'end':r[0].isoformat()} for r in found]
+    (RECORDS / 'week_dropdown_options.json').write_text(
+        json.dumps(choices,ensure_ascii=False,indent=2),encoding='utf-8')
+    eligible=[r for r in found if (r[0] == cutoff if override else r[0] <= cutoff)]
+    if not eligible:
+        d.save_screenshot(str(ROOT / 'debug_no_completed_week.png'))
+        raise RuntimeError(f'No eligible completed week found through {cutoff}; check dashboard dropdown')
+    newest_end=max(r[0] for r in eligible)
+    chosen=[r for r in eligible if r[0]==newest_end]
+    chosen.sort(key=lambda r:len(r[4].text))
+    end,start,week,label,element=chosen[0]
+    print(f'Selecting DDC completed week {label!r}: {start} to {end}')
     try:
         element.click()
     except WebDriverException:
-        d.execute_script('arguments[0].click()', element)
-
-    def selected(drv):
-        try:
-            current = filter_value(drv, zone)
-            return parse_week(current) == (week, start, end)
-        except (ValueError, WebDriverException):
-            return False
-
-    WebDriverWait(d, 20).until(selected)
+        d.execute_script('arguments[0].click()',element)
+    WebDriverWait(d, 25).until(
+        lambda drv: safe_week_matches(drv,zone,week,start,end))
     time.sleep(2)
-    actual = filter_value(d, zone)
-    print('Verified automatic week selection:', actual)
-    return actual, week, start, end
+    return filter_value(d,zone),week,start,end
+
+
+def safe_week_matches(d,zone,week,start,end):
+    try:
+        return parse_week(filter_value(d,zone))==(week,start,end)
+    except (ValueError,WebDriverException):
+        return False
+
 
 def choose_region(d, number):
     target = f'เขตสุขภาพ{number}'
@@ -495,33 +539,27 @@ def choose_disease(d):
 
 
 def set_filters_automatically(d):
-    """Set both filters and write a non-interactive run manifest."""
-    initial_week = filter_value(d, 'tabZoneId7')
+    """Switch to custom period, select completed week, then disease."""
+    initial_week = filter_value(d,'tabZoneId7')
+    activate_custom_week_mode(d)
+    week_label,week,start,end=select_latest_completed_week(d)
     choose_disease(d)
-    current = filter_value(d, 'tabZoneId7')
-    try:
-        week, start, end = parse_week(current)
-        selection_method = 'dashboard_current_single_week'
-        week_label = current
-    except ValueError:
-        print('Week is not a single reporting period:', repr(current))
-        week_label, week, start, end = select_latest_week(d)
-        selection_method = 'latest_offered_week'
-
-    manifest = {
-        'run_at': datetime.now().isoformat(timespec='seconds'),
-        'headless': True, 'disease': filter_value(d, 'tabZoneId30'),
-        'initial_week_label': initial_week, 'selected_week_label': week_label,
-        'week_selection_method': selection_method,
-        'year': start.year, 'week': week,
-        'week_start': start.isoformat(), 'week_end': end.isoformat(),
-        'health_regions_requested': REGIONS,
+    if not safe_week_matches(d,'tabZoneId7',week,start,end):
+        raise RuntimeError('Disease selection changed chosen reporting week')
+    now,_=reporting_cutoff()
+    manifest={
+        'run_at_thailand':now.isoformat(timespec='seconds'),
+        'headless':True,'disease':filter_value(d,'tabZoneId30'),
+        'initial_week_label':initial_week,'selected_week_label':week_label,
+        'week_selection_method':'custom_latest_completed_week',
+        'year':start.year,'week':week,
+        'week_start':start.isoformat(),'week_end':end.isoformat(),
+        'health_regions_requested':REGIONS,
     }
-    with (RECORDS / f'automatic_selection_{datetime.now():%Y%m%d_%H%M%S}.json').open(
-            'w', encoding='utf-8') as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
-    print('Auto-selected filters:', manifest)
-    return week, start, end
+    with (RECORDS / f'automatic_selection_{datetime.now():%Y%m%d_%H%M%S}.json').open('w',encoding='utf-8') as f:
+        json.dump(manifest,f,ensure_ascii=False,indent=2)
+    print('Auto-selected filters:',manifest)
+    return week,start,end
 
 
 def main():
