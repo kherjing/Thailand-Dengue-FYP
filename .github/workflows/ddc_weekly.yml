@@ -3,10 +3,9 @@ name: Thailand DDC Weekly Dengue Collector
 
 on:
   schedule:
-    # Sunday 11:00 AM Thailand / 12:00 PM Malaysia (04:00 UTC)
-    - cron: "0 4 * * 0"
+    - cron: "24 16 * * 0"
+      timezone: "Asia/Kuala_Lumpur"
 
-  # Allows manual testing from GitHub Actions
   workflow_dispatch:
 
 permissions:
