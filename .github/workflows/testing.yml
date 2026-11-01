@@ -1,22 +1,32 @@
 
-name: Test GitHub Scheduler
+name: Schedule DDC Workflow
 
 on:
   schedule:
     - cron: "*/5 * * * *"
-      timezone: "Asia/Kuala_Lumpur"
 
   workflow_dispatch:
+    inputs:
+      date:
+        description: "When to run the collector"
+        required: true
+        type: string
+        default: "in 10 minutes"
 
 permissions: {}
 
 jobs:
-  test:
+  schedule:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
-      - name: Confirm automatic trigger
-        run: |
-          echo "Event: ${{ github.event_name }}"
-          echo "Scheduled workflow triggered"
-          TZ=Asia/Kuala_Lumpur date
+      - name: Schedule DDC collection
+        uses: austenstone/schedule@v1.5
+        with:
+          github-token: ${{ secrets.TOKEN }}
+          workflow: "ddc_weekly.yml"
+          date: ${{ inputs.date }}
+          timezone: "Asia/Kuala_Lumpur"
+          ref: "main"
+          wait-ms: 45000
