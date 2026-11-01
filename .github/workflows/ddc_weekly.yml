@@ -2,10 +2,6 @@
 name: Thailand DDC Weekly Dengue Collector
 
 on:
-  schedule:
-    - cron: "24 16 * * 0"
-      timezone: "Asia/Kuala_Lumpur"
-
   workflow_dispatch:
 
 permissions:
