@@ -1,94 +1,23 @@
-
-name: Thailand DDC Weekly Dengue Collector
+name: DDC Scheduler Test
 
 on:
   schedule:
-    - cron: "58 9 * * 0"
+    - cron: "*/5 * * * *"
+
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-# Prevent overlapping collection runs
-concurrency:
-  group: thailand-ddc-weekly
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  collect:
-    name: Collect Thailand Dengue Data
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
 
     steps:
-
-      # =========================================
-      # STEP 1 - Checkout repository
-      # =========================================
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-
-      # =========================================
-      # STEP 2 - Set up Python
-      # =========================================
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      # =========================================
-      # STEP 3 - Install Selenium
-      # =========================================
-      - name: Install Python dependencies
+      - name: Show trigger information
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install "selenium>=4.25,<5"
-
-      # =========================================
-      # STEP 4 - Install compatible Chrome
-      # =========================================
-      - name: Set up Chrome and ChromeDriver
-        id: chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-          install-chromedriver: true
-          install-dependencies: true
-
-      # =========================================
-      # STEP 5 - Verify versions
-      # =========================================
-      - name: Verify Chrome and ChromeDriver
-        run: |
-          "${{ steps.chrome.outputs.chrome-path }}" --version
-          "${{ steps.chrome.outputs.chromedriver-path }}" --version
-
-      # =========================================
-      # STEP 6 - Verify Python installation
-      # =========================================
-      - name: Verify Selenium installation
-        run: |
-          python -c "import selenium; print('Selenium version:', selenium.__version__)"
-          python -m py_compile scripts/ddc_auto_collector.py
-          python -m py_compile scripts/validate_and_publish.py
-
-      # =========================================
-      # STEP 7 - Create required directories
-      # =========================================
-      - name: Prepare output directories
-        run: |
-          mkdir -p scripts/ddc_selenium_output/downloads
-          mkdir -p scripts/ddc_selenium_output/raw_summary
-          mkdir -p scripts/ddc_selenium_output/click_recordings
-          mkdir -p data/recent
-
-      - name: Restore previous DDC master
-        run: |
-          if [ -f data/recent/thailand_ddc_weekly_master.csv ]; then
-            cp data/recent/thailand_ddc_weekly_master.csv \
-               scripts/ddc_selenium_output/thailand_ddc_weekly_master.csv
-          fi
-          
-      # =========================================
+          echo "Event: ${{ github.event_name }}"
+          echo "UTC:"
+          date -u
+          echo "Malaysia:"
+          TZ=Asia/Kuala_Lumpur date
