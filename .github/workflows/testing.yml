@@ -1,0 +1,22 @@
+
+name: Test GitHub Scheduler
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+      timezone: "Asia/Kuala_Lumpur"
+
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Confirm automatic trigger
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Scheduled workflow triggered"
+          TZ=Asia/Kuala_Lumpur date
