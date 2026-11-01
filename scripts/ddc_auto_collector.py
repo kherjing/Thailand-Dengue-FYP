@@ -1,15 +1,3 @@
-"""Thailand DDC Tableau Summary export collector (fully automatic headless Selenium).
-
-pip install selenium
-python ddc_selenium_summary_collector.py
-
-Automatically choose Dengue (combined), newest available reporting week and each Health Region.
-Runs in headless Chrome; does not require mouse, clicks or Enter.
-Open Top-5 worksheet -> Download -> Data (View Data) automatically when possible,
-otherwise use the manual fallback to open the View Data popup.
-The script clicks the recorded Tableau controls and Summary Download, validates 2 CSV columns,
-and adds selected reporting-week dates. No missing counts are imputed.
-"""
 import os
 from selenium.webdriver.chrome.service import Service
 import csv
@@ -86,8 +74,16 @@ def driver_start():
 
 
 def filter_value(d, zone):
-    el = d.find_element(By.CSS_SELECTOR, f'#{zone} .tabComboBoxName')
-    return el.text.strip()
+    """Read filter from a fresh DOM element; tolerate a short Tableau redraw."""
+    from selenium.common.exceptions import StaleElementReferenceException
+    last = None
+    for _ in range(5):
+        try:
+            return d.find_element(By.CSS_SELECTOR, f'#{zone} .tabComboBoxName').text.strip()
+        except (StaleElementReferenceException, WebDriverException) as exc:
+            last = exc
+            time.sleep(0.25)
+    raise last
 
 
 def parse_week(label):
@@ -278,21 +274,49 @@ def chart_provinces(d):
 
 
 def dismiss_overlay(d):
-    """Dismiss Tableau's glass overlay, if it remains after View Data closes."""
+    """Close transient Tableau overlay, re-locating elements after DOM redraws.
+
+    Tableau destroys/recreates popup elements after a Summary download. Never
+    retain an element across refresh or allow stale references to abort a
+    verified extraction unless the overlay remains genuinely blocking.
+    """
     selector = '[data-tb-test-id="Dialog-Provider-Dialog-Glass"]'
-    visible = lambda: [e for e in d.find_elements(By.CSS_SELECTOR, selector) if e.is_displayed()]
-    if not visible():
+
+    def overlays_present(driver):
+        # Fetch a FRESH element list on every poll. Stale elements mean a redraw,
+        # not necessarily an overlay that is still present.
+        from selenium.common.exceptions import StaleElementReferenceException
+        try:
+            return any(el.is_displayed() for el in driver.find_elements(By.CSS_SELECTOR, selector))
+        except StaleElementReferenceException:
+            return True  # retry on next poll
+
+    if not overlays_present(d):
         return
     ActionChains(d).send_keys(Keys.ESCAPE).perform()
-    time.sleep(.5)
-    if visible():
-        for glass in visible():
-            try:
-                glass.click()
-                break
-            except WebDriverException:
-                pass
-    WebDriverWait(d, 5).until(lambda drv: not visible())
+    try:
+        WebDriverWait(d, 4, poll_frequency=0.2).until(
+            lambda driver: not overlays_present(driver))
+        return
+    except TimeoutException:
+        pass
+    for _ in range(4):
+        try:
+            # Re-fetch from live DOM immediately before interacting.
+            live = [e for e in d.find_elements(By.CSS_SELECTOR, selector) if e.is_displayed()]
+            if not live:
+                return
+            live[0].click()
+        except WebDriverException:
+            pass  # DOM redraw: re-find, do not reuse the prior element
+        try:
+            WebDriverWait(d, 2, poll_frequency=0.2).until(
+                lambda driver: not overlays_present(driver))
+            return
+        except TimeoutException:
+            pass
+    if overlays_present(d):
+        raise RuntimeError('Tableau overlay remained visible after cleanup attempts')
 
 
 def _click_visible(d, selectors, timeout=4):
@@ -593,7 +617,10 @@ def main():
                 shutil.copy2(exported, ARCHIVE / f'{year}_W{week:02d}_region_{region:02d}.csv')
                 driver.close()
                 driver.switch_to.window(main_handle)
+                # Tableau may redraw the filter DOM when the View Data popup closes.
                 dismiss_overlay(driver)
+                WebDriverWait(driver, 15).until(
+                    lambda d: filter_value(d, 'tabZoneId31') == f'เขตสุขภาพ{region}')
                 if filter_value(driver, 'tabZoneId31') != f'เขตสุขภาพ{region}':
                     raise RuntimeError('Region filter changed during export.')
                 print('  Extracted:', [(r['province_th'], r['dengue_cases']) for r in rows])
