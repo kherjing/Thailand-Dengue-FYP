@@ -1,5 +1,5 @@
 
-name: Schedule DDC Workflow
+name: Schedule Thailand DDC Collector
 
 on:
   schedule:
@@ -8,21 +8,26 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "When to run the collector"
+        description: "When to run the DDC collector"
         required: true
         type: string
         default: "in 10 minutes"
 
 permissions: {}
 
+concurrency:
+  group: ddc-schedule-${{ github.event.inputs.date || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   schedule:
+    name: Schedule DDC Collection
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
     steps:
-      - name: Schedule DDC collection
-        uses: austenstone/schedule@v1.5
+      - name: Schedule DDC workflow
+        uses: austenstone/schedule@v1.3
         with:
           github-token: ${{ secrets.TOKEN }}
           workflow: "ddc_weekly.yml"
