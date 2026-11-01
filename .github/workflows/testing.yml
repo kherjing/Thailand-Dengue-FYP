@@ -3,9 +3,7 @@ name: Thailand DDC Weekly Dengue Collector
 
 on:
   schedule:
-    # TEST: Sunday 1 November 2026, 5:05 PM Malaysia (09:05 UTC)
-    # Cron repeats every Sunday until you restore the permanent schedule.
-    - cron: "5 9 * * 0"
+    - cron: "58 9 * * 0"
   workflow_dispatch:
 
 permissions:
