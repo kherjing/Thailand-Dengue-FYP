@@ -1,0 +1,183 @@
+"""One-week dengue forecast pipeline using staged writes and fail-closed publishing.
+
+Usage from repository root:
+ python scripts/run_weekly_pipeline.py --check-inputs
+ python scripts/run_weekly_pipeline.py
+
+Each script uses ROOT=parent(scripts), so we copy code and inputs into an
+ignored isolated directory and run everything there. On any error, original
+published CSV files are untouched. GitHub Actions commits all outputs together.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from datetime import date, timedelta
+
+ROOT=Path(__file__).resolve().parents[1]
+STAGE=ROOT/'.pipeline_staging'
+MASTER=ROOT/'data/recent/thailand_ddc_weekly_master.csv'
+NEEDED=[
+ 'data/recent/thailand_ddc_weekly_master.csv',
+ 'data/reference/thailand_provinces.csv',
+ 'data/thailand_dengue_nasa_features_FULL.csv',
+ 'models/imputation/selected_model.joblib',
+ 'artifacts_fyp/five_ml_model_training/selected_model.joblib',
+ 'artifacts_fyp/five_ml_model_training/selected_model_metadata.json',
+]
+COMMANDS=[
+ 'update_weather_for_ddc.py',
+ 'aggregate_weather_weekly.py',
+ 'merge_thailand_data.py',
+ 'validate_thailand_data.py',
+ 'estimate_missing_cases.py',
+ 'build_ml_features.py',
+ 'validate_ml_features.py',
+ 'predict_next_week.py',
+ 'validate_forecast.py',
+ 'classify_dengue_risk.py',
+ 'validate_dengue_risk.py',
+]
+OUTPUTS={
+ 'data/raw/thailand_weather_daily.csv',
+ 'data/interim/thailand_weather_weekly.csv',
+ 'data/processed/thailand_merged_raw.csv',
+ 'data/processed/thailand_cases_estimated.csv',
+ 'data/processed/thailand_ml_features.csv',
+ 'data/processed/thailand_next_week_forecast.csv',
+ 'data/processed/thailand_next_week_risk.csv',
+ 'data/processed/thailand_risk_thresholds.csv',
+ 'data/reports/validation_summary.json',
+ 'data/reports/health_region_week_coverage.csv',
+ 'data/reports/missing_province_weeks.csv',
+ 'data/reports/ml_feature_validation.json',
+ 'data/reports/thailand_forecast_validation.json',
+ 'data/reports/thailand_risk_validation.json',
+}
+
+def validate_master():
+    if not MASTER.exists(): raise FileNotFoundError(f'DDC master missing: {MASTER}')
+    with MASTER.open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
+    if not rows: raise ValueError('DDC master is empty')
+    groups={}; seen=set(); weeks={}
+    for row in rows:
+        y=int(row['year']); w=int(row['week']); region=int(row['health_region'])
+        begin=date.fromisoformat(row['week_start']); end=date.fromisoformat(row['week_end'])
+        if y != begin.year or not 1<=region<=13 or not 1<=w<=53 or int(row['dengue_cases'])<0:
+            raise ValueError(f'Invalid DDC row {row}')
+        jan1=date(y,1,1); first_saturday=jan1+timedelta(days=(5-jan1.weekday())%7)
+        if not ((w==1 and begin==jan1 and end==first_saturday) or
+                (w>1 and begin.weekday()==6 and end.weekday()==5 and (end-begin).days==6 and end.year==y)):
+            raise ValueError(f'Invalid DDC week {y} W{w}: {begin} to {end}')
+        key=(y,w,region,row['province_th'].strip())
+        if key in seen:raise ValueError(f'Duplicate DDC province-week: {key}')
+        seen.add(key)
+        groups.setdefault((y,w,region),0)
+        groups[(y,w,region)]+=1
+        dates=(begin,end)
+        if (y,w) in weeks and weeks[y,w]!=dates:raise ValueError(f'Conflicting dates for {y} W{w}')
+        weeks[y,w]=dates
+    # Each weekly Top-5 extract must contain all health regions.
+    for (y,w),(_,end) in weeks.items():
+        if any(not 1<=groups.get((y,w,r),0)<=5 for r in range(1,14)):
+            raise ValueError(f'Incomplete 13 health-region coverage for {y} W{w}')
+    ordered=sorted(weeks.values(), key=lambda x:x[0])
+    if len(ordered)<14:raise ValueError('At least 14 consecutive DDC weeks required for 12 lag history')
+    if any(ordered[i][1]+timedelta(days=1)!=ordered[i+1][0] for i in range(len(ordered)-1)):
+        raise ValueError('Gap between DDC reporting weeks; fix historical master first')
+    print(f'DDC MASTER OK: {len(weeks)} consecutive weeks, {len(rows)} observed reports; latest ending {ordered[-1][1]}')
+    return ordered[-1][1]
+
+def copy_file(src, dest):
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(src,dest)
+
+def prepare():
+    if STAGE.exists():shutil.rmtree(STAGE)
+    (STAGE/'scripts').mkdir(parents=True)
+    for src in (ROOT/'scripts').glob('*.py'):
+        copy_file(src,STAGE/'scripts'/src.name)
+    for item in NEEDED:
+        copy_file(ROOT/item,STAGE/item)
+    copy_file(MASTER,STAGE/'data/raw/thailand_ddc_weekly_master.csv')
+    # Reuse previous daily weather to reduce API calls and risk of rate limits.
+    daily=ROOT/'data/raw/thailand_weather_daily.csv'
+    if daily.is_file():copy_file(daily,STAGE/'data/raw/thailand_weather_daily.csv')
+
+def execute(script, args=()):
+    cmd=[sys.executable, '-u',str(STAGE/'scripts'/script),*args]
+    print('\n###',script,flush=True)
+    subprocess.run(cmd,cwd=STAGE,check=True)
+
+def validate_cross_files(expected_end):
+    import pandas as pd
+    merged=pd.read_csv(STAGE/'data/processed/thailand_merged_raw.csv')
+    est=pd.read_csv(STAGE/'data/processed/thailand_cases_estimated.csv')
+    forecast=pd.read_csv(STAGE/'data/processed/thailand_next_week_forecast.csv')
+    risk=pd.read_csv(STAGE/'data/processed/thailand_next_week_risk.csv')
+    week=str(expected_end)
+    if len(forecast)!=77 or len(risk)!=77 or len(set(forecast.province_id))!=77:
+        raise ValueError('Forecast or risk does not contain 77 unique provinces')
+    if merged['week_end'].max()!=week or est['week_end'].max()!=week:
+        raise ValueError('Processed data not based on latest published DDC reporting week')
+    start=(expected_end+timedelta(days=1)).isoformat()
+    if forecast.forecast_week_start.nunique()!=1 or forecast.forecast_week_start.iloc[0]!=start:
+        raise ValueError(f'Forecast date misaligned: expected {start}')
+    if risk.forecast_week_start.nunique()!=1 or risk.forecast_week_start.iloc[0]!=start:
+        raise ValueError('Risk forecast date not aligned')
+    for fname in ('ml_feature_validation.json','thailand_forecast_validation.json','thailand_risk_validation.json'):
+        report=json.loads((STAGE/'data/reports'/fname).read_text())
+        if not report.get('passed'):raise ValueError(f'Validation did not pass: {fname}')
+    print('END-TO-END VALIDATION PASSED:',start,'77 provinces')
+    return start
+
+def publish(start, end):
+    # Publication happens only after all stages pass. In GitHub Actions, git
+    # commits the updated files in a single transaction visible to readers.
+    for item in sorted(OUTPUTS):
+        src=STAGE/item
+        if not src.is_file():raise FileNotFoundError(f'Expected output not generated: {item}')
+    for item in sorted(OUTPUTS):
+        copy_file(STAGE/item,ROOT/item)
+    manifest={
+        'forecast_week_start':start,
+        'input_week_end':end.isoformat(),
+        'province_count':77,
+        'method':'XGBoost direct one-week-ahead',
+        'published_outputs':sorted(OUTPUTS),
+        'status':'validated',
+    }
+    p=ROOT/'data/processed/weekly_pipeline_manifest.json'
+    p.write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+    print('PUBLISHED validated outputs and manifest',p)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--check-inputs',action='store_true',help='Check artifact paths and DDC dates without network or inference')
+    ap.add_argument('--reuse-weather',action='store_true',help='Use existing daily weather, do not call Open-Meteo')
+    args=ap.parse_args()
+    for rel in NEEDED:
+        if not (ROOT/rel).is_file():raise FileNotFoundError(f'Missing required pipeline input: {rel}')
+    latest=validate_master()
+    if args.check_inputs:
+        print('PREFLIGHT PASS: required inputs present and DDC master valid')
+        return
+    prepare()
+    try:
+        for script in COMMANDS:
+            if args.reuse_weather and script=='update_weather_for_ddc.py':
+                if not (STAGE/'data/raw/thailand_weather_daily.csv').exists():
+                    raise FileNotFoundError('No cached weather found for --reuse-weather')
+                continue
+            execute(script,('estimate',) if script=='estimate_missing_cases.py' else ())
+        start=validate_cross_files(latest)
+        publish(start,latest)
+    finally:
+        if STAGE.exists():shutil.rmtree(STAGE)
+
+if __name__=='__main__':
+    main()

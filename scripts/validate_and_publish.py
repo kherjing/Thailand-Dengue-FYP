@@ -45,8 +45,15 @@ def check_records(rows,label,require_complete=False):
             raise SystemExit(f'FAILED: invalid {label} record {r!r}: {exc}') from exc
         if not (1<=w<=53 and 1<=region<=13 and count>=0 and r['province_th'].strip()):
             raise SystemExit(f'FAILED: invalid {label} record values {r!r}')
-        if a.weekday()!=6 or b.weekday()!=5 or b-a != timedelta(days=6):
-            raise SystemExit(f'FAILED: invalid Sunday–Saturday week in {label}: {start} to {end}')
+        # Thailand DDC Week 1 is Jan 1 through the first Saturday (often < 7 days).
+        jan1 = date(y, 1, 1)
+        first_saturday = jan1 + timedelta(days=(5 - jan1.weekday()) % 7)
+        valid_week1 = w == 1 and a == jan1 and b == first_saturday
+        valid_full_week = (a.weekday() == 6 and b.weekday() == 5
+                           and b - a == timedelta(days=6)
+                           and a.year == b.year)
+        if not (valid_week1 or (w > 1 and valid_full_week)):
+            raise SystemExit(f'FAILED: invalid DDC reporting week in {label}: {start} to {end}')
         if y != a.year:
             raise SystemExit(f'FAILED: year does not match week_start in {label}: {r!r}')
         key=(y,w)
