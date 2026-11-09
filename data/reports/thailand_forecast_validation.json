@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "Some input dengue cases were imputed, not observed"
+  ],
+  "forecast_rows": 77,
+  "forecast_week_start": "2026-11-01",
+  "predicted_case_total": 1023
+}
