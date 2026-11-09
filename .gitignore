@@ -1,10 +1,16 @@
-# Model experiments and historical datasets should not be automatically uploaded
+# Ignore unapproved model experiments; explicitly allow the two deployment models
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
 .env
-*.joblib
 *.sqlite3
-artifacts_fyp/
 # Exclude Selenium temporary outputs; only validated data/recent CSVs are committed
 scripts/ddc_selenium_output/
+
+# Pipeline scratch files (never publish incomplete runs)
+.pipeline_staging/
+
+# Prevent accidental commits of other model binaries
+*.joblib
+!models/imputation/selected_model.joblib
+!artifacts_fyp/five_ml_model_training/selected_model.joblib
