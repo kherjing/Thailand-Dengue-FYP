@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 
 ROOT=Path(__file__).resolve().parents[1]
 STAGE=ROOT/'.pipeline_staging'
@@ -59,16 +59,51 @@ OUTPUTS={
  'data/reports/thailand_risk_validation.json',
 }
 
-def parse_ddc_date(value):
-    """Accept ISO or Thailand day/month/year export dates; reject ambiguous formats."""
-    from datetime import datetime
-    value = str(value).strip()
-    for fmt in ('%Y-%m-%d', '%d/%m/%Y'):
+def expected_ddc_period(year, week):
+    """DDC reporting calendar: partial Week 1, then Sunday–Saturday weeks."""
+    jan1 = date(year, 1, 1)
+    first_saturday = jan1 + timedelta(days=(5 - jan1.weekday()) % 7)
+    if week == 1:
+        return jan1, first_saturday
+    begin = first_saturday + timedelta(days=1 + (week - 2) * 7)
+    if begin.year != year:
+        raise ValueError(f'Invalid week number {year} W{week}')
+    return begin, min(begin + timedelta(days=6), date(year, 12, 31))
+
+
+def parse_ddc_date(value, expected):
+    """Accept D/M/YYYY or ISO; correct ONLY an ISO month/day swap proven by year+week.
+
+    An ISO value such as 2026-03-01 for DDC W01 is the wrong rendering
+    of 3/1/2026.  Match against the calendar, never guess for other dates.
+    """
+    raw = str(value).strip()
+    formats = ('%d/%m/%Y', '%Y-%m-%d')
+    candidates = []
+    for fmt in formats:
         try:
-            return datetime.strptime(value, fmt).date()
+            parsed = datetime.strptime(raw, fmt).date()
         except ValueError:
-            pass
-    raise ValueError(f'Invalid DDC date {value!r}; expected YYYY-MM-DD or D/M/YYYY (day first)')
+            continue
+        candidates.append(parsed)
+        if fmt == '%Y-%m-%d':
+            try:
+                candidates.append(date(parsed.year, parsed.day, parsed.month))
+            except ValueError:
+                pass
+    if expected not in candidates:
+        raise ValueError(f'Invalid DDC date {raw!r}: expected {expected.isoformat()} '
+                         '(per year/week); check source dates')
+    return expected
+
+
+def canonical_ddc_period(row):
+    year, week = int(row['year']), int(row['week'])
+    if not 1 <= week <= 53:
+        raise ValueError(f'Invalid DDC week number {year} W{week}')
+    exp_start, exp_end = expected_ddc_period(year, week)
+    return (parse_ddc_date(row['week_start'], exp_start),
+            parse_ddc_date(row['week_end'], exp_end))
 
 
 def normalized_master_rows():
@@ -76,8 +111,9 @@ def normalized_master_rows():
     with MASTER.open(encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
     for row in rows:
-        row['week_start'] = parse_ddc_date(row['week_start']).isoformat()
-        row['week_end'] = parse_ddc_date(row['week_end']).isoformat()
+        begin, end = canonical_ddc_period(row)
+        row['week_start'] = begin.isoformat()
+        row['week_end'] = end.isoformat()
     return rows
 
 
@@ -88,12 +124,11 @@ def validate_master():
     groups={}; seen=set(); weeks={}
     for row in rows:
         y=int(row['year']); w=int(row['week']); region=int(row['health_region'])
-        begin=parse_ddc_date(row['week_start']); end=parse_ddc_date(row['week_end'])
+        begin,end=canonical_ddc_period(row)
         if y != begin.year or not 1<=region<=13 or not 1<=w<=53 or int(row['dengue_cases'])<0:
             raise ValueError(f'Invalid DDC row {row}')
         jan1=date(y,1,1); first_saturday=jan1+timedelta(days=(5-jan1.weekday())%7)
-        if not ((w==1 and begin==jan1 and end==first_saturday) or
-                (w>1 and begin.weekday()==6 and end.weekday()==5 and (end-begin).days==6 and end.year==y)):
+        if (begin, end) != expected_ddc_period(y, w):
             raise ValueError(f'Invalid DDC week {y} W{w}: {begin} to {end}')
         key=(y,w,region,row['province_th'].strip())
         if key in seen:raise ValueError(f'Duplicate DDC province-week: {key}')

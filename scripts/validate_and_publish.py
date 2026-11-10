@@ -28,20 +28,57 @@ def read_records(p):
         return list(reader)
 
 
-def parse_ddc_date(value):
-    value = str(value).strip()
-    for fmt in ('%Y-%m-%d', '%d/%m/%Y'):
+def expected_ddc_period(year, week):
+    """DDC reporting calendar: partial Week 1, then Sunday–Saturday weeks."""
+    jan1 = date(year, 1, 1)
+    first_saturday = jan1 + timedelta(days=(5 - jan1.weekday()) % 7)
+    if week == 1:
+        return jan1, first_saturday
+    begin = first_saturday + timedelta(days=1 + (week - 2) * 7)
+    if begin.year != year:
+        raise ValueError(f'Invalid week number {year} W{week}')
+    return begin, min(begin + timedelta(days=6), date(year, 12, 31))
+
+
+def parse_ddc_date(value, expected):
+    """Accept D/M/YYYY or ISO; correct ONLY an ISO month/day swap proven by year+week.
+
+    An ISO value such as 2026-03-01 for DDC W01 is the wrong rendering
+    of 3/1/2026.  Match against the calendar, never guess for other dates.
+    """
+    raw = str(value).strip()
+    formats = ('%d/%m/%Y', '%Y-%m-%d')
+    candidates = []
+    for fmt in formats:
         try:
-            return datetime.strptime(value, fmt).date()
+            parsed = datetime.strptime(raw, fmt).date()
         except ValueError:
-            pass
-    raise ValueError(f'Invalid date {value!r}: expected YYYY-MM-DD or D/M/YYYY (day first)')
+            continue
+        candidates.append(parsed)
+        if fmt == '%Y-%m-%d':
+            try:
+                candidates.append(date(parsed.year, parsed.day, parsed.month))
+            except ValueError:
+                pass
+    if expected not in candidates:
+        raise ValueError(f'Invalid DDC date {raw!r}: expected {expected.isoformat()} '
+                         '(per year/week); check source dates')
+    return expected
+
+
+def canonical_ddc_period(row):
+    year, week = int(row['year']), int(row['week'])
+    if not 1 <= week <= 53:
+        raise ValueError(f'Invalid DDC week number {year} W{week}')
+    exp_start, exp_end = expected_ddc_period(year, week)
+    return (parse_ddc_date(row['week_start'], exp_start),
+            parse_ddc_date(row['week_end'], exp_end))
 
 
 def period(row):
     return (int(row['year']), int(row['week']),
-            parse_ddc_date(row['week_start']).isoformat(),
-            parse_ddc_date(row['week_end']).isoformat())
+            canonical_ddc_period(row)[0].isoformat(),
+            canonical_ddc_period(row)[1].isoformat())
 
 
 def check_records(rows,label,require_complete=False):
@@ -52,7 +89,7 @@ def check_records(rows,label,require_complete=False):
         try:
             y,w,start,end=period(r)
             region=int(r['health_region']);count=int(r['dengue_cases'])
-            a=parse_ddc_date(start);b=parse_ddc_date(end)
+            a=date.fromisoformat(start);b=date.fromisoformat(end)
         except (ValueError, TypeError, KeyError) as exc:
             raise SystemExit(f'FAILED: invalid {label} record {r!r}: {exc}') from exc
         if not (1<=w<=53 and 1<=region<=13 and count>=0 and r['province_th'].strip()):
@@ -132,8 +169,9 @@ def main():
     check_records(merged,'merged historical master')
     # Standardize the published master to ISO after validation, for all readers.
     for r in merged:
-        r['week_start'] = parse_ddc_date(r['week_start']).isoformat()
-        r['week_end'] = parse_ddc_date(r['week_end']).isoformat()
+        a, b = canonical_ddc_period(r)
+        r['week_start'] = a.isoformat()
+        r['week_end'] = b.isoformat()
     merged.sort(key=lambda r:(r['week_start'],int(r['health_region']),r['province_th']))
 
     DST.mkdir(parents=True,exist_ok=True)
