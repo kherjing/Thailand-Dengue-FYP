@@ -1,6 +1,6 @@
 {
-  "forecast_week_start": "2026-11-01",
-  "input_week_end": "2026-10-31",
+  "forecast_week_start": "2026-11-08",
+  "input_week_end": "2026-11-07",
   "province_count": 77,
   "method": "XGBoost direct one-week-ahead",
   "published_outputs": [

@@ -4,10 +4,10 @@
   "warnings": [
     "Unlisted DDC provinces are unknown, not zero"
   ],
-  "weeks": 44,
-  "province_week_rows": 3388,
-  "observed_case_rows": 2594,
-  "unobserved_case_rows": 794,
-  "complete_weather_rows": 3388,
+  "weeks": 45,
+  "province_week_rows": 3465,
+  "observed_case_rows": 2653,
+  "unobserved_case_rows": 812,
+  "complete_weather_rows": 3465,
   "incomplete_weather_rows": 0
 }
