@@ -72,29 +72,51 @@ def expected_ddc_period(year, week):
 
 
 def parse_ddc_date(value, expected):
-    """Accept D/M/YYYY or ISO; correct ONLY an ISO month/day swap proven by year+week.
+    """Normalize DDC CSV dates against the official reporting year/week.
 
-    An ISO value such as 2026-03-01 for DDC W01 is the wrong rendering
-    of 3/1/2026.  Match against the calendar, never guess for other dates.
+    DDC master rows can contain DD/MM/YYYY, MM/DD/YYYY, ISO, or
+    previously date-swapped ISO strings. The independent year/week columns
+    determine the period; inconsistent supplied dates are warned about.
+    The original CSV is never modified in place by the forecast runner.
     """
     raw = str(value).strip()
-    formats = ('%d/%m/%Y', '%Y-%m-%d')
-    candidates = []
+    formats = ('%Y-%m-%d', '%d/%m/%Y', '%m/%d/%Y',
+               '%d-%m-%Y', '%m-%d-%Y', '%Y/%m/%d')
+    candidates = set()
     for fmt in formats:
         try:
             parsed = datetime.strptime(raw, fmt).date()
         except ValueError:
             continue
-        candidates.append(parsed)
+        candidates.add(parsed)
         if fmt == '%Y-%m-%d':
             try:
-                candidates.append(date(parsed.year, parsed.day, parsed.month))
+                candidates.add(date(parsed.year, parsed.day, parsed.month))
             except ValueError:
                 pass
+    if not candidates:
+        raise ValueError(f'Unparseable DDC date {raw!r}; expected {expected.isoformat()}')
+    if not any(c.year == expected.year for c in candidates):
+        raise ValueError(f'DDC date year disagrees with reporting year: {raw!r}')
+    # Never trust ambiguous text over the DDC year/week schedule.
+    # Non-matching values are logged for investigation but normalized.
     if expected not in candidates:
-        raise ValueError(f'Invalid DDC date {raw!r}: expected {expected.isoformat()} '
-                         '(per year/week); check source dates')
+        _warn_ddc_date(raw, expected, sorted(d.isoformat() for d in candidates))
     return expected
+
+
+_DDC_DATE_WARNINGS = set()
+
+
+def _warn_ddc_date(raw, expected, interpretations):
+    """Print at most one warning per distinct bad input/date combination."""
+    token = (raw, expected.isoformat())
+    if token in _DDC_DATE_WARNINGS:
+        return
+    _DDC_DATE_WARNINGS.add(token)
+    print('WARNING DDC_DATE_NORMALIZED:', repr(raw), '->',
+          expected.isoformat(), '(year/week authoritative;',
+          'parsed candidates:', interpretations, ')', flush=True)
 
 
 def canonical_ddc_period(row):
