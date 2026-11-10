@@ -4,7 +4,7 @@ A run may collect Week 43 even when a provisional Week 44 exists in the master.
 The *current run* is identified from its weekly CSV, NOT max(master.week).
 """
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 import csv
 import os
 import re
@@ -28,8 +28,20 @@ def read_records(p):
         return list(reader)
 
 
+def parse_ddc_date(value):
+    value = str(value).strip()
+    for fmt in ('%Y-%m-%d', '%d/%m/%Y'):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            pass
+    raise ValueError(f'Invalid date {value!r}: expected YYYY-MM-DD or D/M/YYYY (day first)')
+
+
 def period(row):
-    return (int(row['year']),int(row['week']),row['week_start'],row['week_end'])
+    return (int(row['year']), int(row['week']),
+            parse_ddc_date(row['week_start']).isoformat(),
+            parse_ddc_date(row['week_end']).isoformat())
 
 
 def check_records(rows,label,require_complete=False):
@@ -40,7 +52,7 @@ def check_records(rows,label,require_complete=False):
         try:
             y,w,start,end=period(r)
             region=int(r['health_region']);count=int(r['dengue_cases'])
-            a=date.fromisoformat(start);b=date.fromisoformat(end)
+            a=parse_ddc_date(start);b=parse_ddc_date(end)
         except (ValueError, TypeError, KeyError) as exc:
             raise SystemExit(f'FAILED: invalid {label} record {r!r}: {exc}') from exc
         if not (1<=w<=53 and 1<=region<=13 and count>=0 and r['province_th'].strip()):
@@ -57,9 +69,9 @@ def check_records(rows,label,require_complete=False):
         if y != a.year:
             raise SystemExit(f'FAILED: year does not match week_start in {label}: {r!r}')
         key=(y,w)
-        if key in week_dates and week_dates[key]!=(start,end):
+        if key in week_dates and week_dates[key]!=(a.isoformat(),b.isoformat()):
             raise SystemExit(f'FAILED: conflicting period dates {key} in {label}')
-        week_dates[key]=(start,end)
+        week_dates[key]=(a.isoformat(),b.isoformat())
         unique=(y,w,region,r['province_th'].strip())
         if unique in seen:
             raise SystemExit(f'FAILED: duplicate {label} province {unique}')
@@ -118,6 +130,10 @@ def main():
     recovered=[r for r in collected if period(r)[:2]!=new_period[:2] and period(r)[:2] not in retained_keys]
     merged=retained+recovered+fresh
     check_records(merged,'merged historical master')
+    # Standardize the published master to ISO after validation, for all readers.
+    for r in merged:
+        r['week_start'] = parse_ddc_date(r['week_start']).isoformat()
+        r['week_end'] = parse_ddc_date(r['week_end']).isoformat()
     merged.sort(key=lambda r:(r['week_start'],int(r['health_region']),r['province_th']))
 
     DST.mkdir(parents=True,exist_ok=True)
