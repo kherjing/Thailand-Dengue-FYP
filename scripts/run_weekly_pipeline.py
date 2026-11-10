@@ -59,6 +59,28 @@ OUTPUTS={
  'data/reports/thailand_risk_validation.json',
 }
 
+def parse_ddc_date(value):
+    """Accept ISO or Thailand day/month/year export dates; reject ambiguous formats."""
+    from datetime import datetime
+    value = str(value).strip()
+    for fmt in ('%Y-%m-%d', '%d/%m/%Y'):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            pass
+    raise ValueError(f'Invalid DDC date {value!r}; expected YYYY-MM-DD or D/M/YYYY (day first)')
+
+
+def normalized_master_rows():
+    """Validate the master, then output ISO dates for all downstream scripts."""
+    with MASTER.open(encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        row['week_start'] = parse_ddc_date(row['week_start']).isoformat()
+        row['week_end'] = parse_ddc_date(row['week_end']).isoformat()
+    return rows
+
+
 def validate_master():
     if not MASTER.exists(): raise FileNotFoundError(f'DDC master missing: {MASTER}')
     with MASTER.open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
@@ -66,7 +88,7 @@ def validate_master():
     groups={}; seen=set(); weeks={}
     for row in rows:
         y=int(row['year']); w=int(row['week']); region=int(row['health_region'])
-        begin=date.fromisoformat(row['week_start']); end=date.fromisoformat(row['week_end'])
+        begin=parse_ddc_date(row['week_start']); end=parse_ddc_date(row['week_end'])
         if y != begin.year or not 1<=region<=13 or not 1<=w<=53 or int(row['dengue_cases'])<0:
             raise ValueError(f'Invalid DDC row {row}')
         jan1=date(y,1,1); first_saturday=jan1+timedelta(days=(5-jan1.weekday())%7)
@@ -103,7 +125,14 @@ def prepare():
         copy_file(src,STAGE/'scripts'/src.name)
     for item in NEEDED:
         copy_file(ROOT/item,STAGE/item)
-    copy_file(MASTER,STAGE/'data/raw/thailand_ddc_weekly_master.csv')
+    # Downstream merge scripts expect sortable ISO dates; do not mutate source master.
+    staged_master = STAGE/'data/raw/thailand_ddc_weekly_master.csv'
+    staged_master.parent.mkdir(parents=True, exist_ok=True)
+    rows = normalized_master_rows()
+    with staged_master.open('w', encoding='utf-8-sig', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
     # Reuse previous daily weather to reduce API calls and risk of rate limits.
     daily=ROOT/'data/raw/thailand_weather_daily.csv'
     if daily.is_file():copy_file(daily,STAGE/'data/raw/thailand_weather_daily.csv')
