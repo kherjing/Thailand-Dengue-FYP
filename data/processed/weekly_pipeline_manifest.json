@@ -2,7 +2,7 @@
   "forecast_week_start": "2026-11-08",
   "input_week_end": "2026-11-07",
   "province_count": 77,
-  "method": "XGBoost direct one-week-ahead",
+  "method": "LightGBM direct one-week-ahead",
   "published_outputs": [
     "data/interim/thailand_weather_weekly.csv",
     "data/processed/thailand_cases_estimated.csv",
