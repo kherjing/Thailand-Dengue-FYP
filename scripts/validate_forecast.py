@@ -1,4 +1,4 @@
-"""Validate the province-level XGBoost forecast output before dashboard use."""
+"""Validate the province-level LightGBM forecast output before dashboard use."""
 import argparse
 import json
 from pathlib import Path
@@ -33,8 +33,8 @@ def main():
             errors.append('Duplicate forecast provinces')
         if df['province_en'].isna().any():
             errors.append('Missing province names')
-        if not df['model'].eq('XGBoost').all() or not df['feature_mode'].eq('dengue_weather').all():
-            errors.append('Forecast not labeled XGBoost + Weather')
+        if not df['model'].eq('LightGBM').all() or not df['feature_mode'].eq('dengue_weather').all():
+            errors.append('Forecast not labeled LightGBM + Weather')
         raw = pd.to_numeric(df['predicted_cases_raw'], errors='coerce').to_numpy(dtype=float)
         rounded = pd.to_numeric(df['predicted_cases'], errors='coerce').to_numpy(dtype=float)
         if not np.isfinite(raw).all() or not np.isfinite(rounded).all():

@@ -233,7 +233,7 @@ def publish(start, end):
         'forecast_week_start':start,
         'input_week_end':end.isoformat(),
         'province_count':77,
-        'method':'XGBoost direct one-week-ahead',
+        'method':'LightGBM direct one-week-ahead',
         'published_outputs':sorted(OUTPUTS),
         'status':'validated',
     }
@@ -248,6 +248,9 @@ def main():
     args=ap.parse_args()
     for rel in NEEDED:
         if not (ROOT/rel).is_file():raise FileNotFoundError(f'Missing required pipeline input: {rel}')
+    metadata=json.loads((ROOT/'artifacts_fyp/five_ml_model_training/selected_model_metadata.json').read_text(encoding='utf-8'))
+    if metadata.get('selected_model') != 'LightGBM' or metadata.get('mode') != 'dengue_weather':
+        raise ValueError('Please upload freshly trained LightGBM dengue_weather metadata and model before running forecast.')
     latest=validate_master()
     if args.check_inputs:
         print('PREFLIGHT PASS: required inputs present and DDC master valid')

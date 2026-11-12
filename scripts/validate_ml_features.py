@@ -1,4 +1,4 @@
-"""Validate current Thailand Phase 4 features against the saved Phase 5 XGBoost model.
+"""Validate current Thailand Phase 4 features against the saved Phase 5 LightGBM model.
 
 Run from FYP_Code: python scripts/validate_ml_features.py
 """
@@ -38,8 +38,8 @@ def inspect_features(df, metadata, model, expected_provinces=77):
         return [f'Missing required CSV columns: {missing}'], warnings, None
     if df.empty:
         return ['Phase 4 feature CSV is empty'], warnings, None
-    if metadata.get('selected_model') != 'XGBoost':
-        errors.append('Expected selected_model=XGBoost; check training metadata')
+    if metadata.get('selected_model') != 'LightGBM':
+        errors.append('Expected selected_model=LightGBM; check training metadata')
     if metadata.get('mode') != 'dengue_weather':
         errors.append('Expected mode=dengue_weather')
     meta_features = metadata.get('feature_columns')
@@ -56,8 +56,8 @@ def inspect_features(df, metadata, model, expected_provinces=77):
         errors.append('Saved model does not have predict()')
     elif not hasattr(model, 'named_steps') or 'prep' not in model.named_steps or 'regressor' not in model.named_steps:
         errors.append('Expected fitted Pipeline with prep and regressor steps')
-    elif type(model.named_steps['regressor']).__name__ != 'XGBRegressor':
-        errors.append('Saved model regressor is not an XGBRegressor')
+    elif type(model.named_steps['regressor']).__name__ != 'LGBMRegressor':
+        errors.append('Saved model regressor is not an LGBMRegressor')
 
     if df.duplicated(['province_id', 'week_start']).any():
         errors.append('Duplicate province-week rows in features CSV')
