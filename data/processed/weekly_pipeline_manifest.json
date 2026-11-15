@@ -1,6 +1,6 @@
 {
-  "forecast_week_start": "2026-11-08",
-  "input_week_end": "2026-11-07",
+  "forecast_week_start": "2026-11-15",
+  "input_week_end": "2026-11-14",
   "province_count": 77,
   "method": "LightGBM direct one-week-ahead",
   "published_outputs": [

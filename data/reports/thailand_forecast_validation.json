@@ -5,6 +5,6 @@
     "Some input dengue cases were imputed, not observed"
   ],
   "forecast_rows": 77,
-  "forecast_week_start": "2026-11-08",
-  "predicted_case_total": 1480
+  "forecast_week_start": "2026-11-15",
+  "predicted_case_total": 1363
 }

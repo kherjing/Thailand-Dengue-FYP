@@ -310,6 +310,13 @@ TH01,Chiang Rai,2026-11-04,26.0,22.7,30.5,83,61,94,2.0,open_meteo_ecmwf_ifs
 TH01,Chiang Rai,2026-11-05,26.3,21.7,31.4,80,52,97,0.1,open_meteo_ecmwf_ifs
 TH01,Chiang Rai,2026-11-06,25.6,22.3,31.3,83,56,96,21.9,open_meteo_ecmwf_ifs
 TH01,Chiang Rai,2026-11-07,23.2,21.8,26.7,92,75,97,15.7,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-08,23.5,20.6,27.9,87,65,97,6.6,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-09,22.5,20.3,27.8,89,60,99,12.1,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-10,20.6,18.5,22.8,75,63,91,1.0,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-11,17.6,17.0,18.6,89,76,94,26.9,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-12,19.2,17.2,21.7,89,74,97,2.4,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-13,20.7,16.9,24.7,82,61,95,19.3,open_meteo_ecmwf_ifs
+TH01,Chiang Rai,2026-11-14,20.5,14.7,26.0,84,66,98,0.0,open_meteo_ecmwf_ifs
 TH02,Chiang Mai,2026-01-01,22.1,16.1,30.7,75,48,94,0.0,open_meteo_era5
 TH02,Chiang Mai,2026-01-02,21.7,14.8,29.7,78,51,100,0.0,open_meteo_era5
 TH02,Chiang Mai,2026-01-03,21.6,15.5,28.6,78,51,99,0.0,open_meteo_era5
@@ -621,6 +628,13 @@ TH02,Chiang Mai,2026-11-04,28.4,24.1,33.7,73,43,92,1.6,open_meteo_ecmwf_ifs
 TH02,Chiang Mai,2026-11-05,27.8,24.1,32.8,77,50,94,8.3,open_meteo_ecmwf_ifs
 TH02,Chiang Mai,2026-11-06,26.3,24.0,31.6,85,56,96,7.0,open_meteo_ecmwf_ifs
 TH02,Chiang Mai,2026-11-07,24.3,22.6,27.2,89,73,98,23.2,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-08,24.3,22.1,28.3,89,69,97,5.7,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-09,24.9,20.8,29.0,81,61,94,6.1,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-10,22.9,20.7,27.5,84,58,96,7.4,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-11,19.7,18.6,21.0,88,78,97,19.5,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-12,21.2,18.5,23.6,81,71,96,0.1,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-13,23.5,20.3,28.0,76,57,92,0.3,open_meteo_ecmwf_ifs
+TH02,Chiang Mai,2026-11-14,23.5,18.9,28.3,77,58,95,0.0,open_meteo_ecmwf_ifs
 TH03,Nan,2026-01-01,22.4,16.6,31.8,78,45,97,0.0,open_meteo_era5
 TH03,Nan,2026-01-02,22.7,17.5,30.3,75,47,94,0.0,open_meteo_era5
 TH03,Nan,2026-01-03,22.0,16.1,30.0,75,45,95,0.0,open_meteo_era5
@@ -932,6 +946,13 @@ TH03,Nan,2026-11-04,26.9,22.5,32.3,83,54,100,0.9,open_meteo_ecmwf_ifs
 TH03,Nan,2026-11-05,27.1,22.5,32.2,82,54,100,1.4,open_meteo_ecmwf_ifs
 TH03,Nan,2026-11-06,25.9,22.9,30.4,88,63,99,15.8,open_meteo_ecmwf_ifs
 TH03,Nan,2026-11-07,23.9,22.7,26.2,92,78,100,22.6,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-08,25.1,22.5,29.4,85,63,94,0.4,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-09,25.6,21.8,31.5,82,47,98,1.1,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-10,22.7,18.8,27.2,78,55,100,1.5,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-11,20.0,18.5,22.3,80,69,97,9.4,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-12,20.8,17.9,24.5,87,69,98,11.9,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-13,22.3,19.4,26.9,83,61,96,0.2,open_meteo_ecmwf_ifs
+TH03,Nan,2026-11-14,22.6,17.3,28.0,81,53,98,0.0,open_meteo_ecmwf_ifs
 TH04,Phayao,2026-01-01,21.8,15.6,30.5,78,46,99,0.0,open_meteo_era5
 TH04,Phayao,2026-01-02,21.8,17.0,29.6,76,47,98,0.0,open_meteo_era5
 TH04,Phayao,2026-01-03,21.5,16.5,29.4,72,44,89,0.0,open_meteo_era5
@@ -1243,6 +1264,13 @@ TH04,Phayao,2026-11-04,26.7,23.6,30.6,86,61,100,2.8,open_meteo_ecmwf_ifs
 TH04,Phayao,2026-11-05,26.9,23.9,30.7,84,59,100,0.1,open_meteo_ecmwf_ifs
 TH04,Phayao,2026-11-06,25.9,23.5,29.2,86,65,98,14.7,open_meteo_ecmwf_ifs
 TH04,Phayao,2026-11-07,24.1,22.5,26.3,87,74,98,9.9,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-08,24.3,22.7,26.7,87,73,97,2.6,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-09,23.5,21.0,27.4,88,69,99,1.7,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-10,21.9,19.0,24.7,79,63,97,3.1,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-11,18.2,17.5,20.0,86,75,92,20.7,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-12,19.5,17.0,22.4,86,73,95,2.2,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-13,21.5,18.9,25.1,80,64,94,1.8,open_meteo_ecmwf_ifs
+TH04,Phayao,2026-11-14,22.0,18.2,25.5,82,66,99,0.0,open_meteo_ecmwf_ifs
 TH05,Phrae,2026-01-01,23.1,16.5,32.0,82,46,100,0.0,open_meteo_era5
 TH05,Phrae,2026-01-02,23.2,17.2,30.4,77,49,98,0.0,open_meteo_era5
 TH05,Phrae,2026-01-03,22.5,16.2,30.4,78,45,99,0.0,open_meteo_era5
@@ -1554,6 +1582,13 @@ TH05,Phrae,2026-11-04,28.9,24.9,33.2,73,50,93,0.0,open_meteo_ecmwf_ifs
 TH05,Phrae,2026-11-05,28.7,24.8,32.9,75,55,91,1.3,open_meteo_ecmwf_ifs
 TH05,Phrae,2026-11-06,27.3,24.3,31.8,82,59,95,19.5,open_meteo_ecmwf_ifs
 TH05,Phrae,2026-11-07,25.4,23.2,28.2,87,73,97,25.2,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-08,26.1,23.5,29.2,80,66,92,0.3,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-09,27.0,22.8,32.6,75,47,95,0.0,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-10,25.2,22.1,29.3,76,56,90,1.9,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-11,21.7,19.8,24.1,79,67,94,4.5,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-12,22.0,19.1,26.2,84,66,94,3.9,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-13,23.8,20.7,28.4,78,60,88,0.0,open_meteo_ecmwf_ifs
+TH05,Phrae,2026-11-14,24.4,19.4,30.2,75,51,93,0.0,open_meteo_ecmwf_ifs
 TH06,Mae Hong Son,2026-01-01,21.7,14.7,31.8,75,41,94,0.0,open_meteo_era5
 TH06,Mae Hong Son,2026-01-02,22.3,14.9,31.4,79,48,99,0.0,open_meteo_era5
 TH06,Mae Hong Son,2026-01-03,22.8,17.0,30.8,79,47,100,0.0,open_meteo_era5
@@ -1865,6 +1900,13 @@ TH06,Mae Hong Son,2026-11-04,27.4,23.5,34.8,84,46,99,3.5,open_meteo_ecmwf_ifs
 TH06,Mae Hong Son,2026-11-05,27.1,22.6,34.2,83,45,100,1.8,open_meteo_ecmwf_ifs
 TH06,Mae Hong Son,2026-11-06,26.2,23.7,33.6,89,49,100,8.0,open_meteo_ecmwf_ifs
 TH06,Mae Hong Son,2026-11-07,25.4,23.0,31.6,87,53,99,13.8,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-08,25.0,22.4,30.3,91,60,100,8.6,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-09,24.9,22.7,29.8,92,64,100,3.3,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-10,22.8,21.6,24.3,97,88,100,13.5,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-11,21.1,19.6,22.1,97,95,98,17.4,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-12,22.0,18.6,26.6,87,66,98,1.5,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-13,23.2,19.5,28.9,82,56,98,0.7,open_meteo_ecmwf_ifs
+TH06,Mae Hong Son,2026-11-14,24.0,18.9,29.7,80,52,96,0.0,open_meteo_ecmwf_ifs
 TH07,Lampang,2026-01-01,23.6,18.2,31.3,78,50,95,0.0,open_meteo_era5
 TH07,Lampang,2026-01-02,23.2,16.8,29.7,76,52,97,0.0,open_meteo_era5
 TH07,Lampang,2026-01-03,22.7,16.7,29.5,75,47,97,0.0,open_meteo_era5
@@ -2176,6 +2218,13 @@ TH07,Lampang,2026-11-04,27.8,23.5,32.9,79,52,99,0.4,open_meteo_ecmwf_ifs
 TH07,Lampang,2026-11-05,27.7,23.8,32.6,81,55,99,1.5,open_meteo_ecmwf_ifs
 TH07,Lampang,2026-11-06,26.8,23.4,31.8,85,59,100,14.2,open_meteo_ecmwf_ifs
 TH07,Lampang,2026-11-07,24.1,22.5,27.1,91,77,97,18.4,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-08,25.1,22.1,28.9,82,61,96,0.2,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-09,25.8,21.6,31.1,78,51,96,2.2,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-10,24.2,21.6,27.9,81,64,89,3.9,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-11,20.4,18.8,22.3,81,71,95,7.5,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-12,21.2,17.9,24.8,83,70,96,2.5,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-13,23.2,20.2,27.5,76,60,87,1.3,open_meteo_ecmwf_ifs
+TH07,Lampang,2026-11-14,23.7,18.7,29.0,78,54,94,0.0,open_meteo_ecmwf_ifs
 TH08,Lamphun,2026-01-01,22.8,17.2,30.8,76,47,94,0.0,open_meteo_era5
 TH08,Lamphun,2026-01-02,22.0,16.2,29.6,82,55,100,0.0,open_meteo_era5
 TH08,Lamphun,2026-01-03,21.6,15.4,29.0,81,53,100,0.0,open_meteo_era5
@@ -2487,6 +2536,13 @@ TH08,Lamphun,2026-11-04,27.6,23.7,33.0,80,51,97,0.2,open_meteo_ecmwf_ifs
 TH08,Lamphun,2026-11-05,27.4,23.5,32.7,82,55,99,4.6,open_meteo_ecmwf_ifs
 TH08,Lamphun,2026-11-06,26.6,23.8,32.2,85,58,97,2.6,open_meteo_ecmwf_ifs
 TH08,Lamphun,2026-11-07,24.8,22.7,28.1,88,71,98,15.7,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-08,24.3,22.0,28.9,90,67,100,7.8,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-09,25.2,21.8,29.7,84,65,100,5.3,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-10,23.8,21.2,28.6,84,56,97,9.5,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-11,20.5,19.4,21.9,86,73,95,19.5,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-12,21.5,18.9,23.9,83,71,97,0.1,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-13,23.8,20.9,27.8,75,60,85,0.1,open_meteo_ecmwf_ifs
+TH08,Lamphun,2026-11-14,23.5,18.9,28.6,81,57,96,0.0,open_meteo_ecmwf_ifs
 TH09,Tak,2026-01-01,24.0,17.9,32.0,78,51,98,0.0,open_meteo_era5
 TH09,Tak,2026-01-02,23.7,18.4,30.3,77,51,99,0.0,open_meteo_era5
 TH09,Tak,2026-01-03,23.0,16.9,29.7,74,48,100,0.0,open_meteo_era5
@@ -2798,6 +2854,13 @@ TH09,Tak,2026-11-04,28.9,24.9,33.4,73,51,91,0.1,open_meteo_ecmwf_ifs
 TH09,Tak,2026-11-05,28.8,24.8,33.5,74,52,92,0.0,open_meteo_ecmwf_ifs
 TH09,Tak,2026-11-06,27.6,24.9,31.2,82,65,94,1.8,open_meteo_ecmwf_ifs
 TH09,Tak,2026-11-07,25.1,22.9,27.8,88,75,97,22.5,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-08,25.5,23.4,28.7,89,75,96,3.3,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-09,25.6,22.5,30.9,88,61,96,11.2,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-10,25.3,22.4,28.8,84,61,100,7.4,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-11,23.8,21.3,26.6,79,62,96,4.0,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-12,23.4,20.1,27.0,82,64,94,2.2,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-13,24.9,22.5,28.5,81,65,92,0.8,open_meteo_ecmwf_ifs
+TH09,Tak,2026-11-14,25.3,21.1,29.4,79,62,91,0.0,open_meteo_ecmwf_ifs
 TH10,Phitsanulok,2026-01-01,24.1,17.3,32.0,75,46,99,0.0,open_meteo_era5
 TH10,Phitsanulok,2026-01-02,24.5,18.8,31.8,73,44,95,0.0,open_meteo_era5
 TH10,Phitsanulok,2026-01-03,24.3,18.2,30.9,71,45,93,0.0,open_meteo_era5
@@ -3109,6 +3172,13 @@ TH10,Phitsanulok,2026-11-04,29.3,25.0,34.5,77,53,96,2.0,open_meteo_ecmwf_ifs
 TH10,Phitsanulok,2026-11-05,29.0,25.5,33.9,76,56,93,1.1,open_meteo_ecmwf_ifs
 TH10,Phitsanulok,2026-11-06,27.8,25.2,32.2,82,63,98,3.4,open_meteo_ecmwf_ifs
 TH10,Phitsanulok,2026-11-07,26.1,23.5,30.0,87,64,98,17.1,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-08,26.2,23.7,30.7,87,65,96,5.4,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-09,27.5,23.8,32.8,82,49,99,0.1,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-10,27.0,23.8,30.9,77,50,100,0.0,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-11,24.6,21.2,28.4,76,58,94,14.8,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-12,24.5,20.8,28.5,80,61,94,0.5,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-13,26.3,23.6,30.6,75,57,89,0.5,open_meteo_ecmwf_ifs
+TH10,Phitsanulok,2026-11-14,26.6,22.8,31.5,74,55,87,0.2,open_meteo_ecmwf_ifs
 TH11,Phetchabun,2026-01-01,24.4,17.4,33.4,74,39,96,0.0,open_meteo_era5
 TH11,Phetchabun,2026-01-02,23.5,17.4,30.8,72,42,99,0.0,open_meteo_era5
 TH11,Phetchabun,2026-01-03,22.8,17.8,29.8,72,45,93,0.0,open_meteo_era5
@@ -3420,6 +3490,13 @@ TH11,Phetchabun,2026-11-04,29.0,24.6,34.0,67,46,91,1.2,open_meteo_ecmwf_ifs
 TH11,Phetchabun,2026-11-05,28.3,25.4,33.2,78,52,97,6.4,open_meteo_ecmwf_ifs
 TH11,Phetchabun,2026-11-06,27.5,24.6,31.9,80,61,97,7.0,open_meteo_ecmwf_ifs
 TH11,Phetchabun,2026-11-07,26.3,23.8,30.3,83,65,94,0.5,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-08,27.1,24.1,31.3,72,60,91,0.3,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-09,27.9,24.5,32.9,65,44,76,0.3,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-10,26.6,21.5,31.6,57,44,71,0.6,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-11,24.0,20.9,27.3,70,56,87,5.7,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-12,25.5,22.8,29.5,67,56,79,0.0,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-13,26.6,23.6,30.9,70,53,80,0.0,open_meteo_ecmwf_ifs
+TH11,Phetchabun,2026-11-14,27.3,23.9,32.1,73,52,89,0.0,open_meteo_ecmwf_ifs
 TH12,Sukhothai,2026-01-01,24.7,18.8,32.1,77,50,98,0.0,open_meteo_era5
 TH12,Sukhothai,2026-01-02,24.6,19.0,31.3,75,47,97,0.0,open_meteo_era5
 TH12,Sukhothai,2026-01-03,24.6,19.5,30.5,73,47,96,0.0,open_meteo_era5
@@ -3731,6 +3808,13 @@ TH12,Sukhothai,2026-11-04,29.5,25.7,34.0,75,49,99,1.5,open_meteo_ecmwf_ifs
 TH12,Sukhothai,2026-11-05,29.4,25.7,33.9,74,52,90,0.2,open_meteo_ecmwf_ifs
 TH12,Sukhothai,2026-11-06,28.1,25.5,31.8,81,60,97,2.2,open_meteo_ecmwf_ifs
 TH12,Sukhothai,2026-11-07,26.1,24.0,29.6,87,69,96,15.6,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-08,26.5,24.3,30.5,84,62,97,0.5,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-09,27.3,22.9,32.2,79,56,92,1.8,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-10,26.8,23.5,30.8,76,49,98,1.9,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-11,24.4,22.2,26.8,76,60,92,0.4,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-12,24.0,20.8,28.1,80,62,93,0.9,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-13,25.8,23.2,30.3,75,56,90,0.0,open_meteo_ecmwf_ifs
+TH12,Sukhothai,2026-11-14,26.2,22.3,30.8,74,56,88,0.0,open_meteo_ecmwf_ifs
 TH13,Uttaradit,2026-01-01,24.2,18.1,32.3,74,46,96,0.0,open_meteo_era5
 TH13,Uttaradit,2026-01-02,23.9,18.6,31.5,76,45,97,0.0,open_meteo_era5
 TH13,Uttaradit,2026-01-03,24.1,18.7,30.9,71,45,92,0.0,open_meteo_era5
@@ -4042,6 +4126,13 @@ TH13,Uttaradit,2026-11-04,30.2,25.5,35.6,72,46,97,0.2,open_meteo_ecmwf_ifs
 TH13,Uttaradit,2026-11-05,29.6,26.0,35.2,75,49,91,2.0,open_meteo_ecmwf_ifs
 TH13,Uttaradit,2026-11-06,28.6,25.0,33.1,79,51,95,11.4,open_meteo_ecmwf_ifs
 TH13,Uttaradit,2026-11-07,26.3,24.0,29.9,86,65,99,27.9,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-08,26.8,24.2,30.7,83,63,99,0.5,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-09,28.1,24.9,32.9,73,50,89,0.1,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-10,26.9,23.9,30.6,67,50,87,0.2,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-11,24.0,20.8,27.1,74,63,92,3.6,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-12,23.9,20.6,28.9,80,57,96,5.8,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-13,25.8,22.3,30.1,71,58,82,0.4,open_meteo_ecmwf_ifs
+TH13,Uttaradit,2026-11-14,26.3,22.2,31.3,72,55,89,0.0,open_meteo_ecmwf_ifs
 TH14,Kamphaeng Phet,2026-01-01,23.6,17.8,31.4,81,53,99,0.0,open_meteo_era5
 TH14,Kamphaeng Phet,2026-01-02,23.4,17.9,30.5,77,51,99,0.0,open_meteo_era5
 TH14,Kamphaeng Phet,2026-01-03,23.2,17.7,29.7,73,49,94,0.0,open_meteo_era5
@@ -4353,6 +4444,13 @@ TH14,Kamphaeng Phet,2026-11-04,28.9,24.9,33.1,75,53,95,0.2,open_meteo_ecmwf_ifs
 TH14,Kamphaeng Phet,2026-11-05,28.4,25.0,33.0,78,57,94,0.7,open_meteo_ecmwf_ifs
 TH14,Kamphaeng Phet,2026-11-06,27.1,24.9,30.8,85,65,98,6.0,open_meteo_ecmwf_ifs
 TH14,Kamphaeng Phet,2026-11-07,25.3,23.5,28.2,88,71,99,10.0,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-08,25.8,23.3,29.5,88,69,98,3.5,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-09,26.1,22.5,30.4,85,66,95,6.9,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-10,25.9,21.8,29.4,84,61,98,7.9,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-11,24.1,21.4,26.5,80,64,96,3.2,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-12,24.1,20.5,27.7,78,62,92,2.6,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-13,25.6,22.8,29.0,75,62,87,0.0,open_meteo_ecmwf_ifs
+TH14,Kamphaeng Phet,2026-11-14,26.0,22.9,30.0,76,58,89,0.0,open_meteo_ecmwf_ifs
 TH15,Chai Nat,2026-01-01,25.8,19.8,33.2,68,40,92,0.0,open_meteo_era5
 TH15,Chai Nat,2026-01-02,26.1,21.4,32.4,58,36,82,0.0,open_meteo_era5
 TH15,Chai Nat,2026-01-03,25.3,21.1,30.9,60,43,76,0.0,open_meteo_era5
@@ -4664,6 +4762,13 @@ TH15,Chai Nat,2026-11-04,28.9,25.1,33.9,76,48,94,0.5,open_meteo_ecmwf_ifs
 TH15,Chai Nat,2026-11-05,28.3,25.2,32.8,84,57,99,4.5,open_meteo_ecmwf_ifs
 TH15,Chai Nat,2026-11-06,27.4,24.2,31.9,83,56,97,12.2,open_meteo_ecmwf_ifs
 TH15,Chai Nat,2026-11-07,25.3,23.4,28.3,89,74,98,21.6,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-08,25.8,23.3,30.0,87,70,96,4.3,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-09,27.0,22.9,31.4,82,60,97,2.4,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-10,26.8,24.1,29.9,65,54,88,0.0,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-11,25.2,21.9,27.7,69,57,88,1.5,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-12,25.1,21.9,28.4,75,62,88,0.1,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-13,26.7,23.6,30.3,74,59,87,0.8,open_meteo_ecmwf_ifs
+TH15,Chai Nat,2026-11-14,27.3,23.9,31.4,74,57,87,0.5,open_meteo_ecmwf_ifs
 TH16,Nakhon Sawan,2026-01-01,24.9,19.0,32.7,72,42,93,0.0,open_meteo_era5
 TH16,Nakhon Sawan,2026-01-02,25.8,21.0,32.2,63,38,87,0.0,open_meteo_era5
 TH16,Nakhon Sawan,2026-01-03,25.1,20.5,30.7,62,44,77,0.0,open_meteo_era5
@@ -4975,6 +5080,13 @@ TH16,Nakhon Sawan,2026-11-04,29.5,25.8,34.0,76,51,94,0.0,open_meteo_ecmwf_ifs
 TH16,Nakhon Sawan,2026-11-05,28.9,25.6,33.5,82,56,97,1.7,open_meteo_ecmwf_ifs
 TH16,Nakhon Sawan,2026-11-06,27.4,24.4,31.8,84,65,95,16.4,open_meteo_ecmwf_ifs
 TH16,Nakhon Sawan,2026-11-07,25.6,23.6,28.4,89,73,97,31.4,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-08,26.2,23.6,31.1,87,66,97,1.0,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-09,27.8,23.5,32.6,76,51,98,2.0,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-10,27.5,24.8,31.3,64,48,88,0.0,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-11,25.0,21.9,28.7,72,55,89,3.7,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-12,25.2,22.3,29.0,75,59,85,0.0,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-13,26.8,23.8,30.5,74,58,88,0.7,open_meteo_ecmwf_ifs
+TH16,Nakhon Sawan,2026-11-14,27.2,23.6,31.5,74,56,87,0.5,open_meteo_ecmwf_ifs
 TH17,Phichit,2026-01-01,24.3,18.0,32.0,75,46,97,0.0,open_meteo_era5
 TH17,Phichit,2026-01-02,24.9,19.5,31.8,71,44,94,0.0,open_meteo_era5
 TH17,Phichit,2026-01-03,24.5,18.6,30.7,71,46,93,0.0,open_meteo_era5
@@ -5286,6 +5398,13 @@ TH17,Phichit,2026-11-04,29.1,24.8,33.8,75,49,99,0.5,open_meteo_ecmwf_ifs
 TH17,Phichit,2026-11-05,28.2,25.0,32.6,83,57,98,1.6,open_meteo_ecmwf_ifs
 TH17,Phichit,2026-11-06,27.1,24.8,31.6,85,64,94,4.9,open_meteo_ecmwf_ifs
 TH17,Phichit,2026-11-07,25.6,23.5,28.9,89,71,98,12.0,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-08,25.9,23.1,30.4,88,67,98,10.0,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-09,27.3,23.2,32.0,82,60,99,0.8,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-10,27.0,23.8,30.8,72,54,96,0.8,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-11,24.4,21.5,28.1,76,61,94,5.0,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-12,24.8,21.2,28.6,79,61,94,0.0,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-13,26.6,23.7,30.5,75,58,89,0.7,open_meteo_ecmwf_ifs
+TH17,Phichit,2026-11-14,27.0,23.2,31.5,74,57,84,0.6,open_meteo_ecmwf_ifs
 TH18,Uthai Thani,2026-01-01,25.2,19.5,32.8,74,44,95,0.0,open_meteo_era5
 TH18,Uthai Thani,2026-01-02,25.4,20.4,32.2,66,38,93,0.0,open_meteo_era5
 TH18,Uthai Thani,2026-01-03,24.9,20.2,30.6,65,45,81,0.0,open_meteo_era5
@@ -5597,6 +5716,13 @@ TH18,Uthai Thani,2026-11-04,28.9,25.0,33.8,76,49,96,0.5,open_meteo_ecmwf_ifs
 TH18,Uthai Thani,2026-11-05,28.2,25.2,32.9,84,58,98,0.6,open_meteo_ecmwf_ifs
 TH18,Uthai Thani,2026-11-06,27.3,24.0,31.5,85,60,97,20.7,open_meteo_ecmwf_ifs
 TH18,Uthai Thani,2026-11-07,25.6,23.5,28.7,88,71,98,19.4,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-08,26.1,23.3,30.8,85,63,92,3.0,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-09,27.0,22.9,32.0,80,58,97,14.8,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-10,27.1,24.5,30.3,64,52,94,0.0,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-11,25.3,21.4,28.0,68,55,91,3.0,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-12,25.3,22.2,28.6,74,60,86,0.0,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-13,26.9,23.8,30.5,73,57,86,0.8,open_meteo_ecmwf_ifs
+TH18,Uthai Thani,2026-11-14,27.5,23.8,31.9,73,54,86,0.5,open_meteo_ecmwf_ifs
 TH19,Nonthaburi,2026-01-01,26.3,20.9,32.0,71,47,95,0.0,open_meteo_era5
 TH19,Nonthaburi,2026-01-02,26.1,20.8,31.7,65,42,86,0.0,open_meteo_era5
 TH19,Nonthaburi,2026-01-03,25.4,20.6,30.2,64,47,79,0.0,open_meteo_era5
@@ -5908,6 +6034,13 @@ TH19,Nonthaburi,2026-11-04,29.4,26.7,32.8,72,58,88,5.1,open_meteo_ecmwf_ifs
 TH19,Nonthaburi,2026-11-05,29.0,25.5,33.7,74,52,93,10.2,open_meteo_ecmwf_ifs
 TH19,Nonthaburi,2026-11-06,28.7,25.9,33.5,75,51,93,5.7,open_meteo_ecmwf_ifs
 TH19,Nonthaburi,2026-11-07,26.6,24.5,31.6,88,64,98,7.4,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-08,27.2,23.3,31.8,82,58,97,1.7,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-09,27.6,24.6,32.6,82,55,97,3.0,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-10,27.6,24.8,30.9,74,55,96,0.3,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-11,25.8,22.5,29.4,70,54,92,0.7,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-12,26.7,23.8,30.7,70,57,79,0.0,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-13,27.4,24.2,31.7,74,56,84,3.8,open_meteo_ecmwf_ifs
+TH19,Nonthaburi,2026-11-14,28.4,25.0,32.4,76,53,95,0.7,open_meteo_ecmwf_ifs
 TH20,Nakhon Nayok,2026-01-01,25.5,19.3,32.6,72,48,91,0.0,open_meteo_era5
 TH20,Nakhon Nayok,2026-01-02,24.9,19.8,31.4,65,41,87,0.0,open_meteo_era5
 TH20,Nakhon Nayok,2026-01-03,24.1,19.7,30.1,71,48,88,0.0,open_meteo_era5
@@ -6219,6 +6352,13 @@ TH20,Nakhon Nayok,2026-11-04,27.8,24.9,33.8,82,50,97,1.6,open_meteo_ecmwf_ifs
 TH20,Nakhon Nayok,2026-11-05,28.1,24.1,33.5,77,52,99,1.5,open_meteo_ecmwf_ifs
 TH20,Nakhon Nayok,2026-11-06,27.3,24.2,32.0,85,63,96,8.3,open_meteo_ecmwf_ifs
 TH20,Nakhon Nayok,2026-11-07,26.8,24.6,32.6,88,61,100,6.3,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-08,27.3,23.1,33.0,82,52,98,2.8,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-09,27.6,22.8,33.8,81,49,100,0.4,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-10,27.9,25.2,32.3,63,48,81,0.0,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-11,26.4,22.6,30.0,64,55,79,0.0,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-12,27.5,24.2,32.2,69,48,89,0.0,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-13,27.0,23.3,31.9,80,55,94,1.1,open_meteo_ecmwf_ifs
+TH20,Nakhon Nayok,2026-11-14,28.1,24.7,33.9,82,52,96,3.5,open_meteo_ecmwf_ifs
 TH21,Pathum Thani,2026-01-01,26.1,20.3,32.2,71,46,95,0.0,open_meteo_era5
 TH21,Pathum Thani,2026-01-02,25.5,19.5,31.9,67,40,96,0.0,open_meteo_era5
 TH21,Pathum Thani,2026-01-03,25.0,20.1,30.4,65,46,81,0.0,open_meteo_era5
@@ -6530,6 +6670,13 @@ TH21,Pathum Thani,2026-11-04,28.0,25.8,31.5,83,67,96,8.3,open_meteo_ecmwf_ifs
 TH21,Pathum Thani,2026-11-05,28.1,24.8,31.7,83,64,98,0.4,open_meteo_ecmwf_ifs
 TH21,Pathum Thani,2026-11-06,27.5,24.7,31.5,85,68,96,6.5,open_meteo_ecmwf_ifs
 TH21,Pathum Thani,2026-11-07,26.2,24.4,30.9,90,71,98,11.4,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-08,27.0,23.2,31.8,84,64,97,0.7,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-09,27.7,24.6,32.4,82,56,97,1.7,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-10,27.2,24.0,30.6,74,57,98,0.2,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-11,25.8,22.1,29.2,68,57,90,2.8,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-12,26.6,24.1,30.3,70,59,79,0.0,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-13,27.1,24.3,31.2,77,62,89,1.1,open_meteo_ecmwf_ifs
+TH21,Pathum Thani,2026-11-14,28.0,24.7,31.5,79,61,95,1.4,open_meteo_ecmwf_ifs
 TH22,Phra Nakhon Si Ayutthaya,2026-01-01,26.5,20.8,32.6,66,43,91,0.0,open_meteo_era5
 TH22,Phra Nakhon Si Ayutthaya,2026-01-02,25.8,19.8,32.2,62,37,91,0.0,open_meteo_era5
 TH22,Phra Nakhon Si Ayutthaya,2026-01-03,25.5,20.9,30.8,62,44,79,0.0,open_meteo_era5
@@ -6841,6 +6988,13 @@ TH22,Phra Nakhon Si Ayutthaya,2026-11-04,28.5,25.7,33.8,78,50,92,1.5,open_meteo_
 TH22,Phra Nakhon Si Ayutthaya,2026-11-05,28.2,24.6,33.2,81,54,97,9.4,open_meteo_ecmwf_ifs
 TH22,Phra Nakhon Si Ayutthaya,2026-11-06,27.8,24.3,32.0,83,60,99,12.2,open_meteo_ecmwf_ifs
 TH22,Phra Nakhon Si Ayutthaya,2026-11-07,26.0,23.8,30.0,91,77,99,9.2,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-08,26.6,23.3,31.9,85,62,96,0.9,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-09,27.4,25.0,32.5,82,58,94,2.4,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-10,27.3,25.0,30.8,63,53,82,0.0,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-11,25.9,23.1,28.7,62,55,72,0.0,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-12,26.6,24.2,30.9,69,56,82,0.1,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-13,27.0,24.5,31.1,74,59,84,1.0,open_meteo_ecmwf_ifs
+TH22,Phra Nakhon Si Ayutthaya,2026-11-14,28.0,24.7,32.3,77,58,96,5.0,open_meteo_ecmwf_ifs
 TH23,Lopburi,2026-01-01,25.7,18.9,33.4,65,36,95,0.0,open_meteo_era5
 TH23,Lopburi,2026-01-02,26.6,22.3,32.4,52,33,69,0.0,open_meteo_era5
 TH23,Lopburi,2026-01-03,25.6,21.1,30.9,59,41,77,0.0,open_meteo_era5
@@ -7152,6 +7306,13 @@ TH23,Lopburi,2026-11-04,28.8,25.2,33.8,76,47,95,0.2,open_meteo_ecmwf_ifs
 TH23,Lopburi,2026-11-05,28.0,24.2,33.7,80,53,97,1.9,open_meteo_ecmwf_ifs
 TH23,Lopburi,2026-11-06,27.2,24.6,31.3,88,67,98,7.8,open_meteo_ecmwf_ifs
 TH23,Lopburi,2026-11-07,26.0,23.4,30.6,88,67,99,15.4,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-08,26.7,23.0,32.4,84,58,96,1.1,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-09,28.4,24.8,32.7,72,53,97,0.2,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-10,27.5,24.5,31.5,58,46,72,0.0,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-11,25.8,23.2,27.9,61,54,71,0.0,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-12,26.8,23.4,31.1,67,51,83,0.0,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-13,27.1,24.5,31.5,72,52,85,0.1,open_meteo_ecmwf_ifs
+TH23,Lopburi,2026-11-14,28.2,24.4,32.5,73,55,86,1.4,open_meteo_ecmwf_ifs
 TH24,Saraburi,2026-01-01,25.8,19.3,32.9,69,44,90,0.0,open_meteo_era5
 TH24,Saraburi,2026-01-02,25.7,20.7,32.1,59,35,81,0.0,open_meteo_era5
 TH24,Saraburi,2026-01-03,24.9,20.3,30.9,64,43,81,0.0,open_meteo_era5
@@ -7463,6 +7624,13 @@ TH24,Saraburi,2026-11-04,27.7,25.0,33.3,82,53,99,2.3,open_meteo_ecmwf_ifs
 TH24,Saraburi,2026-11-05,27.7,23.8,31.8,82,57,99,1.4,open_meteo_ecmwf_ifs
 TH24,Saraburi,2026-11-06,27.3,24.9,31.7,87,65,96,9.7,open_meteo_ecmwf_ifs
 TH24,Saraburi,2026-11-07,26.4,24.0,30.7,88,65,100,3.7,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-08,27.4,23.6,32.0,81,58,96,0.7,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-09,28.3,24.9,33.3,74,52,96,0.9,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-10,27.6,25.0,31.2,59,49,74,0.0,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-11,26.1,22.9,29.3,59,52,66,0.1,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-12,26.9,23.9,31.0,65,50,75,0.5,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-13,26.9,24.9,31.5,75,55,90,6.9,open_meteo_ecmwf_ifs
+TH24,Saraburi,2026-11-14,28.0,24.9,32.9,79,54,97,1.6,open_meteo_ecmwf_ifs
 TH25,Sing Buri,2026-01-01,26.0,19.4,33.3,66,37,93,0.0,open_meteo_era5
 TH25,Sing Buri,2026-01-02,26.2,22.3,32.4,56,34,73,0.0,open_meteo_era5
 TH25,Sing Buri,2026-01-03,25.3,21.2,31.0,60,41,77,0.0,open_meteo_era5
@@ -7774,6 +7942,13 @@ TH25,Sing Buri,2026-11-04,28.8,25.7,34.1,79,49,93,0.6,open_meteo_ecmwf_ifs
 TH25,Sing Buri,2026-11-05,28.2,24.5,32.9,83,60,99,2.0,open_meteo_ecmwf_ifs
 TH25,Sing Buri,2026-11-06,27.6,24.6,31.7,84,59,97,19.9,open_meteo_ecmwf_ifs
 TH25,Sing Buri,2026-11-07,25.8,23.4,29.4,89,71,97,16.0,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-08,26.3,23.1,31.4,86,66,96,2.1,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-09,27.5,24.0,32.5,81,58,97,0.2,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-10,27.2,24.5,30.6,62,51,79,0.0,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-11,25.5,23.0,27.5,64,56,77,0.0,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-12,26.2,23.0,30.5,73,55,86,0.0,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-13,27.0,23.7,31.1,76,56,89,0.0,open_meteo_ecmwf_ifs
+TH25,Sing Buri,2026-11-14,27.9,24.1,32.0,75,57,86,0.3,open_meteo_ecmwf_ifs
 TH26,Ang Thong,2026-01-01,26.2,20.3,33.2,66,40,89,0.0,open_meteo_era5
 TH26,Ang Thong,2026-01-02,26.4,21.2,32.6,54,34,76,0.0,open_meteo_era5
 TH26,Ang Thong,2026-01-03,25.9,21.4,31.1,58,42,76,0.0,open_meteo_era5
@@ -8085,6 +8260,13 @@ TH26,Ang Thong,2026-11-04,28.4,25.6,33.5,81,53,95,4.9,open_meteo_ecmwf_ifs
 TH26,Ang Thong,2026-11-05,28.0,24.7,32.5,84,60,98,2.3,open_meteo_ecmwf_ifs
 TH26,Ang Thong,2026-11-06,27.3,24.6,30.7,88,72,100,18.0,open_meteo_ecmwf_ifs
 TH26,Ang Thong,2026-11-07,26.0,23.5,30.9,90,74,99,10.6,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-08,26.3,23.1,31.5,87,63,96,2.3,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-09,26.9,24.5,32.5,84,57,97,4.8,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-10,27.2,24.8,30.5,63,51,80,0.0,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-11,25.7,23.3,28.0,63,57,71,0.0,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-12,26.4,23.3,30.2,72,55,86,0.0,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-13,27.0,24.1,31.1,75,54,87,0.4,open_meteo_ecmwf_ifs
+TH26,Ang Thong,2026-11-14,27.9,24.2,32.3,76,58,95,0.9,open_meteo_ecmwf_ifs
 TH27,Kanchanaburi,2026-01-01,25.6,19.8,32.3,71,48,93,0.0,open_meteo_era5
 TH27,Kanchanaburi,2026-01-02,25.7,20.8,32.0,64,39,89,0.0,open_meteo_era5
 TH27,Kanchanaburi,2026-01-03,25.0,20.2,30.1,63,50,76,0.0,open_meteo_era5
@@ -8396,6 +8578,13 @@ TH27,Kanchanaburi,2026-11-04,27.7,23.2,31.8,84,61,98,7.1,open_meteo_ecmwf_ifs
 TH27,Kanchanaburi,2026-11-05,27.3,25.0,31.2,90,71,100,4.1,open_meteo_ecmwf_ifs
 TH27,Kanchanaburi,2026-11-06,27.0,24.0,30.6,88,67,99,13.5,open_meteo_ecmwf_ifs
 TH27,Kanchanaburi,2026-11-07,25.5,23.2,30.3,91,71,99,10.6,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-08,25.8,22.9,29.7,86,69,96,5.5,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-09,25.8,22.9,30.4,86,66,94,5.9,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-10,26.2,24.0,29.1,73,60,92,0.5,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-11,25.1,22.6,27.3,68,62,73,0.0,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-12,25.2,22.7,28.4,74,65,80,0.0,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-13,26.0,23.7,29.4,76,65,81,0.8,open_meteo_ecmwf_ifs
+TH27,Kanchanaburi,2026-11-14,27.0,23.5,30.7,77,60,89,0.4,open_meteo_ecmwf_ifs
 TH28,Nakhon Pathom,2026-01-01,25.7,20.5,31.8,75,51,92,0.0,open_meteo_era5
 TH28,Nakhon Pathom,2026-01-02,25.8,20.8,31.8,70,42,94,0.0,open_meteo_era5
 TH28,Nakhon Pathom,2026-01-03,25.3,20.6,30.2,65,49,77,0.0,open_meteo_era5
@@ -8707,6 +8896,13 @@ TH28,Nakhon Pathom,2026-11-04,27.9,25.8,31.7,86,66,98,6.0,open_meteo_ecmwf_ifs
 TH28,Nakhon Pathom,2026-11-05,27.9,25.0,32.7,86,60,99,2.3,open_meteo_ecmwf_ifs
 TH28,Nakhon Pathom,2026-11-06,27.6,24.9,31.0,86,69,98,17.0,open_meteo_ecmwf_ifs
 TH28,Nakhon Pathom,2026-11-07,25.5,23.8,29.7,93,77,99,27.8,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-08,26.5,23.6,31.2,85,64,97,1.0,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-09,26.5,24.4,31.5,88,62,96,6.7,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-10,27.1,24.1,30.6,73,56,96,0.0,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-11,26.1,22.9,29.4,65,55,75,0.2,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-12,26.3,23.3,30.4,72,59,81,0.0,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-13,26.9,24.2,30.8,76,62,87,0.3,open_meteo_ecmwf_ifs
+TH28,Nakhon Pathom,2026-11-14,27.7,24.3,31.4,79,61,93,0.9,open_meteo_ecmwf_ifs
 TH29,Phetchaburi,2026-01-01,26.4,23.7,29.0,70,61,78,0.0,open_meteo_era5
 TH29,Phetchaburi,2026-01-02,26.8,24.3,29.4,63,48,78,0.0,open_meteo_era5
 TH29,Phetchaburi,2026-01-03,26.3,23.8,28.4,64,54,71,0.0,open_meteo_era5
@@ -9018,6 +9214,13 @@ TH29,Phetchaburi,2026-11-04,27.2,24.7,31.7,88,68,99,12.0,open_meteo_ecmwf_ifs
 TH29,Phetchaburi,2026-11-05,27.2,24.6,30.7,88,74,99,3.4,open_meteo_ecmwf_ifs
 TH29,Phetchaburi,2026-11-06,27.8,24.5,32.0,81,57,99,13.0,open_meteo_ecmwf_ifs
 TH29,Phetchaburi,2026-11-07,25.9,24.1,29.0,92,77,99,13.5,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-08,26.3,23.2,31.3,85,57,98,7.9,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-09,26.6,23.3,30.9,85,64,98,1.8,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-10,26.9,24.1,30.5,78,57,96,4.1,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-11,26.3,23.7,29.6,71,57,85,0.1,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-12,26.3,23.1,30.1,72,58,81,0.1,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-13,26.2,23.8,29.4,79,69,85,0.2,open_meteo_ecmwf_ifs
+TH29,Phetchaburi,2026-11-14,27.3,24.1,31.1,80,61,91,1.6,open_meteo_ecmwf_ifs
 TH30,Prachuap Khiri Khan,2026-01-01,26.4,21.1,32.0,76,50,93,0.0,open_meteo_era5
 TH30,Prachuap Khiri Khan,2026-01-02,25.9,20.6,31.8,71,47,96,0.0,open_meteo_era5
 TH30,Prachuap Khiri Khan,2026-01-03,25.5,20.6,30.7,70,54,85,0.0,open_meteo_era5
@@ -9329,6 +9532,13 @@ TH30,Prachuap Khiri Khan,2026-11-04,27.6,25.3,30.9,84,66,95,6.2,open_meteo_ecmwf
 TH30,Prachuap Khiri Khan,2026-11-05,27.2,25.3,29.9,87,76,95,5.7,open_meteo_ecmwf_ifs
 TH30,Prachuap Khiri Khan,2026-11-06,27.7,24.5,31.2,83,65,97,3.5,open_meteo_ecmwf_ifs
 TH30,Prachuap Khiri Khan,2026-11-07,26.3,24.3,28.1,87,80,95,12.9,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-08,27.0,24.0,30.1,81,67,94,1.4,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-09,27.5,24.7,30.3,78,64,91,2.0,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-10,27.1,24.1,30.4,78,60,91,9.3,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-11,26.9,24.6,29.1,73,65,86,0.9,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-12,26.4,22.9,29.5,75,65,86,2.9,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-13,25.6,24.4,27.2,86,79,91,12.2,open_meteo_ecmwf_ifs
+TH30,Prachuap Khiri Khan,2026-11-14,26.2,24.4,28.1,90,82,95,6.4,open_meteo_ecmwf_ifs
 TH31,Ratchaburi,2026-01-01,25.3,20.3,31.0,77,56,94,0.0,open_meteo_era5
 TH31,Ratchaburi,2026-01-02,25.4,21.1,30.9,74,48,95,0.0,open_meteo_era5
 TH31,Ratchaburi,2026-01-03,25.0,20.2,29.3,71,56,86,0.0,open_meteo_era5
@@ -9640,6 +9850,13 @@ TH31,Ratchaburi,2026-11-04,27.4,24.4,32.0,90,66,99,19.6,open_meteo_ecmwf_ifs
 TH31,Ratchaburi,2026-11-05,27.4,25.0,31.1,90,71,100,3.7,open_meteo_ecmwf_ifs
 TH31,Ratchaburi,2026-11-06,27.5,24.4,30.5,88,69,100,18.6,open_meteo_ecmwf_ifs
 TH31,Ratchaburi,2026-11-07,25.7,24.1,29.1,94,83,99,34.7,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-08,26.3,23.3,30.1,87,69,97,6.0,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-09,25.8,23.2,30.4,90,67,98,9.8,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-10,26.7,24.1,29.8,80,61,96,0.9,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-11,25.9,22.9,28.9,69,59,84,0.4,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-12,26.0,22.9,29.9,73,62,81,0.0,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-13,26.2,23.9,29.4,80,68,90,0.2,open_meteo_ecmwf_ifs
+TH31,Ratchaburi,2026-11-14,27.4,24.1,30.8,80,64,91,0.5,open_meteo_ecmwf_ifs
 TH32,Samut Sakhon,2026-01-01,26.2,23.5,29.2,73,62,80,0.0,open_meteo_era5
 TH32,Samut Sakhon,2026-01-02,26.5,23.1,30.2,65,45,82,0.0,open_meteo_era5
 TH32,Samut Sakhon,2026-01-03,26.0,22.5,29.1,62,50,72,0.0,open_meteo_era5
@@ -9951,6 +10168,13 @@ TH32,Samut Sakhon,2026-11-04,28.6,27.2,30.3,84,75,93,8.1,open_meteo_ecmwf_ifs
 TH32,Samut Sakhon,2026-11-05,28.9,25.9,32.0,79,61,97,1.5,open_meteo_ecmwf_ifs
 TH32,Samut Sakhon,2026-11-06,28.1,25.5,30.3,83,70,97,9.4,open_meteo_ecmwf_ifs
 TH32,Samut Sakhon,2026-11-07,26.5,24.6,28.9,90,77,97,6.8,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-08,27.1,23.9,31.1,82,62,95,3.6,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-09,27.2,24.3,31.8,85,60,96,2.5,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-10,27.8,25.8,31.1,72,54,95,0.0,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-11,26.4,23.7,29.5,69,56,80,0.1,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-12,26.7,23.6,30.5,71,61,80,0.0,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-13,27.4,24.4,30.6,74,61,83,0.0,open_meteo_ecmwf_ifs
+TH32,Samut Sakhon,2026-11-14,28.3,25.0,31.6,77,59,89,0.4,open_meteo_ecmwf_ifs
 TH33,Samut Songkhram,2026-01-01,25.5,20.7,30.9,77,56,92,0.0,open_meteo_era5
 TH33,Samut Songkhram,2026-01-02,25.7,21.4,31.0,73,46,94,0.0,open_meteo_era5
 TH33,Samut Songkhram,2026-01-03,25.5,20.8,29.5,67,52,80,0.0,open_meteo_era5
@@ -10262,6 +10486,13 @@ TH33,Samut Songkhram,2026-11-04,28.6,26.4,31.5,83,67,97,9.9,open_meteo_ecmwf_ifs
 TH33,Samut Songkhram,2026-11-05,28.5,25.7,32.1,83,60,99,1.6,open_meteo_ecmwf_ifs
 TH33,Samut Songkhram,2026-11-06,28.1,24.5,31.6,84,69,99,17.9,open_meteo_ecmwf_ifs
 TH33,Samut Songkhram,2026-11-07,26.5,24.2,28.8,90,72,99,12.0,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-08,27.0,23.5,31.6,83,57,98,1.4,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-09,26.8,23.9,31.6,84,58,97,2.4,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-10,27.7,25.3,31.4,72,52,92,0.6,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-11,26.7,24.0,30.4,66,53,82,0.0,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-12,26.7,23.5,30.9,70,57,81,0.0,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-13,26.9,24.4,30.6,76,62,86,0.1,open_meteo_ecmwf_ifs
+TH33,Samut Songkhram,2026-11-14,28.0,24.4,31.8,77,57,91,0.8,open_meteo_ecmwf_ifs
 TH34,Suphan Buri,2026-01-01,26.0,20.3,33.2,68,43,88,0.0,open_meteo_era5
 TH34,Suphan Buri,2026-01-02,26.4,21.4,32.7,56,34,79,0.0,open_meteo_era5
 TH34,Suphan Buri,2026-01-03,25.9,21.4,31.0,58,44,76,0.0,open_meteo_era5
@@ -10573,6 +10804,13 @@ TH34,Suphan Buri,2026-11-04,28.6,25.3,32.4,82,62,97,4.7,open_meteo_ecmwf_ifs
 TH34,Suphan Buri,2026-11-05,28.0,25.3,32.6,87,65,99,5.8,open_meteo_ecmwf_ifs
 TH34,Suphan Buri,2026-11-06,27.1,24.4,30.2,87,73,97,37.4,open_meteo_ecmwf_ifs
 TH34,Suphan Buri,2026-11-07,25.9,23.7,30.2,90,71,99,14.2,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-08,26.3,23.6,31.0,85,67,97,3.3,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-09,27.1,24.4,32.3,84,58,96,3.4,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-10,27.2,25.0,30.2,66,54,91,0.0,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-11,25.7,22.8,27.7,65,57,82,1.1,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-12,26.2,23.2,30.3,72,56,81,0.0,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-13,27.1,24.1,30.8,75,58,87,0.3,open_meteo_ecmwf_ifs
+TH34,Suphan Buri,2026-11-14,27.9,24.1,31.8,75,56,90,0.9,open_meteo_ecmwf_ifs
 TH35,Chanthaburi,2026-01-01,25.8,21.0,31.9,72,46,88,0.0,open_meteo_era5
 TH35,Chanthaburi,2026-01-02,25.6,20.4,31.0,66,47,88,0.0,open_meteo_era5
 TH35,Chanthaburi,2026-01-03,24.8,20.2,29.8,68,49,86,0.0,open_meteo_era5
@@ -10884,6 +11122,13 @@ TH35,Chanthaburi,2026-11-04,25.9,24.6,30.0,95,75,100,19.9,open_meteo_ecmwf_ifs
 TH35,Chanthaburi,2026-11-05,26.3,23.7,30.5,91,68,100,5.1,open_meteo_ecmwf_ifs
 TH35,Chanthaburi,2026-11-06,26.5,23.6,31.4,90,67,100,4.8,open_meteo_ecmwf_ifs
 TH35,Chanthaburi,2026-11-07,25.8,23.7,30.0,92,72,100,13.8,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-08,27.0,23.9,31.9,84,57,100,1.2,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-09,27.6,24.0,32.0,75,52,92,0.2,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-10,26.8,24.0,30.8,73,57,88,0.6,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-11,25.1,21.9,29.3,70,60,77,0.1,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-12,26.2,23.3,30.5,73,58,82,0.2,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-13,26.6,24.4,30.2,81,65,94,1.5,open_meteo_ecmwf_ifs
+TH35,Chanthaburi,2026-11-14,26.8,24.2,32.5,89,61,99,9.7,open_meteo_ecmwf_ifs
 TH36,Chachoengsao,2026-01-01,25.5,19.7,32.3,71,44,94,0.0,open_meteo_era5
 TH36,Chachoengsao,2026-01-02,25.7,20.4,31.5,62,42,80,0.0,open_meteo_era5
 TH36,Chachoengsao,2026-01-03,25.0,19.8,30.2,64,48,83,0.0,open_meteo_era5
@@ -11195,6 +11440,13 @@ TH36,Chachoengsao,2026-11-04,27.3,25.1,31.2,87,66,98,3.0,open_meteo_ecmwf_ifs
 TH36,Chachoengsao,2026-11-05,27.6,24.4,32.7,84,57,99,4.6,open_meteo_ecmwf_ifs
 TH36,Chachoengsao,2026-11-06,26.2,24.4,30.1,92,73,98,16.2,open_meteo_ecmwf_ifs
 TH36,Chachoengsao,2026-11-07,26.3,24.3,31.6,91,69,98,16.1,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-08,27.3,23.4,32.2,80,55,96,7.8,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-09,27.8,23.9,32.4,79,53,96,0.5,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-10,27.5,24.7,31.1,65,51,91,0.3,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-11,25.9,22.8,29.0,64,57,72,0.0,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-12,27.1,23.8,30.9,67,56,76,0.6,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-13,27.2,24.4,31.3,76,60,91,1.8,open_meteo_ecmwf_ifs
+TH36,Chachoengsao,2026-11-14,27.9,25.3,31.8,83,60,96,2.5,open_meteo_ecmwf_ifs
 TH37,Chon Buri,2026-01-01,27.4,22.3,32.9,67,41,92,0.0,open_meteo_era5
 TH37,Chon Buri,2026-01-02,27.3,22.4,32.3,56,40,71,0.0,open_meteo_era5
 TH37,Chon Buri,2026-01-03,26.4,22.0,30.9,59,45,74,0.0,open_meteo_era5
@@ -11506,6 +11758,13 @@ TH37,Chon Buri,2026-11-04,27.5,25.1,30.9,84,67,93,6.0,open_meteo_ecmwf_ifs
 TH37,Chon Buri,2026-11-05,27.3,23.9,31.9,85,62,99,4.5,open_meteo_ecmwf_ifs
 TH37,Chon Buri,2026-11-06,26.6,24.3,31.0,91,67,100,13.6,open_meteo_ecmwf_ifs
 TH37,Chon Buri,2026-11-07,26.1,24.2,30.3,92,76,99,13.8,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-08,27.6,23.5,32.2,79,55,99,2.2,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-09,27.9,24.0,32.7,76,51,95,0.3,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-10,27.5,24.7,31.2,68,50,90,0.4,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-11,25.7,22.7,29.6,66,56,76,1.3,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-12,27.3,23.5,31.7,66,52,79,0.8,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-13,27.6,24.2,31.6,75,57,88,0.8,open_meteo_ecmwf_ifs
+TH37,Chon Buri,2026-11-14,28.3,25.1,32.7,82,57,95,3.3,open_meteo_ecmwf_ifs
 TH38,Trat,2026-01-01,26.1,22.0,31.4,75,50,94,0.0,open_meteo_era5
 TH38,Trat,2026-01-02,26.0,21.0,31.4,70,47,97,0.0,open_meteo_era5
 TH38,Trat,2026-01-03,25.3,21.1,30.1,70,47,95,0.0,open_meteo_era5
@@ -11817,6 +12076,13 @@ TH38,Trat,2026-11-04,26.4,24.6,29.9,93,73,100,17.2,open_meteo_ecmwf_ifs
 TH38,Trat,2026-11-05,26.5,24.2,31.0,92,71,100,7.6,open_meteo_ecmwf_ifs
 TH38,Trat,2026-11-06,26.8,23.9,31.3,89,66,100,2.5,open_meteo_ecmwf_ifs
 TH38,Trat,2026-11-07,26.8,23.5,30.8,88,68,100,11.5,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-08,27.2,24.0,32.7,86,58,100,1.6,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-09,27.8,24.2,32.8,77,50,95,0.0,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-10,27.1,24.0,31.7,77,56,89,0.5,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-11,25.3,22.0,30.4,76,59,86,0.1,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-12,26.4,23.4,30.5,78,63,84,0.5,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-13,26.6,24.1,29.6,85,67,94,0.7,open_meteo_ecmwf_ifs
+TH38,Trat,2026-11-14,27.4,24.6,33.4,87,56,97,1.9,open_meteo_ecmwf_ifs
 TH39,Prachin Buri,2026-01-01,25.6,18.8,32.5,68,44,92,0.0,open_meteo_era5
 TH39,Prachin Buri,2026-01-02,25.3,19.7,31.7,61,40,84,0.0,open_meteo_era5
 TH39,Prachin Buri,2026-01-03,24.6,19.9,30.4,65,46,83,0.0,open_meteo_era5
@@ -12128,6 +12394,13 @@ TH39,Prachin Buri,2026-11-04,27.5,24.6,33.4,84,50,99,2.9,open_meteo_ecmwf_ifs
 TH39,Prachin Buri,2026-11-05,27.2,23.9,33.5,83,52,97,2.0,open_meteo_ecmwf_ifs
 TH39,Prachin Buri,2026-11-06,26.5,23.8,31.3,87,63,96,13.1,open_meteo_ecmwf_ifs
 TH39,Prachin Buri,2026-11-07,26.4,24.1,31.7,89,63,99,11.7,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-08,27.1,23.2,32.1,82,55,98,4.7,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-09,27.8,23.4,32.7,77,53,97,0.1,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-10,27.3,24.6,31.0,62,52,77,0.0,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-11,26.0,22.6,29.4,62,54,72,0.0,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-12,27.0,23.5,30.5,67,56,81,0.4,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-13,26.9,24.2,31.1,78,60,93,1.2,open_meteo_ecmwf_ifs
+TH39,Prachin Buri,2026-11-14,27.6,24.6,32.6,83,57,97,2.0,open_meteo_ecmwf_ifs
 TH40,Rayong,2026-01-01,26.0,20.4,31.6,75,52,94,0.0,open_meteo_era5
 TH40,Rayong,2026-01-02,26.0,21.6,31.3,68,45,98,0.0,open_meteo_era5
 TH40,Rayong,2026-01-03,25.7,21.8,30.5,64,48,78,0.0,open_meteo_era5
@@ -12439,6 +12712,13 @@ TH40,Rayong,2026-11-04,27.1,25.2,30.7,87,69,95,8.4,open_meteo_ecmwf_ifs
 TH40,Rayong,2026-11-05,27.0,24.9,29.7,89,77,96,6.5,open_meteo_ecmwf_ifs
 TH40,Rayong,2026-11-06,27.6,24.8,32.0,84,59,96,2.2,open_meteo_ecmwf_ifs
 TH40,Rayong,2026-11-07,26.4,24.5,29.2,90,77,97,18.5,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-08,27.7,24.4,32.0,81,57,94,3.6,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-09,28.4,24.9,32.5,73,52,92,0.1,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-10,27.7,24.8,30.9,69,57,82,0.0,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-11,26.0,22.5,29.5,69,60,75,0.0,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-12,27.2,23.9,31.2,70,60,76,0.2,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-13,27.6,25.3,30.6,75,62,86,0.1,open_meteo_ecmwf_ifs
+TH40,Rayong,2026-11-14,28.1,25.1,32.0,80,63,94,0.5,open_meteo_ecmwf_ifs
 TH41,Sa Kaeo,2026-01-01,25.1,18.5,32.5,66,41,91,0.0,open_meteo_era5
 TH41,Sa Kaeo,2026-01-02,25.0,19.8,31.4,61,44,82,0.0,open_meteo_era5
 TH41,Sa Kaeo,2026-01-03,24.3,19.6,30.2,66,46,84,0.0,open_meteo_era5
@@ -12750,6 +13030,13 @@ TH41,Sa Kaeo,2026-11-04,27.3,24.7,31.8,84,62,99,4.8,open_meteo_ecmwf_ifs
 TH41,Sa Kaeo,2026-11-05,26.6,23.3,32.1,88,68,100,3.8,open_meteo_ecmwf_ifs
 TH41,Sa Kaeo,2026-11-06,26.8,23.8,31.3,87,66,99,12.7,open_meteo_ecmwf_ifs
 TH41,Sa Kaeo,2026-11-07,26.4,23.8,31.9,87,62,97,5.3,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-08,27.2,23.5,31.8,80,57,98,1.5,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-09,27.9,23.9,32.7,74,51,95,0.5,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-10,26.7,23.0,31.0,65,53,91,0.5,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-11,25.4,22.0,29.9,64,53,74,0.0,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-12,26.7,23.0,30.6,68,56,79,0.0,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-13,26.8,24.1,30.2,78,64,96,0.6,open_meteo_ecmwf_ifs
+TH41,Sa Kaeo,2026-11-14,27.2,24.6,32.5,86,60,98,5.2,open_meteo_ecmwf_ifs
 TH42,Samut Prakan,2026-01-01,26.8,22.7,31.3,69,48,90,0.0,open_meteo_era5
 TH42,Samut Prakan,2026-01-02,26.9,22.5,31.4,58,42,73,0.0,open_meteo_era5
 TH42,Samut Prakan,2026-01-03,26.1,21.8,30.0,60,47,74,0.0,open_meteo_era5
@@ -13061,6 +13348,13 @@ TH42,Samut Prakan,2026-11-04,28.3,26.4,31.2,82,72,90,11.0,open_meteo_ecmwf_ifs
 TH42,Samut Prakan,2026-11-05,28.6,25.4,31.9,78,60,96,2.0,open_meteo_ecmwf_ifs
 TH42,Samut Prakan,2026-11-06,28.3,26.1,30.9,80,67,91,14.7,open_meteo_ecmwf_ifs
 TH42,Samut Prakan,2026-11-07,27.1,25.4,30.7,86,69,95,5.5,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-08,28.1,24.2,31.8,77,58,93,1.1,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-09,28.3,24.3,32.4,76,57,90,1.5,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-10,28.3,25.3,31.4,63,51,77,0.2,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-11,26.7,23.6,30.0,62,52,71,0.0,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-12,27.5,24.3,31.0,66,53,76,0.1,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-13,28.1,24.9,31.5,70,55,82,1.5,open_meteo_ecmwf_ifs
+TH42,Samut Prakan,2026-11-14,29.1,26.1,33.0,70,50,84,0.3,open_meteo_ecmwf_ifs
 TH43,Kalasin,2026-01-01,23.5,16.7,30.9,68,42,92,0.0,open_meteo_era5
 TH43,Kalasin,2026-01-02,23.6,17.9,29.6,65,44,81,0.0,open_meteo_era5
 TH43,Kalasin,2026-01-03,23.3,18.2,29.7,66,43,85,0.0,open_meteo_era5
@@ -13372,6 +13666,13 @@ TH43,Kalasin,2026-11-04,28.2,24.4,32.8,74,52,92,1.5,open_meteo_ecmwf_ifs
 TH43,Kalasin,2026-11-05,27.0,24.4,31.0,86,65,98,5.4,open_meteo_ecmwf_ifs
 TH43,Kalasin,2026-11-06,26.6,23.7,31.5,87,66,99,3.2,open_meteo_ecmwf_ifs
 TH43,Kalasin,2026-11-07,27.8,23.8,32.5,73,53,95,0.7,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-08,28.3,23.3,33.4,65,42,87,0.2,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-09,27.6,22.7,33.6,62,37,80,1.9,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-10,23.4,18.6,28.4,63,45,88,2.7,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-11,23.3,18.5,28.6,66,49,85,0.7,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-12,25.4,21.3,30.4,64,50,75,0.0,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-13,26.3,22.6,30.6,69,54,79,0.8,open_meteo_ecmwf_ifs
+TH43,Kalasin,2026-11-14,27.2,22.9,31.7,73,51,92,0.1,open_meteo_ecmwf_ifs
 TH44,Khon Kaen,2026-01-01,24.0,17.3,31.4,69,40,97,0.0,open_meteo_era5
 TH44,Khon Kaen,2026-01-02,23.9,17.7,29.6,64,45,82,0.0,open_meteo_era5
 TH44,Khon Kaen,2026-01-03,23.5,17.9,29.4,65,43,86,0.0,open_meteo_era5
@@ -13683,6 +13984,13 @@ TH44,Khon Kaen,2026-11-04,29.4,25.5,34.1,69,48,86,0.5,open_meteo_ecmwf_ifs
 TH44,Khon Kaen,2026-11-05,28.1,25.3,33.1,76,53,90,5.8,open_meteo_ecmwf_ifs
 TH44,Khon Kaen,2026-11-06,26.3,24.3,30.6,85,70,95,1.9,open_meteo_ecmwf_ifs
 TH44,Khon Kaen,2026-11-07,27.1,23.7,32.0,81,55,99,3.2,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-08,27.4,22.9,32.0,73,49,96,2.9,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-09,27.3,22.9,32.2,66,46,81,1.0,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-10,23.6,19.8,28.1,62,48,78,0.2,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-11,23.2,19.2,27.6,64,50,79,0.2,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-12,25.1,21.6,29.2,70,53,88,0.5,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-13,26.6,23.4,30.4,70,55,81,0.4,open_meteo_ecmwf_ifs
+TH44,Khon Kaen,2026-11-14,27.1,23.3,31.2,72,53,87,0.0,open_meteo_ecmwf_ifs
 TH45,Maha Sarakham,2026-01-01,23.3,16.5,31.1,68,41,93,0.0,open_meteo_era5
 TH45,Maha Sarakham,2026-01-02,23.6,17.5,29.7,64,45,81,0.0,open_meteo_era5
 TH45,Maha Sarakham,2026-01-03,23.3,18.0,29.6,66,43,85,0.0,open_meteo_era5
@@ -13994,6 +14302,13 @@ TH45,Maha Sarakham,2026-11-04,28.3,24.6,32.6,76,55,94,0.7,open_meteo_ecmwf_ifs
 TH45,Maha Sarakham,2026-11-05,26.9,24.4,32.0,84,59,96,7.5,open_meteo_ecmwf_ifs
 TH45,Maha Sarakham,2026-11-06,26.3,24.0,31.0,89,72,99,2.0,open_meteo_ecmwf_ifs
 TH45,Maha Sarakham,2026-11-07,26.9,23.3,32.0,80,57,97,3.4,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-08,27.6,22.9,32.1,73,53,96,0.4,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-09,27.4,23.1,32.6,65,45,81,1.1,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-10,23.8,19.6,28.3,62,48,77,0.0,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-11,23.3,19.1,27.8,65,52,77,0.2,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-12,25.3,21.2,30.0,66,53,80,0.3,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-13,26.3,22.8,30.3,69,55,80,0.5,open_meteo_ecmwf_ifs
+TH45,Maha Sarakham,2026-11-14,27.2,23.1,31.5,74,54,92,0.5,open_meteo_ecmwf_ifs
 TH46,Roi Et,2026-01-01,23.5,16.6,31.1,65,39,90,0.0,open_meteo_era5
 TH46,Roi Et,2026-01-02,23.5,17.5,29.8,64,43,80,0.0,open_meteo_era5
 TH46,Roi Et,2026-01-03,23.3,18.4,29.5,66,43,84,0.0,open_meteo_era5
@@ -14305,6 +14620,13 @@ TH46,Roi Et,2026-11-04,27.7,24.4,31.9,80,59,95,2.7,open_meteo_ecmwf_ifs
 TH46,Roi Et,2026-11-05,26.8,24.0,31.0,86,64,97,6.1,open_meteo_ecmwf_ifs
 TH46,Roi Et,2026-11-06,26.8,24.1,31.4,87,68,99,1.7,open_meteo_ecmwf_ifs
 TH46,Roi Et,2026-11-07,27.3,23.4,32.4,76,54,97,1.4,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-08,27.8,23.1,32.5,71,52,94,0.6,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-09,27.4,23.5,32.4,65,47,82,0.2,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-10,23.8,19.9,28.2,63,49,79,0.0,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-11,23.3,19.2,28.5,67,52,85,0.3,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-12,25.1,21.1,30.1,66,53,80,0.0,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-13,26.1,22.1,30.5,70,55,81,0.2,open_meteo_ecmwf_ifs
+TH46,Roi Et,2026-11-14,27.3,22.9,31.7,74,53,94,0.8,open_meteo_ecmwf_ifs
 TH47,Nakhon Phanom,2026-01-01,23.8,16.6,31.4,68,37,97,0.0,open_meteo_era5
 TH47,Nakhon Phanom,2026-01-02,22.8,17.6,29.2,70,44,92,0.1,open_meteo_era5
 TH47,Nakhon Phanom,2026-01-03,21.7,16.8,27.4,69,47,89,0.0,open_meteo_era5
@@ -14616,6 +14938,13 @@ TH47,Nakhon Phanom,2026-11-04,27.7,23.9,33.1,79,53,94,0.4,open_meteo_ecmwf_ifs
 TH47,Nakhon Phanom,2026-11-05,27.0,24.7,32.3,86,59,97,10.9,open_meteo_ecmwf_ifs
 TH47,Nakhon Phanom,2026-11-06,28.2,23.7,33.4,72,47,99,2.0,open_meteo_ecmwf_ifs
 TH47,Nakhon Phanom,2026-11-07,27.6,24.1,32.8,69,46,83,0.1,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-08,27.3,22.9,32.4,71,49,91,0.5,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-09,25.1,18.6,31.3,70,50,91,4.6,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-10,21.1,18.3,26.4,61,48,86,0.4,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-11,22.6,18.2,28.6,60,47,71,0.3,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-12,24.6,21.1,31.2,63,46,76,0.0,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-13,25.3,20.9,30.8,72,54,86,0.0,open_meteo_ecmwf_ifs
+TH47,Nakhon Phanom,2026-11-14,25.9,21.5,31.6,75,51,93,0.1,open_meteo_ecmwf_ifs
 TH48,Bueng Kan,2026-01-01,23.2,16.1,32.3,67,37,94,0.0,open_meteo_era5
 TH48,Bueng Kan,2026-01-02,22.4,16.9,28.4,69,45,97,0.0,open_meteo_era5
 TH48,Bueng Kan,2026-01-03,21.9,16.8,29.0,63,39,80,0.0,open_meteo_era5
@@ -14927,6 +15256,13 @@ TH48,Bueng Kan,2026-11-04,28.2,24.0,32.5,80,55,96,0.2,open_meteo_ecmwf_ifs
 TH48,Bueng Kan,2026-11-05,27.7,24.7,32.8,85,56,99,7.3,open_meteo_ecmwf_ifs
 TH48,Bueng Kan,2026-11-06,26.5,23.6,31.8,87,57,99,16.7,open_meteo_ecmwf_ifs
 TH48,Bueng Kan,2026-11-07,27.1,23.4,32.0,76,46,100,0.0,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-08,27.5,22.9,33.0,69,45,91,0.9,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-09,26.2,22.9,30.7,62,47,83,0.0,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-10,22.6,19.7,25.9,57,47,66,0.1,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-11,22.6,18.7,27.3,55,44,63,0.0,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-12,23.3,20.4,26.9,66,53,85,0.0,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-13,24.4,20.7,30.1,76,51,97,0.3,open_meteo_ecmwf_ifs
+TH48,Bueng Kan,2026-11-14,25.3,20.7,30.2,77,53,97,0.0,open_meteo_ecmwf_ifs
 TH49,Loei,2026-01-01,22.4,17.6,30.4,78,51,92,0.0,open_meteo_era5
 TH49,Loei,2026-01-02,22.0,16.6,28.0,74,53,92,0.0,open_meteo_era5
 TH49,Loei,2026-01-03,21.8,15.9,27.8,72,51,94,0.0,open_meteo_era5
@@ -15238,6 +15574,13 @@ TH49,Loei,2026-11-04,26.8,21.4,32.5,77,50,96,0.1,open_meteo_ecmwf_ifs
 TH49,Loei,2026-11-05,26.9,23.6,32.7,83,55,96,3.9,open_meteo_ecmwf_ifs
 TH49,Loei,2026-11-06,26.0,23.2,30.3,86,64,99,5.6,open_meteo_ecmwf_ifs
 TH49,Loei,2026-11-07,25.7,22.9,29.6,84,60,98,10.0,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-08,26.0,22.0,30.6,77,53,96,3.3,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-09,24.7,20.9,30.6,82,54,97,7.6,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-10,23.0,20.0,27.0,68,57,81,0.0,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-11,22.2,19.9,26.4,72,58,83,0.1,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-12,22.9,19.7,26.8,77,60,86,0.6,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-13,24.4,21.5,28.6,78,58,89,0.0,open_meteo_ecmwf_ifs
+TH49,Loei,2026-11-14,24.5,20.2,29.6,80,59,95,0.0,open_meteo_ecmwf_ifs
 TH50,Sakon Nakhon,2026-01-01,23.9,17.2,31.0,66,39,94,0.0,open_meteo_era5
 TH50,Sakon Nakhon,2026-01-02,23.1,17.9,28.9,66,45,85,0.2,open_meteo_era5
 TH50,Sakon Nakhon,2026-01-03,22.2,16.7,28.5,67,43,88,0.0,open_meteo_era5
@@ -15549,6 +15892,13 @@ TH50,Sakon Nakhon,2026-11-04,28.1,23.7,32.7,73,50,90,0.3,open_meteo_ecmwf_ifs
 TH50,Sakon Nakhon,2026-11-05,27.1,24.3,31.7,85,58,96,1.8,open_meteo_ecmwf_ifs
 TH50,Sakon Nakhon,2026-11-06,28.3,24.0,33.4,73,49,97,5.6,open_meteo_ecmwf_ifs
 TH50,Sakon Nakhon,2026-11-07,27.8,24.1,31.9,68,52,86,0.0,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-08,27.8,23.6,32.7,68,45,86,0.8,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-09,26.0,19.8,33.2,67,42,92,1.1,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-10,21.8,18.1,26.5,68,49,89,3.8,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-11,23.4,19.1,28.2,60,48,77,0.0,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-12,24.9,21.2,30.3,63,48,74,0.0,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-13,25.9,22.0,30.3,70,54,82,0.0,open_meteo_ecmwf_ifs
+TH50,Sakon Nakhon,2026-11-14,26.4,21.8,31.9,72,49,90,0.0,open_meteo_ecmwf_ifs
 TH51,Nong Khai,2026-01-01,23.1,17.0,31.0,72,43,96,0.0,open_meteo_era5
 TH51,Nong Khai,2026-01-02,22.9,17.2,28.6,68,48,90,0.0,open_meteo_era5
 TH51,Nong Khai,2026-01-03,22.1,17.0,28.9,66,43,85,0.0,open_meteo_era5
@@ -15860,6 +16210,13 @@ TH51,Nong Khai,2026-11-04,28.4,24.1,32.6,75,52,95,0.4,open_meteo_ecmwf_ifs
 TH51,Nong Khai,2026-11-05,28.2,24.6,32.2,77,58,92,2.1,open_meteo_ecmwf_ifs
 TH51,Nong Khai,2026-11-06,26.3,23.9,31.7,88,58,99,16.2,open_meteo_ecmwf_ifs
 TH51,Nong Khai,2026-11-07,27.0,22.8,31.5,77,57,98,1.8,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-08,27.5,22.7,32.2,70,47,97,2.3,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-09,27.0,22.8,31.8,62,47,80,0.8,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-10,23.5,20.5,27.6,57,49,63,0.0,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-11,23.3,19.8,27.5,60,48,77,0.0,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-12,23.9,20.5,27.9,70,56,83,3.0,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-13,25.6,22.2,29.9,72,54,83,0.8,open_meteo_ecmwf_ifs
+TH51,Nong Khai,2026-11-14,26.2,21.9,31.3,71,50,85,0.0,open_meteo_ecmwf_ifs
 TH52,Nong Bua Lam Phu,2026-01-01,23.0,16.5,30.6,72,45,96,0.0,open_meteo_era5
 TH52,Nong Bua Lam Phu,2026-01-02,22.7,16.5,29.0,69,49,88,0.0,open_meteo_era5
 TH52,Nong Bua Lam Phu,2026-01-03,21.9,16.8,28.5,68,46,85,0.0,open_meteo_era5
@@ -16171,6 +16528,13 @@ TH52,Nong Bua Lam Phu,2026-11-04,27.1,23.1,31.1,75,58,92,0.3,open_meteo_ecmwf_if
 TH52,Nong Bua Lam Phu,2026-11-05,26.5,23.9,30.9,83,62,94,1.2,open_meteo_ecmwf_ifs
 TH52,Nong Bua Lam Phu,2026-11-06,25.7,23.2,29.5,89,73,98,6.3,open_meteo_ecmwf_ifs
 TH52,Nong Bua Lam Phu,2026-11-07,25.7,21.8,30.0,82,59,98,2.7,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-08,26.3,22.0,31.1,76,49,98,3.6,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-09,26.1,21.8,30.5,72,56,93,0.5,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-10,22.2,19.6,26.1,68,52,84,0.8,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-11,21.8,17.3,26.1,68,49,90,1.5,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-12,23.6,20.1,27.3,74,58,96,3.7,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-13,25.1,22.3,29.5,72,57,84,0.6,open_meteo_ecmwf_ifs
+TH52,Nong Bua Lam Phu,2026-11-14,25.6,21.7,30.2,75,54,88,0.0,open_meteo_ecmwf_ifs
 TH53,Udon Thani,2026-01-01,23.2,16.5,31.1,69,43,95,0.0,open_meteo_era5
 TH53,Udon Thani,2026-01-02,23.3,17.5,29.5,65,45,83,0.0,open_meteo_era5
 TH53,Udon Thani,2026-01-03,22.5,17.5,29.0,63,43,79,0.0,open_meteo_era5
@@ -16482,6 +16846,13 @@ TH53,Udon Thani,2026-11-04,28.0,23.8,32.6,75,52,93,0.4,open_meteo_ecmwf_ifs
 TH53,Udon Thani,2026-11-05,27.3,24.3,32.0,81,61,94,2.0,open_meteo_ecmwf_ifs
 TH53,Udon Thani,2026-11-06,26.4,23.7,30.4,87,69,98,4.2,open_meteo_ecmwf_ifs
 TH53,Udon Thani,2026-11-07,26.7,22.4,31.1,77,55,100,1.5,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-08,27.3,23.3,32.1,73,48,99,0.0,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-09,26.7,22.0,31.7,67,51,91,0.9,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-10,22.7,19.8,26.4,64,50,83,0.5,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-11,22.8,19.5,27.2,62,46,79,0.0,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-12,24.3,21.1,28.2,68,54,83,0.1,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-13,25.4,22.5,29.7,72,57,83,0.5,open_meteo_ecmwf_ifs
+TH53,Udon Thani,2026-11-14,26.2,22.1,30.8,73,52,88,0.0,open_meteo_ecmwf_ifs
 TH54,Chaiyaphum,2026-01-01,24.0,17.1,31.7,69,41,95,0.0,open_meteo_era5
 TH54,Chaiyaphum,2026-01-02,23.8,17.6,29.9,64,43,86,0.0,open_meteo_era5
 TH54,Chaiyaphum,2026-01-03,23.4,18.3,29.4,65,42,85,0.0,open_meteo_era5
@@ -16793,6 +17164,13 @@ TH54,Chaiyaphum,2026-11-04,28.2,24.6,32.7,73,51,88,1.4,open_meteo_ecmwf_ifs
 TH54,Chaiyaphum,2026-11-05,28.1,24.3,34.1,77,46,96,11.7,open_meteo_ecmwf_ifs
 TH54,Chaiyaphum,2026-11-06,26.4,24.0,30.5,86,67,97,10.5,open_meteo_ecmwf_ifs
 TH54,Chaiyaphum,2026-11-07,26.8,23.2,31.5,82,55,98,0.9,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-08,27.2,23.1,31.6,73,52,95,0.7,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-09,27.5,24.0,32.3,66,45,79,0.2,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-10,24.9,21.2,29.3,60,48,70,0.0,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-11,23.8,19.9,28.2,64,52,77,0.6,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-12,25.7,21.9,29.8,66,53,79,0.0,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-13,26.6,23.0,30.3,68,56,80,0.4,open_meteo_ecmwf_ifs
+TH54,Chaiyaphum,2026-11-14,27.5,23.4,31.9,69,51,89,0.0,open_meteo_ecmwf_ifs
 TH55,Nakhon Ratchasima,2026-01-01,24.1,17.5,31.6,66,39,90,0.0,open_meteo_era5
 TH55,Nakhon Ratchasima,2026-01-02,23.9,17.5,30.5,62,37,83,0.0,open_meteo_era5
 TH55,Nakhon Ratchasima,2026-01-03,23.3,18.3,29.2,65,44,86,0.0,open_meteo_era5
@@ -17104,6 +17482,13 @@ TH55,Nakhon Ratchasima,2026-11-04,26.7,22.9,32.0,80,53,100,18.3,open_meteo_ecmwf
 TH55,Nakhon Ratchasima,2026-11-05,27.3,23.3,33.5,78,47,99,4.9,open_meteo_ecmwf_ifs
 TH55,Nakhon Ratchasima,2026-11-06,25.9,23.2,31.4,88,56,98,7.7,open_meteo_ecmwf_ifs
 TH55,Nakhon Ratchasima,2026-11-07,26.2,23.2,31.9,83,54,99,7.2,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-08,26.9,21.6,32.1,74,51,99,8.8,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-09,27.1,23.2,32.1,71,44,89,1.3,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-10,24.9,21.9,29.3,63,51,74,0.0,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-11,23.7,20.1,27.8,67,54,76,0.0,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-12,25.4,21.0,29.6,68,54,83,0.1,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-13,26.2,22.3,29.8,71,57,83,0.1,open_meteo_ecmwf_ifs
+TH55,Nakhon Ratchasima,2026-11-14,27.2,23.1,31.9,78,52,94,0.7,open_meteo_ecmwf_ifs
 TH56,Buri Ram,2026-01-01,23.2,16.3,31.1,68,39,92,0.0,open_meteo_era5
 TH56,Buri Ram,2026-01-02,23.6,16.8,30.0,62,40,82,0.0,open_meteo_era5
 TH56,Buri Ram,2026-01-03,23.4,18.0,29.3,65,45,87,0.0,open_meteo_era5
@@ -17415,6 +17800,13 @@ TH56,Buri Ram,2026-11-04,27.1,24.3,32.3,81,56,94,7.4,open_meteo_ecmwf_ifs
 TH56,Buri Ram,2026-11-05,26.8,24.1,31.5,85,63,97,10.3,open_meteo_ecmwf_ifs
 TH56,Buri Ram,2026-11-06,26.0,23.5,30.4,88,67,97,8.2,open_meteo_ecmwf_ifs
 TH56,Buri Ram,2026-11-07,26.1,23.4,31.9,85,57,98,5.3,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-08,26.9,22.4,32.1,78,53,96,2.8,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-09,27.6,23.7,32.3,68,46,84,0.0,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-10,24.3,21.3,28.8,62,51,83,0.0,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-11,23.4,19.6,27.9,65,54,74,0.0,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-12,25.4,21.1,30.3,67,52,78,0.6,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-13,26.1,21.9,31.0,73,56,86,0.5,open_meteo_ecmwf_ifs
+TH56,Buri Ram,2026-11-14,27.1,23.6,31.9,80,56,95,3.4,open_meteo_ecmwf_ifs
 TH57,Surin,2026-01-01,23.2,16.2,31.1,67,39,92,0.0,open_meteo_era5
 TH57,Surin,2026-01-02,23.5,16.6,30.1,62,41,81,0.0,open_meteo_era5
 TH57,Surin,2026-01-03,23.5,18.2,29.5,65,44,86,0.0,open_meteo_era5
@@ -17726,6 +18118,13 @@ TH57,Surin,2026-11-04,27.1,24.3,31.9,83,59,96,6.9,open_meteo_ecmwf_ifs
 TH57,Surin,2026-11-05,26.7,24.2,31.1,86,65,97,5.1,open_meteo_ecmwf_ifs
 TH57,Surin,2026-11-06,27.0,24.0,31.3,83,61,98,2.5,open_meteo_ecmwf_ifs
 TH57,Surin,2026-11-07,26.6,23.2,32.3,82,56,98,3.3,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-08,27.1,23.1,32.2,78,53,96,1.2,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-09,27.6,23.8,32.1,68,48,84,0.2,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-10,24.2,21.1,28.6,62,52,77,0.0,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-11,23.4,19.6,28.0,66,55,79,0.7,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-12,25.5,21.4,30.3,67,54,76,0.3,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-13,26.1,22.1,30.9,74,57,91,0.7,open_meteo_ecmwf_ifs
+TH57,Surin,2026-11-14,27.2,23.4,31.4,82,59,97,1.7,open_meteo_ecmwf_ifs
 TH58,Mukdahan,2026-01-01,23.4,17.3,30.3,69,41,97,0.0,open_meteo_era5
 TH58,Mukdahan,2026-01-02,22.9,17.7,28.7,70,47,88,0.0,open_meteo_era5
 TH58,Mukdahan,2026-01-03,22.5,18.4,27.9,70,47,87,0.0,open_meteo_era5
@@ -18037,6 +18436,13 @@ TH58,Mukdahan,2026-11-04,27.6,23.7,32.7,79,54,95,0.2,open_meteo_ecmwf_ifs
 TH58,Mukdahan,2026-11-05,27.0,25.0,32.2,87,56,97,9.6,open_meteo_ecmwf_ifs
 TH58,Mukdahan,2026-11-06,28.3,24.6,33.3,72,44,98,0.4,open_meteo_ecmwf_ifs
 TH58,Mukdahan,2026-11-07,27.9,24.1,32.4,69,49,88,0.1,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-08,27.6,23.8,32.5,70,47,87,0.7,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-09,26.2,19.9,31.5,70,49,92,3.7,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-10,22.1,19.3,26.5,68,50,95,5.2,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-11,22.0,18.1,26.9,70,54,92,1.8,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-12,24.1,21.0,28.8,67,55,75,0.0,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-13,25.3,21.4,29.9,74,59,84,1.4,open_meteo_ecmwf_ifs
+TH58,Mukdahan,2026-11-14,26.3,21.5,31.0,73,53,93,0.0,open_meteo_ecmwf_ifs
 TH59,Yasothon,2026-01-01,23.6,17.1,31.1,66,39,92,0.0,open_meteo_era5
 TH59,Yasothon,2026-01-02,23.7,17.7,30.0,64,43,80,0.0,open_meteo_era5
 TH59,Yasothon,2026-01-03,23.4,18.8,29.4,66,43,84,0.0,open_meteo_era5
@@ -18348,6 +18754,13 @@ TH59,Yasothon,2026-11-04,27.9,24.5,32.2,79,58,95,2.2,open_meteo_ecmwf_ifs
 TH59,Yasothon,2026-11-05,26.9,24.5,31.4,86,65,98,4.5,open_meteo_ecmwf_ifs
 TH59,Yasothon,2026-11-06,27.2,24.3,32.3,84,58,100,2.5,open_meteo_ecmwf_ifs
 TH59,Yasothon,2026-11-07,27.8,23.9,32.4,75,55,98,0.1,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-08,28.2,23.8,32.9,68,47,86,0.5,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-09,27.5,22.1,32.9,65,46,82,0.2,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-10,23.1,19.7,27.1,62,49,76,0.1,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-11,23.1,18.8,28.8,66,50,82,0.2,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-12,25.2,21.3,30.6,65,51,73,0.0,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-13,25.7,22.0,31.0,75,56,91,3.5,open_meteo_ecmwf_ifs
+TH59,Yasothon,2026-11-14,27.5,23.1,32.0,73,52,91,0.7,open_meteo_ecmwf_ifs
 TH60,Si Sa Ket,2026-01-01,23.6,16.9,31.1,67,42,89,0.0,open_meteo_era5
 TH60,Si Sa Ket,2026-01-02,23.7,16.9,30.5,62,43,82,0.0,open_meteo_era5
 TH60,Si Sa Ket,2026-01-03,23.7,18.8,29.5,64,45,84,0.0,open_meteo_era5
@@ -18659,6 +19072,13 @@ TH60,Si Sa Ket,2026-11-04,27.5,24.4,32.3,82,57,95,0.3,open_meteo_ecmwf_ifs
 TH60,Si Sa Ket,2026-11-05,27.0,24.8,31.4,87,62,98,5.8,open_meteo_ecmwf_ifs
 TH60,Si Sa Ket,2026-11-06,27.0,23.5,32.1,84,58,98,1.9,open_meteo_ecmwf_ifs
 TH60,Si Sa Ket,2026-11-07,27.0,22.4,32.1,79,57,98,2.6,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-08,27.9,23.5,32.3,74,58,97,0.1,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-09,27.7,23.5,32.6,67,46,84,0.4,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-10,23.8,20.5,28.6,64,53,75,0.2,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-11,23.3,19.5,29.6,67,51,79,0.0,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-12,25.4,21.3,30.7,68,53,78,0.0,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-13,25.9,22.1,31.0,79,59,97,1.1,open_meteo_ecmwf_ifs
+TH60,Si Sa Ket,2026-11-14,27.0,23.5,31.6,84,59,98,1.4,open_meteo_ecmwf_ifs
 TH61,Ubon Ratchathani,2026-01-01,23.7,17.2,31.2,67,42,94,0.0,open_meteo_era5
 TH61,Ubon Ratchathani,2026-01-02,24.0,17.4,30.8,62,43,80,0.0,open_meteo_era5
 TH61,Ubon Ratchathani,2026-01-03,23.8,19.1,29.6,64,44,83,0.0,open_meteo_era5
@@ -18970,6 +19390,13 @@ TH61,Ubon Ratchathani,2026-11-04,27.8,24.7,32.8,81,56,96,2.8,open_meteo_ecmwf_if
 TH61,Ubon Ratchathani,2026-11-05,27.6,25.0,31.8,82,61,98,0.7,open_meteo_ecmwf_ifs
 TH61,Ubon Ratchathani,2026-11-06,28.0,24.1,32.6,79,54,99,0.9,open_meteo_ecmwf_ifs
 TH61,Ubon Ratchathani,2026-11-07,27.7,24.2,32.4,79,53,99,0.7,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-08,28.2,23.6,32.7,72,51,94,0.2,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-09,27.6,22.5,33.2,70,47,87,0.8,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-10,23.7,19.8,29.3,68,53,85,0.1,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-11,23.3,20.0,28.8,70,54,80,0.3,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-12,25.1,21.4,31.4,70,48,80,0.6,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-13,26.2,22.2,31.7,76,55,95,1.0,open_meteo_ecmwf_ifs
+TH61,Ubon Ratchathani,2026-11-14,27.1,23.9,31.6,84,59,100,2.5,open_meteo_ecmwf_ifs
 TH62,Amnat Charoen,2026-01-01,23.6,17.2,30.9,67,40,98,0.0,open_meteo_era5
 TH62,Amnat Charoen,2026-01-02,23.4,17.5,29.9,64,42,80,0.0,open_meteo_era5
 TH62,Amnat Charoen,2026-01-03,23.1,18.9,29.0,67,44,85,0.0,open_meteo_era5
@@ -19281,6 +19708,13 @@ TH62,Amnat Charoen,2026-11-04,28.0,24.5,32.2,78,58,93,4.8,open_meteo_ecmwf_ifs
 TH62,Amnat Charoen,2026-11-05,26.8,24.6,32.2,86,58,96,6.7,open_meteo_ecmwf_ifs
 TH62,Amnat Charoen,2026-11-06,27.8,24.6,32.8,80,57,98,1.4,open_meteo_ecmwf_ifs
 TH62,Amnat Charoen,2026-11-07,28.5,24.3,33.0,67,49,87,0.1,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-08,28.6,24.2,33.8,65,42,82,0.2,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-09,27.2,19.8,33.1,67,46,84,2.3,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-10,22.1,18.4,26.8,65,50,87,1.6,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-11,22.3,17.7,29.2,70,47,90,2.2,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-12,24.7,21.0,30.0,67,53,76,0.0,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-13,25.9,21.9,30.5,73,57,83,1.6,open_meteo_ecmwf_ifs
+TH62,Amnat Charoen,2026-11-14,27.1,22.6,31.7,72,52,89,0.3,open_meteo_ecmwf_ifs
 TH63,Krabi,2026-01-01,28.4,24.7,33.4,75,49,92,0.0,open_meteo_era5
 TH63,Krabi,2026-01-02,27.3,23.4,31.3,79,59,97,0.5,open_meteo_era5
 TH63,Krabi,2026-01-03,27.1,23.9,31.2,77,56,92,0.0,open_meteo_era5
@@ -19592,6 +20026,13 @@ TH63,Krabi,2026-11-04,26.4,23.3,32.7,89,58,99,16.0,open_meteo_ecmwf_ifs
 TH63,Krabi,2026-11-05,26.2,22.9,31.7,91,70,100,3.0,open_meteo_ecmwf_ifs
 TH63,Krabi,2026-11-06,26.2,23.7,31.8,90,63,100,3.0,open_meteo_ecmwf_ifs
 TH63,Krabi,2026-11-07,26.1,22.9,31.7,89,63,100,2.8,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-08,25.3,23.2,29.6,90,69,99,1.9,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-09,25.6,23.3,29.6,89,69,99,7.9,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-10,25.6,23.2,30.6,91,68,100,5.9,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-11,25.8,22.9,30.7,91,72,99,1.7,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-12,25.5,23.2,31.3,94,67,100,13.0,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-13,25.1,23.4,28.6,96,82,100,18.1,open_meteo_ecmwf_ifs
+TH63,Krabi,2026-11-14,25.6,23.3,31.1,93,66,100,2.0,open_meteo_ecmwf_ifs
 TH64,Chumphon,2026-01-01,26.2,21.4,31.5,80,56,96,0.0,open_meteo_era5
 TH64,Chumphon,2026-01-02,26.1,21.0,31.0,80,62,98,0.0,open_meteo_era5
 TH64,Chumphon,2026-01-03,26.1,21.9,30.5,78,62,96,0.0,open_meteo_era5
@@ -19903,6 +20344,13 @@ TH64,Chumphon,2026-11-04,27.1,24.9,30.1,89,74,97,11.7,open_meteo_ecmwf_ifs
 TH64,Chumphon,2026-11-05,27.5,26.0,30.5,88,74,97,6.6,open_meteo_ecmwf_ifs
 TH64,Chumphon,2026-11-06,27.8,24.6,31.9,83,60,99,1.2,open_meteo_ecmwf_ifs
 TH64,Chumphon,2026-11-07,26.7,24.4,30.1,86,69,98,4.8,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-08,27.2,24.3,30.2,82,69,95,6.8,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-09,26.2,23.9,30.1,89,73,98,13.6,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-10,27.2,23.7,30.9,80,62,98,3.2,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-11,25.7,23.8,28.7,90,74,95,23.0,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-12,25.7,24.4,28.1,92,80,96,30.9,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-13,25.2,23.8,26.9,95,90,100,54.5,open_meteo_ecmwf_ifs
+TH64,Chumphon,2026-11-14,26.3,24.1,29.3,91,76,100,4.3,open_meteo_ecmwf_ifs
 TH65,Nakhon Si Thammarat,2026-01-01,26.3,21.9,31.6,83,62,96,0.0,open_meteo_era5
 TH65,Nakhon Si Thammarat,2026-01-02,25.7,22.4,29.6,87,72,96,3.5,open_meteo_era5
 TH65,Nakhon Si Thammarat,2026-01-03,26.0,23.2,29.7,85,69,96,2.3,open_meteo_era5
@@ -20214,6 +20662,13 @@ TH65,Nakhon Si Thammarat,2026-11-04,27.7,25.2,33.3,85,63,96,11.3,open_meteo_ecmw
 TH65,Nakhon Si Thammarat,2026-11-05,27.9,24.7,31.4,84,74,93,9.8,open_meteo_ecmwf_ifs
 TH65,Nakhon Si Thammarat,2026-11-06,27.9,24.8,31.3,83,68,96,5.1,open_meteo_ecmwf_ifs
 TH65,Nakhon Si Thammarat,2026-11-07,26.8,24.2,31.2,86,70,96,12.6,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-08,25.6,24.2,27.6,93,83,96,34.4,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-09,25.5,23.5,27.3,94,90,98,33.7,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-10,25.9,23.6,29.9,90,77,96,33.4,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-11,25.8,23.7,28.9,91,83,96,31.2,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-12,25.9,24.8,28.0,93,87,96,38.4,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-13,26.3,24.6,31.1,91,70,96,19.0,open_meteo_ecmwf_ifs
+TH65,Nakhon Si Thammarat,2026-11-14,26.7,24.8,30.3,90,74,96,10.8,open_meteo_ecmwf_ifs
 TH66,Phang Nga,2026-01-01,28.4,23.6,34.9,72,43,94,0.0,open_meteo_era5
 TH66,Phang Nga,2026-01-02,27.2,21.5,33.3,73,48,95,0.0,open_meteo_era5
 TH66,Phang Nga,2026-01-03,27.0,22.4,32.8,75,51,95,0.0,open_meteo_era5
@@ -20525,6 +20980,13 @@ TH66,Phang Nga,2026-11-04,26.9,23.7,32.6,84,52,99,9.3,open_meteo_ecmwf_ifs
 TH66,Phang Nga,2026-11-05,26.5,23.6,31.3,90,66,98,2.8,open_meteo_ecmwf_ifs
 TH66,Phang Nga,2026-11-06,26.3,23.4,32.3,89,54,99,6.5,open_meteo_ecmwf_ifs
 TH66,Phang Nga,2026-11-07,26.1,23.3,31.9,88,60,100,10.1,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-08,25.4,23.1,29.3,88,66,97,1.2,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-09,26.0,23.7,30.3,82,60,94,4.1,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-10,25.5,23.6,29.8,87,69,95,4.1,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-11,25.9,23.5,31.0,87,65,95,2.9,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-12,25.7,23.6,29.6,91,75,98,25.3,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-13,25.1,23.2,27.0,96,90,99,29.0,open_meteo_ecmwf_ifs
+TH66,Phang Nga,2026-11-14,25.5,23.4,30.8,93,75,98,6.4,open_meteo_ecmwf_ifs
 TH67,Phuket,2026-01-01,27.4,26.0,29.0,73,61,82,0.0,open_meteo_era5
 TH67,Phuket,2026-01-02,26.6,25.1,28.7,74,63,81,0.0,open_meteo_era5
 TH67,Phuket,2026-01-03,26.8,25.3,29.0,75,61,85,0.3,open_meteo_era5
@@ -20836,6 +21298,13 @@ TH67,Phuket,2026-11-04,28.4,25.0,32.0,80,61,95,2.2,open_meteo_ecmwf_ifs
 TH67,Phuket,2026-11-05,28.1,25.0,31.4,80,62,95,2.6,open_meteo_ecmwf_ifs
 TH67,Phuket,2026-11-06,27.5,24.8,31.7,84,56,98,6.7,open_meteo_ecmwf_ifs
 TH67,Phuket,2026-11-07,28.0,25.6,31.4,80,62,94,0.5,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-08,27.6,26.1,30.0,79,66,89,1.6,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-09,27.6,24.8,30.1,78,66,95,6.4,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-10,27.5,25.6,31.3,79,62,94,5.3,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-11,27.8,25.5,31.6,79,61,90,3.2,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-12,27.5,25.0,32.0,83,57,99,11.8,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-13,26.3,25.0,28.6,93,82,98,12.8,open_meteo_ecmwf_ifs
+TH67,Phuket,2026-11-14,27.3,25.2,31.4,84,58,95,0.6,open_meteo_ecmwf_ifs
 TH68,Ranong,2026-01-01,27.1,21.9,33.4,75,49,96,0.0,open_meteo_era5
 TH68,Ranong,2026-01-02,27.1,22.2,32.5,75,53,96,0.0,open_meteo_era5
 TH68,Ranong,2026-01-03,26.7,23.0,31.3,77,57,93,0.3,open_meteo_era5
@@ -21147,6 +21616,13 @@ TH68,Ranong,2026-11-04,27.5,25.9,31.6,89,68,96,12.8,open_meteo_ecmwf_ifs
 TH68,Ranong,2026-11-05,27.2,25.9,30.5,90,77,95,9.4,open_meteo_ecmwf_ifs
 TH68,Ranong,2026-11-06,27.8,25.6,32.6,89,59,100,4.1,open_meteo_ecmwf_ifs
 TH68,Ranong,2026-11-07,27.3,25.7,29.6,87,73,99,0.1,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-08,27.1,25.5,29.5,84,72,93,0.8,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-09,27.1,25.3,30.9,84,62,95,4.1,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-10,27.3,25.2,30.2,83,67,95,2.4,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-11,26.6,24.8,29.2,86,76,95,5.0,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-12,26.2,25.1,29.3,91,78,96,22.1,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-13,25.8,24.9,26.9,95,90,97,25.6,open_meteo_ecmwf_ifs
+TH68,Ranong,2026-11-14,26.7,24.4,30.6,93,74,99,5.8,open_meteo_ecmwf_ifs
 TH69,Surat Thani,2026-01-01,26.2,23.8,29.2,79,67,90,0.0,open_meteo_era5
 TH69,Surat Thani,2026-01-02,26.4,23.8,29.4,78,68,86,1.1,open_meteo_era5
 TH69,Surat Thani,2026-01-03,25.9,23.6,28.3,83,72,93,2.4,open_meteo_era5
@@ -21458,6 +21934,13 @@ TH69,Surat Thani,2026-11-04,27.0,24.9,31.3,87,67,98,8.2,open_meteo_ecmwf_ifs
 TH69,Surat Thani,2026-11-05,26.8,24.6,31.1,90,71,99,8.5,open_meteo_ecmwf_ifs
 TH69,Surat Thani,2026-11-06,27.0,24.9,31.2,87,69,95,6.1,open_meteo_ecmwf_ifs
 TH69,Surat Thani,2026-11-07,26.6,24.1,30.4,88,71,100,2.5,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-08,25.7,23.5,28.5,90,78,97,3.2,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-09,25.8,23.5,29.1,87,72,97,5.2,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-10,26.6,24.0,30.2,82,65,94,1.4,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-11,25.7,24.2,29.2,90,80,94,6.8,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-12,25.3,24.3,27.6,94,87,98,33.1,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-13,25.6,24.1,29.3,93,73,99,15.2,open_meteo_ecmwf_ifs
+TH69,Surat Thani,2026-11-14,26.3,23.9,30.7,93,75,99,5.8,open_meteo_ecmwf_ifs
 TH70,Trang,2026-01-01,28.5,24.2,34.7,73,44,92,0.0,open_meteo_era5
 TH70,Trang,2026-01-02,27.5,23.2,32.6,74,51,91,0.0,open_meteo_era5
 TH70,Trang,2026-01-03,27.2,24.0,31.4,75,52,89,0.0,open_meteo_era5
@@ -21769,6 +22252,13 @@ TH70,Trang,2026-11-04,27.5,25.1,33.3,85,60,96,10.9,open_meteo_ecmwf_ifs
 TH70,Trang,2026-11-05,27.3,24.5,31.2,88,76,97,3.1,open_meteo_ecmwf_ifs
 TH70,Trang,2026-11-06,27.3,25.1,31.1,85,71,93,2.3,open_meteo_ecmwf_ifs
 TH70,Trang,2026-11-07,27.0,24.6,31.7,84,68,90,4.9,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-08,26.1,25.3,28.6,87,78,94,13.4,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-09,25.6,24.3,26.9,91,86,96,19.1,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-10,26.1,23.9,30.1,89,72,95,13.3,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-11,26.5,24.3,30.1,87,74,95,1.4,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-12,26.6,25.0,30.3,89,74,95,12.7,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-13,26.2,24.7,29.1,92,80,96,10.4,open_meteo_ecmwf_ifs
+TH70,Trang,2026-11-14,27.1,24.7,32.2,89,67,97,3.8,open_meteo_ecmwf_ifs
 TH71,Narathiwat,2026-01-01,26.4,24.4,28.6,81,72,91,1.1,open_meteo_era5
 TH71,Narathiwat,2026-01-02,26.7,25.0,28.6,76,68,85,0.0,open_meteo_era5
 TH71,Narathiwat,2026-01-03,26.2,24.6,28.2,78,69,85,0.4,open_meteo_era5
@@ -22080,6 +22570,13 @@ TH71,Narathiwat,2026-11-04,28.2,24.0,33.6,81,52,99,17.0,open_meteo_ecmwf_ifs
 TH71,Narathiwat,2026-11-05,28.0,24.3,33.2,81,53,99,6.5,open_meteo_ecmwf_ifs
 TH71,Narathiwat,2026-11-06,26.7,24.3,29.0,88,75,99,26.7,open_meteo_ecmwf_ifs
 TH71,Narathiwat,2026-11-07,27.7,24.8,31.6,84,59,97,3.0,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-08,26.4,24.4,29.2,90,75,97,21.0,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-09,25.6,24.5,27.6,94,80,99,50.2,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-10,25.6,24.2,27.1,94,88,98,35.1,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-11,26.6,24.4,30.0,88,72,99,20.4,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-12,26.8,24.5,31.1,91,70,99,38.0,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-13,26.2,24.3,30.5,93,68,99,21.0,open_meteo_ecmwf_ifs
+TH71,Narathiwat,2026-11-14,27.5,24.2,31.6,86,64,99,6.8,open_meteo_ecmwf_ifs
 TH72,Pattani,2026-01-01,26.6,23.1,30.8,82,67,94,1.3,open_meteo_era5
 TH72,Pattani,2026-01-02,26.8,23.4,30.4,77,62,91,0.4,open_meteo_era5
 TH72,Pattani,2026-01-03,26.6,23.7,30.4,77,62,88,0.0,open_meteo_era5
@@ -22391,6 +22888,13 @@ TH72,Pattani,2026-11-04,27.8,23.8,32.1,85,63,98,13.3,open_meteo_ecmwf_ifs
 TH72,Pattani,2026-11-05,28.0,24.1,32.8,80,56,98,2.6,open_meteo_ecmwf_ifs
 TH72,Pattani,2026-11-06,27.2,23.9,30.4,86,71,99,10.7,open_meteo_ecmwf_ifs
 TH72,Pattani,2026-11-07,27.8,25.0,31.2,81,62,94,2.4,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-08,26.4,23.7,30.0,89,72,97,19.9,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-09,25.4,24.0,27.5,93,81,98,29.1,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-10,25.3,23.1,27.7,94,88,99,35.1,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-11,26.7,24.3,30.7,87,68,97,7.4,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-12,26.5,24.4,30.5,91,75,98,31.2,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-13,25.8,24.3,30.2,94,74,99,25.7,open_meteo_ecmwf_ifs
+TH72,Pattani,2026-11-14,27.3,24.0,31.6,87,68,98,4.5,open_meteo_ecmwf_ifs
 TH73,Phatthalung,2026-01-01,26.7,23.2,31.3,84,65,98,1.4,open_meteo_era5
 TH73,Phatthalung,2026-01-02,25.9,22.8,29.6,84,70,94,2.6,open_meteo_era5
 TH73,Phatthalung,2026-01-03,26.0,23.5,28.9,84,71,94,2.2,open_meteo_era5
@@ -22702,6 +23206,13 @@ TH73,Phatthalung,2026-11-04,28.0,24.7,32.6,85,61,98,7.1,open_meteo_ecmwf_ifs
 TH73,Phatthalung,2026-11-05,27.8,24.4,32.4,86,60,98,3.4,open_meteo_ecmwf_ifs
 TH73,Phatthalung,2026-11-06,26.9,24.7,29.8,88,71,99,12.6,open_meteo_ecmwf_ifs
 TH73,Phatthalung,2026-11-07,27.2,24.7,30.0,84,72,96,8.9,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-08,26.4,25.0,28.9,88,77,94,23.6,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-09,26.0,24.8,27.0,89,82,93,46.1,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-10,25.8,24.2,28.0,91,85,95,39.4,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-11,26.2,24.6,28.7,89,78,95,18.7,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-12,26.2,24.8,28.4,90,82,97,20.1,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-13,26.2,24.9,29.6,94,76,99,10.0,open_meteo_ecmwf_ifs
+TH73,Phatthalung,2026-11-14,27.2,25.4,30.1,88,73,99,4.0,open_meteo_ecmwf_ifs
 TH74,Yala,2026-01-01,26.2,22.4,31.0,85,65,98,1.0,open_meteo_era5
 TH74,Yala,2026-01-02,26.3,22.4,30.7,79,60,96,0.0,open_meteo_era5
 TH74,Yala,2026-01-03,25.7,22.3,30.2,81,62,94,0.0,open_meteo_era5
@@ -23013,6 +23524,13 @@ TH74,Yala,2026-11-04,27.1,23.4,33.3,87,57,99,18.6,open_meteo_ecmwf_ifs
 TH74,Yala,2026-11-05,27.4,23.7,32.7,82,56,99,3.0,open_meteo_ecmwf_ifs
 TH74,Yala,2026-11-06,26.2,23.0,28.8,90,78,99,7.4,open_meteo_ecmwf_ifs
 TH74,Yala,2026-11-07,26.8,24.1,31.2,87,64,99,4.3,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-08,25.2,23.6,29.4,94,78,99,19.1,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-09,24.7,23.9,25.6,96,92,99,29.2,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-10,24.8,22.9,26.9,96,89,100,29.3,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-11,25.5,23.6,29.5,93,78,99,12.6,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-12,25.9,23.4,30.3,94,75,100,32.2,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-13,25.4,24.1,29.2,95,80,100,17.6,open_meteo_ecmwf_ifs
+TH74,Yala,2026-11-14,26.6,23.2,31.3,90,65,100,5.9,open_meteo_ecmwf_ifs
 TH75,Songkhla,2026-01-01,27.0,25.0,29.5,81,69,91,0.7,open_meteo_era5
 TH75,Songkhla,2026-01-02,27.0,25.5,28.5,79,73,85,1.5,open_meteo_era5
 TH75,Songkhla,2026-01-03,26.9,25.4,28.6,77,70,83,0.1,open_meteo_era5
@@ -23324,6 +23842,13 @@ TH75,Songkhla,2026-11-04,27.8,23.6,31.6,84,62,98,8.8,open_meteo_ecmwf_ifs
 TH75,Songkhla,2026-11-05,28.1,24.2,32.3,80,59,97,1.1,open_meteo_ecmwf_ifs
 TH75,Songkhla,2026-11-06,27.6,25.1,30.5,84,68,97,9.8,open_meteo_ecmwf_ifs
 TH75,Songkhla,2026-11-07,28.3,25.8,31.2,79,59,94,2.2,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-08,26.7,24.3,29.8,87,67,96,25.3,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-09,26.0,25.0,27.5,90,80,96,45.4,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-10,25.8,24.4,27.7,93,87,96,48.1,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-11,26.8,24.4,30.1,87,73,96,19.4,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-12,26.7,24.6,30.2,90,74,98,22.2,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-13,26.5,25.2,29.8,93,78,98,15.7,open_meteo_ecmwf_ifs
+TH75,Songkhla,2026-11-14,27.7,25.1,30.9,87,73,97,2.6,open_meteo_ecmwf_ifs
 TH76,Satun,2026-01-01,27.2,24.3,30.9,80,65,93,1.3,open_meteo_era5
 TH76,Satun,2026-01-02,27.3,23.9,31.8,74,51,89,0.0,open_meteo_era5
 TH76,Satun,2026-01-03,26.9,23.9,30.9,73,56,85,0.0,open_meteo_era5
@@ -23635,6 +24160,13 @@ TH76,Satun,2026-11-04,27.1,24.2,33.6,87,58,99,19.8,open_meteo_ecmwf_ifs
 TH76,Satun,2026-11-05,26.8,23.7,32.6,88,61,100,5.9,open_meteo_ecmwf_ifs
 TH76,Satun,2026-11-06,26.6,23.9,31.5,88,64,99,5.8,open_meteo_ecmwf_ifs
 TH76,Satun,2026-11-07,26.9,23.9,32.0,87,63,100,5.0,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-08,26.0,24.3,31.2,87,65,93,2.8,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-09,25.7,23.5,27.8,88,81,97,4.8,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-10,26.2,23.6,30.5,87,68,96,4.5,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-11,26.9,23.9,31.3,84,63,96,0.1,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-12,26.9,24.0,31.5,87,69,99,16.0,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-13,25.5,23.9,28.0,96,87,100,16.2,open_meteo_ecmwf_ifs
+TH76,Satun,2026-11-14,27.2,24.5,32.8,88,62,100,2.8,open_meteo_ecmwf_ifs
 TH77,Bangkok,2026-01-01,26.3,20.9,32.0,71,47,95,0.0,open_meteo_era5
 TH77,Bangkok,2026-01-02,26.1,20.7,31.7,65,42,86,0.0,open_meteo_era5
 TH77,Bangkok,2026-01-03,25.4,20.6,30.2,64,47,79,0.0,open_meteo_era5
@@ -23946,3 +24478,10 @@ TH77,Bangkok,2026-11-04,29.2,27.1,33.4,74,52,88,4.0,open_meteo_ecmwf_ifs
 TH77,Bangkok,2026-11-05,29.7,26.0,33.3,69,51,89,2.1,open_meteo_ecmwf_ifs
 TH77,Bangkok,2026-11-06,29.3,26.3,34.3,70,48,88,14.6,open_meteo_ecmwf_ifs
 TH77,Bangkok,2026-11-07,27.3,25.1,32.0,82,63,96,4.9,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-08,28.4,23.9,33.9,73,48,93,1.4,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-09,28.8,24.1,34.1,73,46,96,2.6,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-10,29.3,25.8,33.0,59,43,86,0.3,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-11,27.2,23.7,31.4,60,45,74,0.0,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-12,27.6,24.1,31.9,64,49,76,0.0,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-13,28.3,24.6,32.9,67,49,83,1.4,open_meteo_ecmwf_ifs
+TH77,Bangkok,2026-11-14,29.3,25.9,33.8,70,48,89,1.1,open_meteo_ecmwf_ifs

@@ -5,8 +5,8 @@
     "Latest inputs include imputed dengue cases; forecasts inherit this uncertainty",
     "Historical model trained with NASA weather; operational inputs use Open-Meteo ERA5/IFS. Check variable definitions, units and distribution shift."
   ],
-  "latest_week_end": "2026-11-07",
-  "forecast_week_start": "2026-11-08",
+  "latest_week_end": "2026-11-14",
+  "forecast_week_start": "2026-11-15",
   "ready_provinces": 77,
   "feature_columns": 54,
   "metadata_checked": true,
