@@ -9,7 +9,9 @@ from datetime import date, timedelta, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from selenium import webdriver
-from selenium.common.exceptions import WebDriverException, TimeoutException, ElementClickInterceptedException
+from selenium.common.exceptions import (WebDriverException, TimeoutException,
+                                        ElementClickInterceptedException,
+                                        StaleElementReferenceException, NoSuchWindowException)
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
@@ -22,7 +24,8 @@ ROOT = Path(__file__).resolve().parent / 'ddc_selenium_output'
 RECORDS = ROOT / 'click_recordings'
 DOWNLOADS = ROOT / 'downloads'
 ARCHIVE = ROOT / 'raw_summary'
-for p in (ROOT, DOWNLOADS, ARCHIVE, RECORDS):
+DEBUG = ROOT / 'debug'
+for p in (ROOT, DOWNLOADS, ARCHIVE, RECORDS, DEBUG):
     p.mkdir(parents=True, exist_ok=True)
 REGIONS = list(range(1, 14))  # First verify Region 7. Then [7, 8, 9], then list(range(1, 14))
 FIELDS = ['year', 'week', 'week_start', 'week_end', 'health_region',
@@ -345,8 +348,100 @@ def _click_visible(d, selectors, timeout=4):
     return False
 
 
-def open_view_data(d, main_handle, expected_names):
-    """Recorded Tableau flow: activate Top-5 CANVAS -> toolbar Download -> Data."""
+def _diagnose_popup(d, region, attempt, reason):
+    """Keep a snapshot for GitHub Actions debugging; no data is accepted here."""
+    label = f'region_{region:02d}_attempt_{attempt}'
+    try:
+        d.save_screenshot(str(DEBUG / f'{label}.png'))
+    except WebDriverException as exc:
+        print(f'  Debug screenshot unavailable: {exc}', flush=True)
+    try:
+        (DEBUG / f'{label}.html').write_text(d.page_source, encoding='utf-8')
+        (DEBUG / f'{label}.txt').write_text(reason, encoding='utf-8')
+    except (WebDriverException, OSError) as exc:
+        print(f'  Debug HTML unavailable: {exc}', flush=True)
+
+
+def _wait_for_complete_summary_grid(d, expected_count, timeout=90):
+    """Wait for real Tableau rows, not merely the visible but empty grid shell.
+
+    Require two consecutive polls with an exact row count. Any other count is
+    a retry/timeout, NEVER a valid export. CSV province names are checked later.
+    """
+    selector = '[data-tb-test-id="dataPreviewArea-data-grid"]'
+    last_count = None
+    last_logged = None
+    consecutive = 0
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        try:
+            grids = [el for el in d.find_elements(By.CSS_SELECTOR, selector)
+                     if el.is_displayed()]
+            if grids:
+                attr = grids[0].get_attribute('aria-rowcount')
+                rowcount = int(attr) if attr is not None else None
+                count = max(0, rowcount - 1) if rowcount is not None else None
+                if count != last_logged:
+                    print(f'  Tableau Summary loading: {count} / {expected_count} provinces',
+                          flush=True)
+                    last_logged = count
+                if count == expected_count:
+                    consecutive += 1
+                    if consecutive >= 2:
+                        return
+                else:
+                    consecutive = 0
+                last_count = count
+            else:
+                consecutive = 0
+        except (WebDriverException, ValueError, TypeError):
+            # The grid is often discarded and recreated during an asynchronous redraw.
+            consecutive = 0
+        time.sleep(1)
+    raise TimeoutException(
+        f'Tableau Summary remained incomplete for {timeout}s: '
+        f'{last_count} provinces in grid; chart expects {expected_count}. '
+        'No data accepted.')
+
+
+def _close_unverified_popup(d, main_handle):
+    """Close only secondary windows; keep the original Tableau tab alive."""
+    for handle in list(d.window_handles):
+        if handle == main_handle:
+            continue
+        try:
+            d.switch_to.window(handle)
+            d.close()
+        except (WebDriverException, NoSuchWindowException):
+            pass
+    d.switch_to.window(main_handle)
+
+
+def open_view_data(d, main_handle, expected_names, region=None, attempts=3):
+    """Open Tableau View Data and wait for its actual Summary rows.
+
+    Retries redraw / slow popup loading without weakening downstream CSV checks.
+    """
+    if region is None:
+        region = 0
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        print(f'  View Data attempt {attempt}/{attempts}', flush=True)
+        try:
+            return _open_view_data_once(d, main_handle, expected_names)
+        except (WebDriverException, RuntimeError, ValueError) as exc:
+            last_error = exc
+            print(f'  View Data attempt {attempt} failed: {exc}', flush=True)
+            _diagnose_popup(d, region, attempt, str(exc))
+            _close_unverified_popup(d, main_handle)
+            if attempt < attempts:
+                time.sleep(min(2 * attempt, 6))
+    raise RuntimeError(
+        f'View Data could not load verified Summary rows after {attempts} '
+        f'attempts (region {region}): {last_error}. No data accepted.')
+
+
+def _open_view_data_once(d, main_handle, expected_names):
     d.switch_to.window(main_handle)
     dismiss_overlay(d)
     existing = set(d.window_handles)
@@ -399,24 +494,17 @@ def open_view_data(d, main_handle, expected_names):
         raise RuntimeError('Unable to choose Data from the Tableau Download menu.')
     print('  Data menu item clicked; waiting for View Data popup...')
 
-    WebDriverWait(d, 25).until(lambda drv: len(set(drv.window_handles) - existing) > 0)
-    popup = next(iter(set(d.window_handles) - existing))
+    WebDriverWait(d, 60).until(
+        lambda drv: bool(set(drv.window_handles) - existing))
+    new_handles = set(d.window_handles) - existing
+    if len(new_handles) != 1:
+        raise RuntimeError(f'Expected one Tableau View Data popup, found {len(new_handles)}')
+    popup = next(iter(new_handles))
     d.switch_to.window(popup)
-    WebDriverWait(d, 25).until(lambda drv: bool([
-        el for el in drv.find_elements(By.CSS_SELECTOR,
-                                       '[data-tb-test-id="dataPreviewArea-data-grid"]')
-        if el.is_displayed()
-    ]))
-    grid = d.find_element(By.CSS_SELECTOR,
-                          '[data-tb-test-id="dataPreviewArea-data-grid"]')
-    # Wait for the data grid to settle; compare chart with popup before downloading.
-    time.sleep(1.0)
-    rowcount = int(grid.get_attribute('aria-rowcount'))
-    actual_count = rowcount - 1  # header is one row
-    print(f'  Summary grid: {actual_count} provinces (chart: {len(expected_names)})')
-    if actual_count != len(expected_names):
-        raise RuntimeError(f'Wrong Summary selection: chart has {len(expected_names)} '
-                           f'provinces but popup has {actual_count}. No data accepted.')
+    print('  View Data popup opened; waiting for Summary rows...', flush=True)
+    _wait_for_complete_summary_grid(d, len(expected_names), timeout=90)
+    print(f'  Summary grid VERIFIED: {len(expected_names)} / '
+          f'{len(expected_names)} province rows.', flush=True)
     return popup
 
 
@@ -442,7 +530,7 @@ def download_summary(d):
     print('  Summary CSV download requested.')
 
 
-def wait_new_csv(before, timeout=45):
+def wait_new_csv(before, timeout=90):
     end = time.time() + timeout
     while time.time() < end:
         downloads = list(DOWNLOADS.glob('*.crdownload'))
@@ -455,7 +543,7 @@ def wait_new_csv(before, timeout=45):
             if p.stat().st_size == size:
                 return p
         time.sleep(.5)
-    raise RuntimeError('Summary CSV did not finish downloading within 45 seconds')
+    raise RuntimeError(f'Summary CSV did not finish downloading within {timeout} seconds')
 
 
 def parse_summary(csv_path, year, week, start, end, region):
@@ -604,7 +692,7 @@ def main():
                 print('  Chart provinces:', expected_names)
                 before = {(p.name, p.stat().st_size, p.stat().st_mtime_ns)
                           for p in DOWNLOADS.glob('*.csv')}
-                popup = open_view_data(driver, main_handle, expected_names)
+                popup = open_view_data(driver, main_handle, expected_names, region=region)
                 download_summary(driver)
                 exported = wait_new_csv(before)
                 rows = parse_summary(exported, year, week, start, end, region)
@@ -629,10 +717,11 @@ def main():
                 save_csv(weekly_path, results)
                 print(f'  Weekly CSV saved: {len(results)} rows')
             except Exception as e:
-                print('  STOPPED:', e)
+                print('  STOPPED:', e, flush=True)
+                _diagnose_popup(driver, region, 'final', str(e))
                 print('  Previous verified regions remain saved in the weekly CSV.')
                 try:
-                    driver.save_screenshot(str(ROOT / f'debug_region_{region:02d}.png'))
+                    driver.save_screenshot(str(DEBUG / f'debug_region_{region:02d}.png'))
                 except WebDriverException:
                     pass
                 break
