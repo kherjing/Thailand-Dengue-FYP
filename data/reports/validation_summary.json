@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "Unlisted DDC provinces are unknown, not zero"
+  ],
+  "weeks": 47,
+  "province_week_rows": 3619,
+  "observed_case_rows": 2771,
+  "unobserved_case_rows": 848,
+  "complete_weather_rows": 3619,
+  "incomplete_weather_rows": 0
+}

@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 
 ROOT=Path(__file__).resolve().parents[1]
 STAGE=ROOT/'.pipeline_staging'
@@ -59,6 +59,86 @@ OUTPUTS={
  'data/reports/thailand_risk_validation.json',
 }
 
+def expected_ddc_period(year, week):
+    """DDC reporting calendar: partial Week 1, then Sunday–Saturday weeks."""
+    jan1 = date(year, 1, 1)
+    first_saturday = jan1 + timedelta(days=(5 - jan1.weekday()) % 7)
+    if week == 1:
+        return jan1, first_saturday
+    begin = first_saturday + timedelta(days=1 + (week - 2) * 7)
+    if begin.year != year:
+        raise ValueError(f'Invalid week number {year} W{week}')
+    return begin, min(begin + timedelta(days=6), date(year, 12, 31))
+
+
+def parse_ddc_date(value, expected):
+    """Normalize DDC CSV dates against the official reporting year/week.
+
+    DDC master rows can contain DD/MM/YYYY, MM/DD/YYYY, ISO, or
+    previously date-swapped ISO strings. The independent year/week columns
+    determine the period; inconsistent supplied dates are warned about.
+    The original CSV is never modified in place by the forecast runner.
+    """
+    raw = str(value).strip()
+    formats = ('%Y-%m-%d', '%d/%m/%Y', '%m/%d/%Y',
+               '%d-%m-%Y', '%m-%d-%Y', '%Y/%m/%d')
+    candidates = set()
+    for fmt in formats:
+        try:
+            parsed = datetime.strptime(raw, fmt).date()
+        except ValueError:
+            continue
+        candidates.add(parsed)
+        if fmt == '%Y-%m-%d':
+            try:
+                candidates.add(date(parsed.year, parsed.day, parsed.month))
+            except ValueError:
+                pass
+    if not candidates:
+        raise ValueError(f'Unparseable DDC date {raw!r}; expected {expected.isoformat()}')
+    if not any(c.year == expected.year for c in candidates):
+        raise ValueError(f'DDC date year disagrees with reporting year: {raw!r}')
+    # Never trust ambiguous text over the DDC year/week schedule.
+    # Non-matching values are logged for investigation but normalized.
+    if expected not in candidates:
+        _warn_ddc_date(raw, expected, sorted(d.isoformat() for d in candidates))
+    return expected
+
+
+_DDC_DATE_WARNINGS = set()
+
+
+def _warn_ddc_date(raw, expected, interpretations):
+    """Print at most one warning per distinct bad input/date combination."""
+    token = (raw, expected.isoformat())
+    if token in _DDC_DATE_WARNINGS:
+        return
+    _DDC_DATE_WARNINGS.add(token)
+    print('WARNING DDC_DATE_NORMALIZED:', repr(raw), '->',
+          expected.isoformat(), '(year/week authoritative;',
+          'parsed candidates:', interpretations, ')', flush=True)
+
+
+def canonical_ddc_period(row):
+    year, week = int(row['year']), int(row['week'])
+    if not 1 <= week <= 53:
+        raise ValueError(f'Invalid DDC week number {year} W{week}')
+    exp_start, exp_end = expected_ddc_period(year, week)
+    return (parse_ddc_date(row['week_start'], exp_start),
+            parse_ddc_date(row['week_end'], exp_end))
+
+
+def normalized_master_rows():
+    """Validate the master, then output ISO dates for all downstream scripts."""
+    with MASTER.open(encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        begin, end = canonical_ddc_period(row)
+        row['week_start'] = begin.isoformat()
+        row['week_end'] = end.isoformat()
+    return rows
+
+
 def validate_master():
     if not MASTER.exists(): raise FileNotFoundError(f'DDC master missing: {MASTER}')
     with MASTER.open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
@@ -66,12 +146,11 @@ def validate_master():
     groups={}; seen=set(); weeks={}
     for row in rows:
         y=int(row['year']); w=int(row['week']); region=int(row['health_region'])
-        begin=date.fromisoformat(row['week_start']); end=date.fromisoformat(row['week_end'])
+        begin,end=canonical_ddc_period(row)
         if y != begin.year or not 1<=region<=13 or not 1<=w<=53 or int(row['dengue_cases'])<0:
             raise ValueError(f'Invalid DDC row {row}')
         jan1=date(y,1,1); first_saturday=jan1+timedelta(days=(5-jan1.weekday())%7)
-        if not ((w==1 and begin==jan1 and end==first_saturday) or
-                (w>1 and begin.weekday()==6 and end.weekday()==5 and (end-begin).days==6 and end.year==y)):
+        if (begin, end) != expected_ddc_period(y, w):
             raise ValueError(f'Invalid DDC week {y} W{w}: {begin} to {end}')
         key=(y,w,region,row['province_th'].strip())
         if key in seen:raise ValueError(f'Duplicate DDC province-week: {key}')
@@ -103,7 +182,14 @@ def prepare():
         copy_file(src,STAGE/'scripts'/src.name)
     for item in NEEDED:
         copy_file(ROOT/item,STAGE/item)
-    copy_file(MASTER,STAGE/'data/raw/thailand_ddc_weekly_master.csv')
+    # Downstream merge scripts expect sortable ISO dates; do not mutate source master.
+    staged_master = STAGE/'data/raw/thailand_ddc_weekly_master.csv'
+    staged_master.parent.mkdir(parents=True, exist_ok=True)
+    rows = normalized_master_rows()
+    with staged_master.open('w', encoding='utf-8-sig', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
     # Reuse previous daily weather to reduce API calls and risk of rate limits.
     daily=ROOT/'data/raw/thailand_weather_daily.csv'
     if daily.is_file():copy_file(daily,STAGE/'data/raw/thailand_weather_daily.csv')
@@ -147,7 +233,7 @@ def publish(start, end):
         'forecast_week_start':start,
         'input_week_end':end.isoformat(),
         'province_count':77,
-        'method':'XGBoost direct one-week-ahead',
+        'method':'LightGBM direct one-week-ahead',
         'published_outputs':sorted(OUTPUTS),
         'status':'validated',
     }
@@ -162,6 +248,9 @@ def main():
     args=ap.parse_args()
     for rel in NEEDED:
         if not (ROOT/rel).is_file():raise FileNotFoundError(f'Missing required pipeline input: {rel}')
+    metadata=json.loads((ROOT/'artifacts_fyp/five_ml_model_training/selected_model_metadata.json').read_text(encoding='utf-8'))
+    if metadata.get('selected_model') != 'LightGBM' or metadata.get('mode') != 'dengue_weather':
+        raise ValueError('Please upload freshly trained LightGBM dengue_weather metadata and model before running forecast.')
     latest=validate_master()
     if args.check_inputs:
         print('PREFLIGHT PASS: required inputs present and DDC master valid')

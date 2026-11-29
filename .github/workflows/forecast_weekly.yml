@@ -35,7 +35,7 @@ jobs:
           python -m pip install -r requirements-forecast.txt
       - name: Validate inputs and reporting chronology
         run: python -u scripts/run_weekly_pipeline.py --check-inputs
-      - name: Update weather, estimate missing cases and forecast 1 week
+      - name: Update weather, estimate missing cases and forecast 1 week with LightGBM
         run: python -u scripts/run_weekly_pipeline.py
       - name: Commit validated dashboard outputs as one update
         run: |

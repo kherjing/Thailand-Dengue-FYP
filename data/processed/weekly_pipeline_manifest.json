@@ -1,0 +1,23 @@
+{
+  "forecast_week_start": "2026-11-22",
+  "input_week_end": "2026-11-21",
+  "province_count": 77,
+  "method": "LightGBM direct one-week-ahead",
+  "published_outputs": [
+    "data/interim/thailand_weather_weekly.csv",
+    "data/processed/thailand_cases_estimated.csv",
+    "data/processed/thailand_merged_raw.csv",
+    "data/processed/thailand_ml_features.csv",
+    "data/processed/thailand_next_week_forecast.csv",
+    "data/processed/thailand_next_week_risk.csv",
+    "data/processed/thailand_risk_thresholds.csv",
+    "data/raw/thailand_weather_daily.csv",
+    "data/reports/health_region_week_coverage.csv",
+    "data/reports/missing_province_weeks.csv",
+    "data/reports/ml_feature_validation.json",
+    "data/reports/thailand_forecast_validation.json",
+    "data/reports/thailand_risk_validation.json",
+    "data/reports/validation_summary.json"
+  ],
+  "status": "validated"
+}

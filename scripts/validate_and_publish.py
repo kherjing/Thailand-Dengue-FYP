@@ -4,7 +4,7 @@ A run may collect Week 43 even when a provisional Week 44 exists in the master.
 The *current run* is identified from its weekly CSV, NOT max(master.week).
 """
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 import csv
 import os
 import re
@@ -28,8 +28,79 @@ def read_records(p):
         return list(reader)
 
 
+def expected_ddc_period(year, week):
+    """DDC reporting calendar: partial Week 1, then Sunday–Saturday weeks."""
+    jan1 = date(year, 1, 1)
+    first_saturday = jan1 + timedelta(days=(5 - jan1.weekday()) % 7)
+    if week == 1:
+        return jan1, first_saturday
+    begin = first_saturday + timedelta(days=1 + (week - 2) * 7)
+    if begin.year != year:
+        raise ValueError(f'Invalid week number {year} W{week}')
+    return begin, min(begin + timedelta(days=6), date(year, 12, 31))
+
+
+def parse_ddc_date(value, expected):
+    """Normalize DDC CSV dates against the official reporting year/week.
+
+    DDC master rows can contain DD/MM/YYYY, MM/DD/YYYY, ISO, or
+    previously date-swapped ISO strings. The independent year/week columns
+    determine the period; inconsistent supplied dates are warned about.
+    The original CSV is never modified in place by the forecast runner.
+    """
+    raw = str(value).strip()
+    formats = ('%Y-%m-%d', '%d/%m/%Y', '%m/%d/%Y',
+               '%d-%m-%Y', '%m-%d-%Y', '%Y/%m/%d')
+    candidates = set()
+    for fmt in formats:
+        try:
+            parsed = datetime.strptime(raw, fmt).date()
+        except ValueError:
+            continue
+        candidates.add(parsed)
+        if fmt == '%Y-%m-%d':
+            try:
+                candidates.add(date(parsed.year, parsed.day, parsed.month))
+            except ValueError:
+                pass
+    if not candidates:
+        raise ValueError(f'Unparseable DDC date {raw!r}; expected {expected.isoformat()}')
+    if not any(c.year == expected.year for c in candidates):
+        raise ValueError(f'DDC date year disagrees with reporting year: {raw!r}')
+    # Never trust ambiguous text over the DDC year/week schedule.
+    # Non-matching values are logged for investigation but normalized.
+    if expected not in candidates:
+        _warn_ddc_date(raw, expected, sorted(d.isoformat() for d in candidates))
+    return expected
+
+
+_DDC_DATE_WARNINGS = set()
+
+
+def _warn_ddc_date(raw, expected, interpretations):
+    """Print at most one warning per distinct bad input/date combination."""
+    token = (raw, expected.isoformat())
+    if token in _DDC_DATE_WARNINGS:
+        return
+    _DDC_DATE_WARNINGS.add(token)
+    print('WARNING DDC_DATE_NORMALIZED:', repr(raw), '->',
+          expected.isoformat(), '(year/week authoritative;',
+          'parsed candidates:', interpretations, ')', flush=True)
+
+
+def canonical_ddc_period(row):
+    year, week = int(row['year']), int(row['week'])
+    if not 1 <= week <= 53:
+        raise ValueError(f'Invalid DDC week number {year} W{week}')
+    exp_start, exp_end = expected_ddc_period(year, week)
+    return (parse_ddc_date(row['week_start'], exp_start),
+            parse_ddc_date(row['week_end'], exp_end))
+
+
 def period(row):
-    return (int(row['year']),int(row['week']),row['week_start'],row['week_end'])
+    return (int(row['year']), int(row['week']),
+            canonical_ddc_period(row)[0].isoformat(),
+            canonical_ddc_period(row)[1].isoformat())
 
 
 def check_records(rows,label,require_complete=False):
@@ -57,9 +128,9 @@ def check_records(rows,label,require_complete=False):
         if y != a.year:
             raise SystemExit(f'FAILED: year does not match week_start in {label}: {r!r}')
         key=(y,w)
-        if key in week_dates and week_dates[key]!=(start,end):
+        if key in week_dates and week_dates[key]!=(a.isoformat(),b.isoformat()):
             raise SystemExit(f'FAILED: conflicting period dates {key} in {label}')
-        week_dates[key]=(start,end)
+        week_dates[key]=(a.isoformat(),b.isoformat())
         unique=(y,w,region,r['province_th'].strip())
         if unique in seen:
             raise SystemExit(f'FAILED: duplicate {label} province {unique}')
@@ -118,6 +189,11 @@ def main():
     recovered=[r for r in collected if period(r)[:2]!=new_period[:2] and period(r)[:2] not in retained_keys]
     merged=retained+recovered+fresh
     check_records(merged,'merged historical master')
+    # Standardize the published master to ISO after validation, for all readers.
+    for r in merged:
+        a, b = canonical_ddc_period(r)
+        r['week_start'] = a.isoformat()
+        r['week_end'] = b.isoformat()
     merged.sort(key=lambda r:(r['week_start'],int(r['health_region']),r['province_th']))
 
     DST.mkdir(parents=True,exist_ok=True)

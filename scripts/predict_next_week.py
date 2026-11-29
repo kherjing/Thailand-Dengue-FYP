@@ -1,4 +1,4 @@
-"""Phase 5: produce next-week Thailand province forecasts with the selected XGBoost.
+"""Phase 5: produce next-week Thailand province forecasts with the selected LightGBM.
 
 Requires Phase 4 output and the saved 2016–2025 fitted model/metadata.
     python scripts/predict_next_week.py
@@ -29,6 +29,8 @@ def main():
             raise FileNotFoundError(f'{label} file missing: {path(filename)}')
     df = pd.read_csv(path(args.input), encoding='utf-8-sig', dtype={'province_id': str}, low_memory=False)
     metadata = json.loads(path(args.metadata).read_text(encoding='utf-8'))
+    if metadata.get('selected_model') != 'LightGBM' or metadata.get('mode') != 'dengue_weather':
+        raise ValueError('Forecast requires newly CV-selected LightGBM + dengue_weather metadata.')
     model = joblib.load(path(args.model))  # Only use your own trusted joblib file.
     errors, warnings, latest = inspect_features(df, metadata, model, args.expected_provinces)
     if errors:
@@ -83,7 +85,7 @@ def main():
     print('Provinces:', len(result))
     print('Predicted dengue cases (total):', int(result['predicted_cases'].sum()))
     print('Saved:', destination)
-    print('NOTE: Predictions are estimates, not DDC observations. Test MAE is from 2025 model selection, not validation on this forecast week.')
+    print('NOTE: Predictions are estimates, not DDC observations. LightGBM selected using chronological CV MAE; 2025 test metrics are retrospective.')
 
 
 if __name__ == '__main__':

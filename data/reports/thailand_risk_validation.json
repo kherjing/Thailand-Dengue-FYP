@@ -5,11 +5,11 @@
     "Population from a prior year was used as a proxy for the forecast year",
     "Risk categories are study-defined P50/P75 incidence bands, not official Thailand DDC cutoffs"
   ],
-  "forecast_week_start": "2026-11-01",
+  "forecast_week_start": "2026-11-22",
   "forecast_rows": 77,
   "risk_counts": {
-    "Low": 54,
+    "Low": 53,
     "Moderate": 8,
-    "High": 15
+    "High": 16
   }
 }
