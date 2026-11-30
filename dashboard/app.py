@@ -37,6 +37,13 @@ GEOJSON = HERE / 'assets/thailand_adm1.geojson'  # Optional 77 province polygons
 COLORS = {'Low':'#2fc99a', 'Moderate':'#f2b84b', 'High':'#fc647b'}
 STEPS = ['Dengue Risk Map','Latest Weekly DDC Reports','Province Analytics','Environmental Insights','Model Performance']
 
+@st.cache_resource(show_spinner=False, max_entries=2)
+def _trusted_lightgbm_model(model_path: str, modified_ns: int):
+    """Load the local trusted LightGBM pipeline once per model-file revision."""
+    import joblib
+    return joblib.load(model_path)
+
+
 st.set_page_config(page_title='Thailand Dengue Risk | Forecast Analytics',page_icon='🦟',layout='wide',initial_sidebar_state='expanded')
 try:
     begin_github_render()
@@ -994,7 +1001,7 @@ elif page=='Environmental Insights':
             from sklearn.pipeline import Pipeline
 
             # Only load model artifacts produced by this trusted project.
-            obj = joblib.load(model_path)
+            obj = _trusted_lightgbm_model(str(model_path), model_path.stat().st_mtime_ns)
             md = load_json(META)
             if not isinstance(md, dict):
                 raise ValueError('Model metadata is missing or invalid.')

@@ -6,6 +6,8 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from backend import github_source as source
 import re
+from functools import lru_cache
+import pandas as pd
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard Data"])
 
@@ -46,18 +48,39 @@ def pinned_snapshot(revision):
     return snap
 
 
+@lru_cache(maxsize=48)
+def _check_validated_artifact(path_string, file_mtime_ns, data_mode, repo, sha):
+    """Validate an immutable, commit-pinned CSV once per process.
+
+    File modification time invalidates this cache in local mode too.
+    Only successful validations are cached.
+    """
+    frame = pd.read_csv(path_string, encoding="utf-8-sig", low_memory=False,
+                        dtype={"province_id": str})
+    if frame.empty or frame.columns.duplicated().any():
+        raise HTTPException(503, "Empty CSV or duplicate columns")
+    snap = {"mode": data_mode, "repository": repo, "sha": sha}
+    source.assert_validated_forecast(snap, frame)
+    return True
+
+
 @router.get("/artifacts/{artifact_key}")
 def artifact(artifact_key: str, revision: str | None = Query(default=None)):
     path = CSV_ARTIFACTS.get(artifact_key) or JSON_ARTIFACTS.get(artifact_key)
     if path is None:
         raise HTTPException(404, "Unknown dashboard artifact")
     snap = pinned_snapshot(revision)
-    # Failure is explicit. Never substitute old local operational data.
     target = source.resolve(path, snap, required=True)
     if artifact_key in ("risk", "forecast"):
-        df = source.csv(path, snap)
-        source.assert_validated_forecast(snap, df)
+        try:
+            _check_validated_artifact(str(target), target.stat().st_mtime_ns,
+                                      snap["mode"], snap["repository"], snap["sha"])
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(503, f"Cannot validate {artifact_key}: {exc}") from exc
     mime = "application/json" if artifact_key in JSON_ARTIFACTS else "text/csv"
+    # Keep responses private: repository artifacts may not be public.
     return FileResponse(target, media_type=mime,
         headers={"X-Source-Commit": snap["sha"], "X-Data-Artifact": artifact_key,
-                 "Cache-Control": "no-store"})
+                 "Cache-Control": "private, no-store"})

@@ -14,21 +14,16 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 import pandas as pd
 from fastapi import HTTPException
-import os
-from pathlib import Path
 from dotenv import load_dotenv
 
-
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", override=False)
-
-ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(ROOT / ".env", override=False)
-
-ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(tempfile.gettempdir()) / "thailand_dengue_backend_snapshots"
 _LOCK = threading.Lock()
 _REVISIONS = {}
+# Refresh the GitHub head at most once per minute per application process.
+# This does NOT cache or replace published data files: files remain pinned by SHA.
+_REVISION_TTL_SECONDS = 60
 
 
 def mode():
@@ -59,19 +54,20 @@ def _read_url(url, *, authorized=False):
 
 
 def current_snapshot():
-    import json
-    import os
-    import re
-    from urllib.parse import quote
-    from urllib.error import HTTPError, URLError
+    """Resolve the latest GitHub revision, with a short thread-safe TTL.
 
-    # Prefer your existing .env variable names.
+    Unchanged SHA means existing commit-pinned file cache remains valid.
+    Failed lookups are never cached or silently replaced with stale revisions.
+    """
+    data_mode = mode()
     repo = (
         os.getenv("GITHUB_REPO")
         or os.getenv("THAILAND_GITHUB_REPO")
         or "kherjing/Thailand-Dengue-FYP"
     ).strip().strip("/")
-
+    if repo.startswith("https://github.com/"):
+        repo = repo.removeprefix("https://github.com/")
+    repo = repo.removesuffix(".git")
     branch = (
         os.getenv("GITHUB_BRANCH")
         or os.getenv("THAILAND_GITHUB_BRANCH")
@@ -79,74 +75,46 @@ def current_snapshot():
     ).strip()
 
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
-        raise HTTPException(
-            status_code=503,
-            detail=f"Invalid GitHub repository format: {repo}"
-        )
-
+        raise HTTPException(503, f"Invalid GitHub repository: {repo}")
     if not branch:
-        raise HTTPException(
-            status_code=503,
-            detail="GitHub branch is not configured"
-        )
+        raise HTTPException(503, "GitHub branch is not configured")
 
-    url = (
-        f"https://api.github.com/repos/{repo}/commits/"
-        f"{quote(branch, safe='')}"
-    )
+    if data_mode == "local":
+        return {"mode": "local", "repository": repo,
+                "branch": branch, "sha": "local", "commit_time": ""}
 
-    try:
-        obj = json.loads(
-            _read_url(url, authorized=True)
-        )
+    key = (repo, branch)
+    # Lock ensures concurrent page requests share one revision lookup.
+    with _LOCK:
+        now = time.monotonic()
+        saved = _REVISIONS.get(key)
+        if saved is not None and now < saved[0]:
+            return saved[1].copy()
 
-        sha = str(obj["sha"])
+        url = (f"https://api.github.com/repos/{repo}/commits/"
+               f"{quote(branch, safe='')}")
+        try:
+            obj = json.loads(_read_url(url, authorized=True))
+            sha = str(obj["sha"])
+            if not re.fullmatch(r"[0-9a-fA-F]{40}", sha):
+                raise ValueError("Invalid GitHub commit SHA")
+            commit_time = str(obj.get("commit", {}).get("committer", {}).get("date", ""))
+        except HTTPError as exc:
+            detail = f"GitHub API returned HTTP {exc.code} for repository {repo}, branch {branch}. "
+            if exc.code == 404:
+                detail += "Check repository, branch and GITHUB_TOKEN permissions."
+            elif exc.code == 401:
+                detail += "GitHub authentication failed."
+            elif exc.code == 403:
+                detail += "GitHub access denied or rate limit reached."
+            raise HTTPException(503, detail) from exc
+        except (URLError, TimeoutError, ValueError, KeyError) as exc:
+            raise HTTPException(503, f"GitHub revision lookup failed: {exc}") from exc
 
-        if not re.fullmatch(r"[0-9a-fA-F]{40}", sha):
-            raise ValueError("Invalid GitHub commit SHA")
-
-        commit_time = str(
-            obj.get("commit", {})
-               .get("committer", {})
-               .get("date", "")
-        )
-
-        return {
-            "mode": "github",
-            "repository": repo,
-            "branch": branch,
-            "sha": sha,
-            "commit_time": commit_time
-        }
-
-    except HTTPError as exc:
-        message = (
-            f"GitHub API returned HTTP {exc.code} "
-            f"for repository {repo}, branch {branch}. "
-        )
-
-        if exc.code == 404:
-            message += (
-                "Check repository visibility, branch name, "
-                "and GITHUB_TOKEN permissions."
-            )
-        elif exc.code == 401:
-            message += "GitHub authentication failed."
-        elif exc.code == 403:
-            message += (
-                "GitHub access forbidden or API rate limit reached."
-            )
-
-        raise HTTPException(
-            status_code=503,
-            detail=message
-        ) from exc
-
-    except (URLError, TimeoutError, ValueError, KeyError) as exc:
-        raise HTTPException(
-            status_code=503,
-            detail=f"GitHub revision lookup failed: {exc}"
-        ) from exc
+        result = {"mode": "github", "repository": repo, "branch": branch,
+                  "sha": sha, "commit_time": commit_time}
+        _REVISIONS[key] = (time.monotonic() + _REVISION_TTL_SECONDS, result)
+        return result.copy()
 
 
 def _download(repo, sha, rel):

@@ -86,6 +86,21 @@ def validate_historical_frame(h):
     return h,p
 
 def all_history():
+    """Reuse the same prepared historical surveillance dataset across page reruns.
+
+    Commit SHA guarantees that a newly published GitHub snapshot receives
+    a different cache key; the short TTL bounds local-mode staleness.
+    """
+    revision = github_snapshot()[0] if github_mode() == "github" else "local"
+    return _all_history_cached(
+        revision,
+        os.getenv("THAILAND_USE_FASTAPI_ALL", "0"),
+        api_client.api_base_url(),
+    )
+
+
+@st.cache_data(ttl=300, max_entries=4, show_spinner=False)
+def _all_history_cached(revision, api_switch, api_url):
     # Historical 2016-2025 data are also exposed by the backend for complete
     # incidence/coverage charts; retain original population validation.
     if os.getenv("THAILAND_USE_FASTAPI_ALL", "0") == "1":
@@ -197,6 +212,7 @@ def check_polygon_geometry(g):
     return issues
 
 
+@st.cache_data(ttl=300, max_entries=2, show_spinner=False)
 def map_geometry():
     if not GEO.exists():return None,'Missing province boundaries (`dashboard/assets/thailand_adm1.geojson`). See `dashboard/assets/GEOJSON_SETUP.md`.'
     g=geojson(str(GEO),GEO.stat().st_mtime_ns)
@@ -212,6 +228,7 @@ def map_geometry():
     if not candidates:return None,'GeoJSON names could not be identified uniquely for 77 provinces.'
     return (g,candidates),None
 
+@st.cache_data(ttl=300, max_entries=4, show_spinner=False)
 def bound_geo(keys):
     bundle,err=map_geometry()
     if err:return None,None,err
