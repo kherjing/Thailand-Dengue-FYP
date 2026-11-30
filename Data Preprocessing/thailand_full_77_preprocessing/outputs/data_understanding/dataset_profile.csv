@@ -1,0 +1,9 @@
+Metric,Value
+Province-week rows,40579
+Unique provinces,77
+Unique reporting periods,527
+Duplicate province-week keys,0
+Observed dengue cases (sum),790263
+Non-7-day reporting periods,1001
+Missing current weather rows,0
+Missing next-week target rows,231

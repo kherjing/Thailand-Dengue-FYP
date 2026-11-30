@@ -132,8 +132,12 @@ def make_risk(forecast, historical, calibration_end_year=2024, population=None):
     # Strictly greater than the relevant percentile is required to move up a category.
     inc = result['predicted_weekly_incidence_per_100k']
     result['risk_level'] = np.select(
-        [inc <= result['low_cutoff_per_100k'], inc <= result['high_cutoff_per_100k']],
-        ['Low', 'Moderate'], default='High'
+        [
+            inc <= result['low_cutoff_per_100k'], 
+            inc <= result['high_cutoff_per_100k']
+        ],
+        ['Low', 'Moderate'], 
+        default='High'
     )
     result['risk_method'] = 'Province-specific historical weekly incidence P50/P75'
     result['risk_cutoffs_official'] = False

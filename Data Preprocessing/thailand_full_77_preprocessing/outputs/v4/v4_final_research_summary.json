@@ -1,0 +1,52 @@
+{
+  "source_records": 40579,
+  "canonical_rows": 40194,
+  "reassembled_split_weeks": 385,
+  "incomplete_observed_coverage": 231,
+  "complete_7day_rows": 39963,
+  "strict_forecasting_rows": 39732,
+  "NASA_current_week_missing_rows": 0,
+  "training_rows": 27720,
+  "validation_rows": 4081,
+  "testing_rows": 7931,
+  "feature_count_before_screen": 174,
+  "selected_features_train_only": 174,
+  "lstm_sequences": {
+    "train": {
+      "X_shape": [
+        25179,
+        12,
+        16
+      ],
+      "y_shape": [
+        25179
+      ]
+    },
+    "validation": {
+      "X_shape": [
+        4081,
+        12,
+        16
+      ],
+      "y_shape": [
+        4081
+      ]
+    },
+    "test": {
+      "X_shape": [
+        7931,
+        12,
+        16
+      ],
+      "y_shape": [
+        7931
+      ]
+    }
+  },
+  "n_provinces": 77,
+  "cautions": [
+    "Province-centroid NASA weather is not province area averaged",
+    "Season-adjusted correlations are exploratory associations, not causal evidence",
+    "Model performance and weather ablation require separate chronological benchmark"
+  ]
+}

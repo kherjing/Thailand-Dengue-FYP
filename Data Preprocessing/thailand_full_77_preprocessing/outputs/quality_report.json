@@ -1,0 +1,15 @@
+{
+  "source_rows": 40579,
+  "final_rows": 40579,
+  "province_count": 77,
+  "unique_source_periods": 527,
+  "short_period_rows": 1001,
+  "valid_next_period_rows": 40348,
+  "weather_missing_by_variable": {
+    "temperature": 0,
+    "rainfall": 0,
+    "humidity": 0
+  },
+  "weather_complete_rows": 40579,
+  "source_duplicate_keys": 0
+}

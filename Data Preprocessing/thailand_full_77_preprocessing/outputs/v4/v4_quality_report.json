@@ -1,0 +1,22 @@
+{
+  "source_rows": 40579,
+  "reconstructed_week_rows": 40194,
+  "matched_rows": 40194,
+  "provinces": 77,
+  "source_distinct_reporting_periods": 527,
+  "canonical_distinct_weeks": 522,
+  "partial_period_rows": 231,
+  "reassembled_split_weeks": 385,
+  "incomplete_week_rows_after_reconstruction": 231,
+  "canonical_calendar_gaps": 0,
+  "source_continuity_breaks_original": 154,
+  "observed_incomplete_coverage_rows": 231,
+  "missing_current_week_weather_rows": 0,
+  "strict_complete_week_rows": 39963,
+  "strict_target_observed_rows": 39732,
+  "strict_eligible_training_rows": 39732,
+  "lag1_missing_rows": 231,
+  "lag12_missing_rows": 1078,
+  "training_period_first": "2016-01-03",
+  "training_period_last": "2025-12-14"
+}

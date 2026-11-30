@@ -1,0 +1,78 @@
+﻿province_id,province_en,province_th,health_region,latitude,longitude
+TH01,Chiang Rai,เชียงราย,1,19.91,99.83
+TH02,Chiang Mai,เชียงใหม่,1,18.79,98.98
+TH03,Nan,น่าน,1,18.78,100.78
+TH04,Phayao,พะเยา,1,19.17,99.9
+TH05,Phrae,แพร่,1,18.14,100.14
+TH06,Mae Hong Son,แม่ฮ่องสอน,1,19.3,97.97
+TH07,Lampang,ลำปาง,1,18.29,99.49
+TH08,Lamphun,ลำพูน,1,18.58,99.01
+TH09,Tak,ตาก,2,16.88,99.13
+TH10,Phitsanulok,พิษณุโลก,2,16.82,100.26
+TH11,Phetchabun,เพชรบูรณ์,2,16.42,101.16
+TH12,Sukhothai,สุโขทัย,2,17.01,99.82
+TH13,Uttaradit,อุตรดิตถ์,2,17.62,100.1
+TH14,Kamphaeng Phet,กำแพงเพชร,3,16.48,99.52
+TH15,Chai Nat,ชัยนาท,3,15.19,100.13
+TH16,Nakhon Sawan,นครสวรรค์,3,15.7,100.14
+TH17,Phichit,พิจิตร,3,16.44,100.35
+TH18,Uthai Thani,อุทัยธานี,3,15.38,100.03
+TH19,Nonthaburi,นนทบุรี,4,13.86,100.52
+TH20,Nakhon Nayok,นครนายก,4,14.2,101.21
+TH21,Pathum Thani,ปทุมธานี,4,14.02,100.53
+TH22,Phra Nakhon Si Ayutthaya,พระนครศรีอยุธยา,4,14.35,100.57
+TH23,Lopburi,ลพบุรี,4,14.8,100.65
+TH24,Saraburi,สระบุรี,4,14.53,100.91
+TH25,Sing Buri,สิงห์บุรี,4,14.89,100.4
+TH26,Ang Thong,อ่างทอง,4,14.59,100.46
+TH27,Kanchanaburi,กาญจนบุรี,5,14.02,99.53
+TH28,Nakhon Pathom,นครปฐม,5,13.82,100.06
+TH29,Phetchaburi,เพชรบุรี,5,13.11,99.94
+TH30,Prachuap Khiri Khan,ประจวบคีรีขันธ์,5,11.82,99.8
+TH31,Ratchaburi,ราชบุรี,5,13.53,99.81
+TH32,Samut Sakhon,สมุทรสาคร,5,13.55,100.27
+TH33,Samut Songkhram,สมุทรสงคราม,5,13.41,100.0
+TH34,Suphan Buri,สุพรรณบุรี,5,14.47,100.12
+TH35,Chanthaburi,จันทบุรี,6,12.61,102.1
+TH36,Chachoengsao,ฉะเชิงเทรา,6,13.69,101.07
+TH37,Chon Buri,ชลบุรี,6,13.36,100.98
+TH38,Trat,ตราด,6,12.24,102.52
+TH39,Prachin Buri,ปราจีนบุรี,6,14.05,101.37
+TH40,Rayong,ระยอง,6,12.68,101.28
+TH41,Sa Kaeo,สระแก้ว,6,13.82,102.06
+TH42,Samut Prakan,สมุทรปราการ,6,13.6,100.6
+TH43,Kalasin,กาฬสินธุ์,7,16.43,103.51
+TH44,Khon Kaen,ขอนแก่น,7,16.44,102.84
+TH45,Maha Sarakham,มหาสารคาม,7,16.18,103.3
+TH46,Roi Et,ร้อยเอ็ด,7,16.05,103.65
+TH47,Nakhon Phanom,นครพนม,8,17.4,104.78
+TH48,Bueng Kan,บึงกาฬ,8,18.36,103.65
+TH49,Loei,เลย,8,17.49,101.73
+TH50,Sakon Nakhon,สกลนคร,8,17.16,104.15
+TH51,Nong Khai,หนองคาย,8,17.88,102.75
+TH52,Nong Bua Lam Phu,หนองบัวลำภู,8,17.2,102.44
+TH53,Udon Thani,อุดรธานี,8,17.42,102.79
+TH54,Chaiyaphum,ชัยภูมิ,9,15.81,102.03
+TH55,Nakhon Ratchasima,นครราชสีมา,9,14.97,102.1
+TH56,Buri Ram,บุรีรัมย์,9,14.99,103.1
+TH57,Surin,สุรินทร์,9,14.88,103.49
+TH58,Mukdahan,มุกดาหาร,10,16.55,104.72
+TH59,Yasothon,ยโสธร,10,15.79,104.15
+TH60,Si Sa Ket,ศรีสะเกษ,10,15.12,104.33
+TH61,Ubon Ratchathani,อุบลราชธานี,10,15.23,104.86
+TH62,Amnat Charoen,อำนาจเจริญ,10,15.86,104.63
+TH63,Krabi,กระบี่,11,8.09,98.91
+TH64,Chumphon,ชุมพร,11,10.5,99.18
+TH65,Nakhon Si Thammarat,นครศรีธรรมราช,11,8.43,99.96
+TH66,Phang Nga,พังงา,11,8.45,98.53
+TH67,Phuket,ภูเก็ต,11,7.88,98.39
+TH68,Ranong,ระนอง,11,9.97,98.63
+TH69,Surat Thani,สุราษฎร์ธานี,11,9.14,99.33
+TH70,Trang,ตรัง,12,7.56,99.61
+TH71,Narathiwat,นราธิวาส,12,6.43,101.82
+TH72,Pattani,ปัตตานี,12,6.87,101.25
+TH73,Phatthalung,พัทลุง,12,7.62,100.08
+TH74,Yala,ยะลา,12,6.54,101.28
+TH75,Songkhla,สงขลา,12,7.19,100.6
+TH76,Satun,สตูล,12,6.62,100.07
+TH77,Bangkok,กรุงเทพมหานคร,13,13.75,100.5

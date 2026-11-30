@@ -26,8 +26,17 @@ def estimate_missing_cases():
     merged = pd.read_csv(MERGED)
     bundle = joblib.load(MODEL)
 
+    # This is an independent missing-case imputation estimator, NOT the
+    # LightGBM next-week forecasting model. Never interchange the joblib files.
+    if not isinstance(bundle, dict) or not {"model", "features", "province_code_to_number"}.issubset(bundle):
+        raise ValueError(
+            "Incorrect imputation model bundle. Expected models/imputation/selected_model.joblib; "
+            "do not point this script to artifacts_fyp/five_ml_model_training/selected_model.joblib"
+        )
     model = bundle["model"]
     features = bundle["features"]
+    if not hasattr(model, "predict"):
+        raise ValueError("Imputation model does not implement predict()")
 
     # 2. Prepare province information
     historical["province_key"] = historical["province"].map(clean_name)
@@ -127,101 +136,100 @@ def estimate_missing_cases():
         validate="many_to_one",
     )
 
-    # 8. Identify missing dengue cases
-    if not df["case_status"].isin(
-        ["observed", "unobserved_top5"]
-    ).all():
+    # 8. Classify original DDC observations and unlisted Top-5 provinces.
+    if not df["case_status"].isin(["observed", "unobserved_top5"]).all():
         raise ValueError("Unexpected case_status found")
 
-    missing = df["case_status"] == "unobserved_top5"
+    direct_observed = df["case_status"].eq("observed")
+    originally_unlisted = df["case_status"].eq("unobserved_top5")
 
-    missing_features = [
-        col for col in features if col not in df.columns
-    ]
+    # A complete Top-5 listing with a last-place count of zero logically
+    # determines zero cases for every unlisted province in THAT region/week.
+    # This assumes DDC ranks the full region by case counts in descending order.
+    # Never apply the rule to fewer than five observed ranking entries.
+    if observed.duplicated(["week_start", "health_region", "province_id"]).any():
+        raise ValueError("Duplicate directly reported provinces in a region/week")
+    if observed["dengue_cases"].lt(0).any():
+        raise ValueError("Negative DDC observed counts")
 
+    has_complete_top5 = df["region_top5_count"].eq(5)
+    inferred_zero = (originally_unlisted & has_complete_top5
+                     & df["region_top5_min"].eq(0))
+    model_missing = originally_unlisted & ~inferred_zero
+
+    # Preserve the original capture/provenance separately from analytic status:
+    # the user treats deterministically known zero cases as observed,
+    # but they were NOT separately listed by DDC in the downloaded Top-5.
+    df["case_provenance"] = np.select(
+        [direct_observed, inferred_zero, model_missing],
+        ["ddc_direct", "inferred_zero_top5", "model_estimated"],
+        default="unknown",
+    )
+    df["ddc_directly_reported"] = direct_observed
+
+    # Set ALL count fields consistently, so downstream checks requiring
+    # case_status='observed' -> dengue_cases is non-null still pass.
+    df.loc[inferred_zero, "dengue_cases"] = 0
+    df.loc[inferred_zero, "case_status"] = "observed"
+
+    # Only genuinely unknown cases should be predicted by the imputation model.
+    missing_features = [col for col in features if col not in df.columns]
     if missing_features:
-        raise ValueError(
-            f"Missing model features: {missing_features}"
-        )
+        raise ValueError(f"Missing model features: {missing_features}")
 
-    X = df.loc[missing, features].copy()
-
+    X = df.loc[model_missing, features].copy()
     if X.isna().any().any():
         bad_columns = X.columns[X.isna().any()].tolist()
-        raise ValueError(
-            f"Missing feature values: {bad_columns}"
-        )
+        raise ValueError(f"Missing feature values: {bad_columns}")
 
-    # Check which missing cases have a complete Top-5 ranking
-    has_top5 = df["region_top5_count"].eq(5)
-
-    # Warn when the ranking cannot be used as an upper bound
-    uncapped = missing & ~has_top5
-
+    uncapped = model_missing & ~has_complete_top5
     if uncapped.any():
-        print(
-            "Warning:",
-            uncapped.sum(),
-            "missing cases have fewer than 5 visible regional records."
-        )
-        print("These estimates will not use a Top-5 upper limit.")
+        print("Warning:", int(uncapped.sum()),
+              "unknown cases have fewer than 5 reported regional records.")
+        print("These model estimates will not use a Top-5 upper limit.")
 
-    # 9. Predict missing dengue cases
+    # 9. Predict ONLY remaining unlisted provinces without a known zero.
     df["estimated_dengue_cases"] = np.nan
-
     if len(X) > 0:
-
-        # Predict missing dengue cases
         predictions = np.expm1(model.predict(X))
         predictions = np.maximum(predictions, 0)
 
-        # Regional Top-5 information
-        limits = df.loc[missing, "region_top5_min"].to_numpy()
-        counts = df.loc[missing, "region_top5_count"].to_numpy()
-
-        # Apply Top-5 upper bound only when five provinces are observed
+        limits = df.loc[model_missing, "region_top5_min"].to_numpy()
+        counts = df.loc[model_missing, "region_top5_count"].to_numpy()
         valid_top5 = counts == 5
-
         predictions[valid_top5] = np.minimum(
-            predictions[valid_top5],
-            limits[valid_top5]
+            predictions[valid_top5], limits[valid_top5]
         )
-
-        # If fifth-ranked province has 0 cases,
-        # all unlisted provinces must also have 0 cases
-        zero_regions = valid_top5 & (limits == 0)
-        predictions[zero_regions] = 0
-
         predictions = np.rint(predictions)
+        df.loc[model_missing, "estimated_dengue_cases"] = predictions
 
-        df.loc[missing, "estimated_dengue_cases"] = predictions
-
-    # 10. Combine original and estimated cases
+    # 10. Combine reported + deterministic zeros + model-estimated counts.
     df["cases_for_forecasting"] = df["dengue_cases"]
-
-    df.loc[missing, "cases_for_forecasting"] = df.loc[
-        missing, "estimated_dengue_cases"
+    df.loc[model_missing, "cases_for_forecasting"] = df.loc[
+        model_missing, "estimated_dengue_cases"
     ]
-
-    df["case_origin"] = np.where(
-        missing, "estimated", "observed"
-    )
-
+    df["case_origin"] = np.where(model_missing, "estimated", "observed")
     df["estimation_model"] = np.where(
-        missing, bundle.get("model_name", "RandomForest"), ""
+        model_missing, bundle.get("model_name", "RandomForest"), ""
     )
 
-    # 11. Validate results
+    # 11. Validate results and preserve original DDC data.
     if df["cases_for_forecasting"].isna().any():
         raise ValueError("Some dengue cases remain missing")
-
     if (df["cases_for_forecasting"] < 0).any():
         raise ValueError("Negative dengue cases detected")
-
-    if not df.loc[~missing, "cases_for_forecasting"].equals(
-        df.loc[~missing, "dengue_cases"]
+    if not df.loc[direct_observed, "cases_for_forecasting"].equals(
+        df.loc[direct_observed, "dengue_cases"]
     ):
-        raise ValueError("Original observed cases were modified")
+        raise ValueError("Original directly reported cases were modified")
+    if not (df.loc[inferred_zero, "dengue_cases"].eq(0).all()
+            and df.loc[inferred_zero, "case_status"].eq("observed").all()
+            and df.loc[inferred_zero, "case_origin"].eq("observed").all()
+            and df.loc[inferred_zero, "cases_for_forecasting"].eq(0).all()
+            and df.loc[inferred_zero, "estimated_dengue_cases"].isna().all()):
+        raise ValueError("Top-5 inferred zero records were not marked consistently")
+    if not df.loc[model_missing, "case_origin"].eq("estimated").all():
+        raise ValueError("Unknown provincial cases must remain model-estimated")
 
     # 12. Save output
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -230,13 +238,16 @@ def estimate_missing_cases():
 
     print("\nPHASE 3 COMPLETE")
     print("Total rows:", len(df))
-    print("Observed cases:", (~missing).sum())
-    print("Estimated cases:", missing.sum())
+    print("Directly observed DDC cases:", int(direct_observed.sum()))
+    print("Top-5 inferred zero cases (recorded as observed):", int(inferred_zero.sum()))
+    print("Total observed-status cases:", int((~model_missing).sum()))
+    print("Model-estimated cases:", int(model_missing.sum()))
     print("Missing values:", df["cases_for_forecasting"].isna().sum())
     print("\nEstimated cases summary:")
-    print(df.loc[missing, "estimated_dengue_cases"].describe())
+    print(df.loc[model_missing, "estimated_dengue_cases"].describe())
     print("\nSaved:", OUTPUT)
-    print("Note: Estimates are not verified surveillance observations.")
+    print("Note: case_provenance distinguishes DDC-direct, Top-5 inferred zero, and model estimates.")
+    print("Top-5 inferred zeros have observed status but are not separately DDC-reported.")
 
 
 def main():

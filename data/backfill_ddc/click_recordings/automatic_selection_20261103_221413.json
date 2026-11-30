@@ -1,0 +1,27 @@
+{
+  "run_at_thailand": "2026-11-03T21:14:13+07:00",
+  "headless": true,
+  "disease": "ไข้เลือดออก(รวม)",
+  "initial_week_label": "(All)",
+  "selected_week_label": "1 : 1 - 3 มกราคม 2569",
+  "week_selection_method": "custom_latest_completed_week",
+  "year": 2026,
+  "week": 1,
+  "week_start": "2026-01-01",
+  "week_end": "2026-01-03",
+  "health_regions_requested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ]
+}
