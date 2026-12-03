@@ -30,6 +30,8 @@ for p in (ROOT, DOWNLOADS, ARCHIVE, RECORDS, DEBUG):
 REGIONS = list(range(1, 14))  # First verify Region 7. Then [7, 8, 9], then list(range(1, 14))
 FIELDS = ['year', 'week', 'week_start', 'week_end', 'health_region',
           'province_th', 'dengue_cases', 'source_status']
+REGION_FIELDS = ['year', 'week', 'week_start', 'week_end', 'health_region',
+                 'regional_total_cases', 'total_source']
 MONTHS = {'มกราคม': 1, 'กุมภาพันธ์': 2, 'มีนาคม': 3, 'เมษายน': 4,
           'พฤษภาคม': 5, 'มิถุนายน': 6, 'กรกฎาคม': 7, 'สิงหาคม': 8,
           'กันยายน': 9, 'ตุลาคม': 10, 'พฤศจิกายน': 11, 'ธันวาคม': 12}
@@ -114,8 +116,12 @@ def parse_week(label):
         end = date(int(ey)-543, MONTHS[em], int(ed))
         start_year = int(sy)-543 if sy else end.year - (1 if MONTHS[sm] > end.month else 0)
         start = date(start_year, MONTHS[sm], int(sd))
-    if end-start != timedelta(days=6):
-        raise ValueError(f'Week dates do not cover 7 days: {start} to {end}')
+    duration = (end - start).days + 1
+    if not 1 <= duration <= 7 or (start.year != end.year):
+        raise ValueError(f'DDC reporting period not 1..7 days within a year: {start} to {end}')
+    if duration < 7 and not (start.month == 1 and start.day == 1 or
+                             end.month == 12 and end.day == 31):
+        raise ValueError(f'Short period is not a year-boundary DDC week: {start} to {end}')
     return week, start, end
 
 
@@ -134,6 +140,11 @@ def reporting_cutoff():
     if days_since_saturday == 0:
         days_since_saturday = 7
     cutoff = effective_day - timedelta(days=days_since_saturday)
+    # A Dec 31 DDC period is complete on Jan 1 even if Dec 31 was not Saturday.
+    # Accept it as an eligible completed report, without accepting any future week.
+    prior_dec31 = date(effective_day.year-1, 12, 31)
+    if effective_day > prior_dec31 and cutoff < prior_dec31:
+        cutoff = prior_dec31
     return now, cutoff
 
 
@@ -172,8 +183,8 @@ def select_latest_completed_week(d):
     override = os.environ.get('DDC_TARGET_WEEK_END','').strip()
     if override:
         target = date.fromisoformat(override)
-        if target.weekday() != 5:
-            raise ValueError('DDC_TARGET_WEEK_END must be a Saturday')
+        if target.weekday() != 5 and (target.month, target.day) != (12,31):
+            raise ValueError('DDC_TARGET_WEEK_END must be a Saturday or Dec 31 partial-week end')
         if target > cutoff:
             raise ValueError(f'Target {target} not safe to collect yet; cutoff {cutoff}')
         cutoff = target
@@ -201,7 +212,18 @@ def select_latest_completed_week(d):
     if not eligible:
         d.save_screenshot(str(ROOT / 'debug_no_completed_week.png'))
         raise RuntimeError(f'No eligible completed week found through {cutoff}; check dashboard dropdown')
-    newest_end=max(r[0] for r in eligible)
+    # Avoid skipping a year-end short week when the next January week is
+    # already available. Choose the oldest uncollected period AFTER the last
+    # published date. The cloud scheduler remains external.
+    history_path = ROOT / 'thailand_ddc_weekly_master.csv'
+    last_published_end = None
+    if history_path.is_file() and not override:
+        with history_path.open(encoding='utf-8-sig', newline='') as f:
+            history = list(csv.DictReader(f))
+        if history:
+            last_published_end = max(date.fromisoformat(r['week_end']) for r in history)
+    eligible_after = [r for r in eligible if last_published_end is not None and r[1] == last_published_end+timedelta(days=1)]
+    newest_end = min(r[0] for r in eligible_after) if eligible_after else max(r[0] for r in eligible)
     chosen=[r for r in eligible if r[0]==newest_end]
     chosen.sort(key=lambda r:len(r[4].text))
     end,start,week,label,element=chosen[0]
@@ -274,6 +296,72 @@ def chart_provinces(d):
     if not 1 <= len(names) <= 5:
         raise RuntimeError(f'Could not identify actual chart province labels: {names!r}')
     return names
+
+
+def parse_regional_total_csv(csv_path):
+    """Parse the recorded Tableau WK_New_Case_Count_data.csv export.
+
+    The official KPI export contains exactly one `count_report` integer row.
+    Never infer the value from top-five counts or accept a multirow export.
+    """
+    with Path(csv_path).open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or [x.strip() for x in reader.fieldnames] != ['count_report']:
+            raise ValueError(f'Wrong regional KPI CSV columns: {reader.fieldnames}')
+        rows = list(reader)
+    if len(rows) != 1:
+        raise ValueError(f'Expected exactly one regional KPI row, got {len(rows)}')
+    value = str(rows[0]['count_report']).strip().replace(',', '')
+    if not value.isdecimal():
+        raise ValueError(f'Invalid regional new-case total: {value!r}')
+    return int(value)
+
+
+def regional_total_from_dashboard(d, main_handle, region, year, week):
+    """Download the *recorded* regional-new-cases Tableau worksheet CSV.
+
+    This KPI canvas/relative click is grounded in the user's Selenium recording.
+    Uses the same Tableau Download -> Data -> Summary workflow as the Top-5.
+    """
+    canvas = 'div[id^="view2933910580923611970_4304838864410209590"] canvas.tabCanvas'
+    before = {(q.name, q.stat().st_size, q.stat().st_mtime_ns)
+              for q in DOWNLOADS.glob('*.csv')}
+    try:
+        popup = open_view_data(
+            d, main_handle, expected_names=None, region=region,
+            canvas_selector=canvas, click_fraction=(0.81, 0.50), expected_rows=1,
+        )
+        download_summary(d)
+        exported = wait_new_csv(before)
+        total = parse_regional_total_csv(exported)
+        archive_name = f'{year}_W{week:02d}_region_{region:02d}_new_cases.csv'
+        shutil.copy2(exported, ARCHIVE / archive_name)
+        return total
+    finally:
+        _close_unverified_popup(d, main_handle)
+        dismiss_overlay(d)
+
+
+def save_regional_csv(path, rows):
+    temp = path.with_suffix('.tmp')
+    with temp.open('w', newline='', encoding='utf-8-sig') as f:
+        writer = csv.DictWriter(f, fieldnames=REGION_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    temp.replace(path)
+
+
+def write_regional_master(rows, year, week):
+    path = ROOT / 'thailand_ddc_regional_totals_master.csv'
+    old = []
+    if path.exists():
+        with path.open(encoding='utf-8-sig', newline='') as f:
+            old = list(csv.DictReader(f))
+    old = [r for r in old if (str(r['year']), str(r['week'])) != (str(year), str(week))]
+    old.extend(rows)
+    old.sort(key=lambda r: (int(r['year']), int(r['week']), int(r['health_region'])))
+    save_regional_csv(path, old)
+    print('REGIONAL MASTER updated:', path)
 
 
 def dismiss_overlay(d):
@@ -417,7 +505,8 @@ def _close_unverified_popup(d, main_handle):
     d.switch_to.window(main_handle)
 
 
-def open_view_data(d, main_handle, expected_names, region=None, attempts=3):
+def open_view_data(d, main_handle, expected_names, region=None, attempts=3,
+                   canvas_selector=None, click_fraction=(0.93, 0.42), expected_rows=None):
     """Open Tableau View Data and wait for its actual Summary rows.
 
     Retries redraw / slow popup loading without weakening downstream CSV checks.
@@ -428,7 +517,9 @@ def open_view_data(d, main_handle, expected_names, region=None, attempts=3):
     for attempt in range(1, attempts + 1):
         print(f'  View Data attempt {attempt}/{attempts}', flush=True)
         try:
-            return _open_view_data_once(d, main_handle, expected_names)
+            return _open_view_data_once(d, main_handle, expected_names,
+                canvas_selector=canvas_selector, click_fraction=click_fraction,
+                expected_rows=expected_rows)
         except (WebDriverException, RuntimeError, ValueError) as exc:
             last_error = exc
             print(f'  View Data attempt {attempt} failed: {exc}', flush=True)
@@ -441,17 +532,19 @@ def open_view_data(d, main_handle, expected_names, region=None, attempts=3):
         f'attempts (region {region}): {last_error}. No data accepted.')
 
 
-def _open_view_data_once(d, main_handle, expected_names):
+def _open_view_data_once(d, main_handle, expected_names,
+                         canvas_selector=None, click_fraction=(0.93, 0.42), expected_rows=None):
     d.switch_to.window(main_handle)
     dismiss_overlay(d)
     existing = set(d.window_handles)
 
     # These worksheet and button identifiers came from the user's successful
     # click recording, NOT from guessed page coordinates.
-    canvas_selector = (
-        'div[id^="view2933910580923611970_2773759141178081259"] '
-        'canvas.tabCanvas'
-    )
+    if canvas_selector is None:
+        canvas_selector = (
+            'div[id^="view2933910580923611970_2773759141178081259"] '
+            'canvas.tabCanvas'
+        )
     canvas = WebDriverWait(d, 15).until(
         lambda drv: next((x for x in drv.find_elements(By.CSS_SELECTOR, canvas_selector)
                           if x.is_displayed()), None)
@@ -466,9 +559,10 @@ def _open_view_data_once(d, main_handle, expected_names):
         const r = arguments[0].getBoundingClientRect();
         return {x:r.x, y:r.y, width:r.width, height:r.height};
     """, canvas)
-    x = round(rect['x'] + rect['width'] * 0.93)
-    y = round(rect['y'] + rect['height'] * 0.42)
-    print(f'  Clicking Top 5 chart at ({x}, {y}), 93% width / 42% height')
+    x = round(rect['x'] + rect['width'] * click_fraction[0])
+    y = round(rect['y'] + rect['height'] * click_fraction[1])
+    print(f'  Clicking Tableau worksheet at ({x}, {y}), '
+          f'fraction={click_fraction}', flush=True)
     for kind, extra in [
         ('mouseMoved', {}),
         ('mousePressed', {'button': 'left', 'clickCount': 1}),
@@ -502,9 +596,9 @@ def _open_view_data_once(d, main_handle, expected_names):
     popup = next(iter(new_handles))
     d.switch_to.window(popup)
     print('  View Data popup opened; waiting for Summary rows...', flush=True)
-    _wait_for_complete_summary_grid(d, len(expected_names), timeout=90)
-    print(f'  Summary grid VERIFIED: {len(expected_names)} / '
-          f'{len(expected_names)} province rows.', flush=True)
+    row_count = expected_rows if expected_rows is not None else len(expected_names)
+    _wait_for_complete_summary_grid(d, row_count, timeout=90)
+    print(f'  Summary grid VERIFIED: {row_count} rows.', flush=True)
     return popup
 
 
@@ -662,6 +756,7 @@ def main():
     driver = driver_start()
     results = []
     successful = []
+    regional_results = []
     weekly_path = None
     main_handle = None
     try:
@@ -674,6 +769,7 @@ def main():
         print(f'\nConfirmed Week {week}, {start} to {end} (Year {year}).')
         print('Automatic filter choices have been logged.')
         weekly_path = ROOT / f'thailand_ddc_summary_{year}_W{week:02d}.csv'
+        regional_weekly_path = ROOT / f'thailand_ddc_regional_{year}_W{week:02d}.csv'
         main_handle = driver.current_window_handle
         for region in REGIONS:
             print(f'\n=== HEALTH REGION {region} ===')
@@ -688,6 +784,8 @@ def main():
                 if filter_value(driver, 'tabZoneId30') != 'ไข้เลือดออก(รวม)':
                     raise RuntimeError('Disease filter changed during collection')
                 choose_region(driver, region)
+                total = regional_total_from_dashboard(driver, main_handle, region, year, week)
+                print('  Regional total new cases:', total)
                 expected_names = chart_provinces(driver)
                 print('  Chart provinces:', expected_names)
                 before = {(p.name, p.stat().st_size, p.stat().st_mtime_ns)
@@ -701,6 +799,8 @@ def main():
                     raise RuntimeError(f'CSV does not match chart: '
                                        f'Missing={set(expected_names)-set(actual_names)}; '
                                        f'Extra={set(actual_names)-set(expected_names)}')
+                if sum(r['dengue_cases'] for r in rows) > total:
+                    raise RuntimeError('Top-5 case sum exceeds official region total')
                 print(f'  VERIFIED {len(rows)}/{len(expected_names)} provinces')
                 shutil.copy2(exported, ARCHIVE / f'{year}_W{week:02d}_region_{region:02d}.csv')
                 driver.close()
@@ -713,7 +813,12 @@ def main():
                     raise RuntimeError('Region filter changed during export.')
                 print('  Extracted:', [(r['province_th'], r['dengue_cases']) for r in rows])
                 results.extend(rows)
+                regional_results.append({'year': year, 'week': week,
+                    'week_start': start.isoformat(), 'week_end': end.isoformat(),
+                    'health_region': region, 'regional_total_cases': total,
+                    'total_source': 'ddc_kpi_tableau_csv'})
                 successful.append(region)
+                save_regional_csv(regional_weekly_path, regional_results)
                 save_csv(weekly_path, results)
                 print(f'  Weekly CSV saved: {len(results)} rows')
             except Exception as e:
@@ -727,6 +832,7 @@ def main():
                 break
         if successful == list(range(1, 14)) and REGIONS == list(range(1, 14)):
             write_master(results, year, week)
+            write_regional_master(regional_results, year, week)
         else:
             print('MASTER NOT UPDATED: all 13 regions were not verified.')
         print('Saved week:', weekly_path if weekly_path and weekly_path.exists() else 'none')

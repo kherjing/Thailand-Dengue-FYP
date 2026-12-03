@@ -148,7 +148,7 @@ def apply_top5_zero_rule(history):
 def page_ddc_reports():
     # Keep all six dashboard pages; modify only the DDC Reports page.
     st.title('Latest Weekly DDC Reports')
-    st.caption('Weekly dengue surveillance from Thailand DDC. Unlisted Top-5 provinces remain unknown, not zero.')
+    st.caption('Explore the latest Thailand DDC weekly provincial reports. Select a year, week, health region or province to inspect reported cases; provinces absent from the Top-5 extraction are not verified zero cases.')
     try:
         history, populations, refs = all_history()
         history = apply_top5_zero_rule(history)
@@ -162,6 +162,7 @@ def page_ddc_reports():
 
     # National DDC headline figures now appear on the Overview page.
     st.markdown('#### Reporting selection')
+    st.caption('Choose the reporting period and geographic scope, then adjust the history length used by the charts below.')
     a, b, c, d, e = st.columns([.8, .8, 1.1, 1.35, .9], gap='small')
     with a:
         year = st.selectbox('Reporting year', years, index=len(years)-1, key='ddc_year')
@@ -212,12 +213,12 @@ def page_ddc_reports():
                            file_name=f'ddc_observed_{year}_week_{week}.csv', mime='text/csv')
 
     st.markdown('#### Provincial reporting insights')
-    st.caption('Top reporting provinces and recent weekly case activity. ' +
-               'The trend distinguishes complete geographic coverage from observed subsets.')
+    st.caption('Compare provinces by reported cases or incidence, and review how observed dengue activity changes across reporting weeks.')
     # Responsive Streamlit columns; no extra two coverage/heatmap plots.
     left_chart, right_chart = st.columns([1, 1.15], gap='medium')
     with left_chart, st.container(border=True):
         st.markdown('##### Top reporting provinces')
+        st.caption('Switch between reported case counts and incidence per 100,000 to rank provinces using different measures of dengue burden.')
         metric = st.radio('Ranking metric',['Cases','Incidence /100k'],horizontal=True,key='ddc_ranking')
         field = 'dengue_cases' if metric == 'Cases' else 'incidence'
         ranked = observed.loc[observed[field].notna()].nlargest(10, field).sort_values(field)
@@ -237,6 +238,7 @@ def page_ddc_reports():
             st.plotly_chart(chart_theme(fig,465), use_container_width=True)
     with right_chart, st.container(border=True):
         st.markdown('##### Weekly reported dengue cases')
+        st.caption('Track observed dengue reports over time. Amber markers show incomplete provincial coverage and must not be interpreted as full national totals.')
         trend = (scoped.loc[scoped.week_start.le(week_start)]
                  .groupby(['week_start','week_end'],as_index=False).agg(
                      observed=('available','sum'),

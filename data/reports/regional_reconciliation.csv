@@ -1,0 +1,14 @@
+﻿year,week,week_start,health_region,regional_total_cases,top5_sum,residual_cases,observed_provinces,unlisted_provinces,method,assigned_total,unallocated_regional_cases,kpi_conflict,fully_reconciled
+2026,48,2026-11-22,1,47,49,-2,5,3,kpi_conflict_assumed_zero,49,-2,True,False
+2026,48,2026-11-22,2,26,26,0,5,0,none_needed,26,0,False,True
+2026,48,2026-11-22,3,18,18,0,5,0,none_needed,18,0,False,True
+2026,48,2026-11-22,4,126,112,14,5,3,historical_weekly_share_rank_conflict,124,2,False,False
+2026,48,2026-11-22,5,212,184,28,5,3,historical_weekly_share,212,0,False,True
+2026,48,2026-11-22,6,205,195,10,5,3,historical_weekly_share_rank_conflict,204,1,False,False
+2026,48,2026-11-22,7,28,27,1,4,0,kpi_positive_gap_no_unlisted,27,1,False,False
+2026,48,2026-11-22,8,7,5,2,5,2,assumed_zero_top5_unallocated,5,2,False,False
+2026,48,2026-11-22,9,40,41,-1,4,0,kpi_conflict_direct_only,41,-1,True,False
+2026,48,2026-11-22,10,16,13,3,5,0,kpi_positive_gap_no_unlisted,13,3,False,False
+2026,48,2026-11-22,11,139,129,10,5,2,historical_weekly_share_rank_conflict,137,2,False,False
+2026,48,2026-11-22,12,270,222,48,5,2,historical_weekly_share_rank_conflict,240,30,False,False
+2026,48,2026-11-22,13,382,398,-16,1,0,kpi_conflict_direct_only,398,-16,True,False

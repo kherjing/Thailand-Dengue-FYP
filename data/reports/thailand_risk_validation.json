@@ -8,8 +8,8 @@
   "forecast_week_start": "2026-11-29",
   "forecast_rows": 77,
   "risk_counts": {
-    "Low": 50,
-    "Moderate": 12,
+    "Low": 49,
+    "Moderate": 13,
     "High": 15
   }
 }

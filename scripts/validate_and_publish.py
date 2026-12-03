@@ -123,7 +123,10 @@ def check_records(rows,label,require_complete=False):
         valid_full_week = (a.weekday() == 6 and b.weekday() == 5
                            and b - a == timedelta(days=6)
                            and a.year == b.year)
-        if not (valid_week1 or (w > 1 and valid_full_week)):
+        valid_year_end = (w > 1 and a.weekday() == 6
+                          and b == date(y,12,31) and a.year == y
+                          and 1 <= (b-a).days + 1 < 7)
+        if not (valid_week1 or (w > 1 and valid_full_week) or valid_year_end):
             raise SystemExit(f'FAILED: invalid DDC reporting week in {label}: {start} to {end}')
         if y != a.year:
             raise SystemExit(f'FAILED: year does not match week_start in {label}: {r!r}')

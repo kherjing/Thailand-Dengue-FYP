@@ -478,6 +478,8 @@ def page_overview():
             f'<div class="ov-kpi-foot">{escape(note)}</div>'
             '</div>', unsafe_allow_html=True)
 
+    st.caption('Monitor Thailand-wide dengue surveillance and the latest 77-province LightGBM forecast. National DDC figures are shown only when verified official totals are available.')
+
     # 4 KPI cards from the provided design, without substituting partial counts.
     columns = st.columns(4, gap='small')
     cards = [
@@ -487,7 +489,7 @@ def page_overview():
          f'DDC week {week} · reported' if week_new is not None else 'Official weekly total unavailable'),
         ('Week-over-Week', f'{delta:+.1f}%' if delta is not None else '—',
          'Official national week-to-week change' if delta is not None else 'Comparable national totals unavailable'),
-        ('Next Week Forecast', f'{next_forecast:,}' if next_forecast is not None else '—',
+        ('Current-Week Forecast', f'{next_forecast:,}' if next_forecast is not None else '—',
          'LightGBM · 77 provinces' if next_forecast is not None else 'Forecast not available'),
     ]
     for col, (label, value, note) in zip(columns, cards):
@@ -495,8 +497,12 @@ def page_overview():
             kpi(label, value, note)
 
     with st.container(border=True):
-        st.markdown('<div class="ov-card-title">Weekly Dengue Cases and Forecast</div>',
+        st.markdown('<div class="ov-card-title">National Dengue Cases: Historical Trends & Current-Week Forecast</div>',
                     unsafe_allow_html=True)
+        st.caption(
+            "Explore historical dengue case trends across Thailand's 77 provinces "
+            "and predicted cases for the current reporting week."
+        )
         # Prefer exact national weekly totals when available; otherwise label the
         # provincial Top-5 subset explicitly, and never connect it to the forecast.
         records = (history.loc[(history.year == year) & (history.week_start <= latest_start)]
@@ -556,6 +562,7 @@ def page_overview():
     with bottom_left, st.container(border=True):
         st.markdown('<div class="ov-card-title">Weather Conditions</div>',
                     unsafe_allow_html=True)
+        st.caption('Summarises the latest complete week of mean provincial temperature, humidity and rainfall across Thailand.')
         weather = csv(BASE / 'data/interim/thailand_weather_weekly.csv')
         weather_ok = False
         if weather is not None and {'week_start','province_id'}.issubset(weather.columns):
@@ -589,6 +596,7 @@ def page_overview():
     with bottom_right, st.container(border=True):
         st.markdown('<div class="ov-card-title">Provinces to Monitor</div>',
                     unsafe_allow_html=True)
+        st.caption('Highlights provinces with the highest forecast incidence per 100,000 residents, rather than the greatest absolute case counts.')
         if risk is None or not {'province_en','predicted_weekly_incidence_per_100k'}.issubset(risk.columns):
             st.info('Province forecasts are not available.')
         else:
@@ -966,13 +974,13 @@ def _render_national_forecast_trend(risk):
 def page_forecast_map(risk):
     """Restore the previous wireframe layout: filters, KPIs, map + right details."""
     st.title('Dengue Risk Map')
+    st.caption('Compare predicted dengue incidence across Thailand’s 77 provinces. Use the region and province filters to explore forecast hotspots.')
     risk=risk.copy()
     risk['predicted_weekly_incidence_per_100k']=pd.to_numeric(
         risk.predicted_weekly_incidence_per_100k,errors='coerce')
     risk['predicted_cases']=pd.to_numeric(risk.predicted_cases,errors='coerce')
     start=str(risk.forecast_week_start.iloc[0])
     end=str(risk.forecast_week_end.iloc[0])
-    st.markdown('<div class="wire-page-desc">Explore province-level forecast dengue incidence, risk patterns, and hotspots.</div>',unsafe_allow_html=True)
 
     # Previous order restored: filters above KPI cards.
     region_opts=['All Regions']+(sorted(risk.health_region.dropna().astype(str).unique().tolist(), key=lambda v:(0,int(float(v))) if v.replace('.','',1).isdigit() else (1,v))
@@ -999,7 +1007,7 @@ def page_forecast_map(risk):
     with left:
         with st.container(border=True):
             st.markdown('#### Forecast Risk Choropleth')
-            st.caption('77-province predicted weekly incidence · pale blue = lower · dark blue = higher')
+            st.caption('Hover over a province to view its predicted cases and incidence per 100,000. Darker blue indicates higher incidence.')
             refs=ref_data()
             polygons,error=_validated_map_polygons(refs)
             if error:
@@ -1013,13 +1021,12 @@ def page_forecast_map(risk):
                     config={'displayModeBar':True,'displaylogo':False,
                             'scrollZoom':True,'responsive':True,
                             'modeBarButtonsToRemove':['lasso2d','select2d']})
-                st.caption(f'Incidence scale: 0–{vmax:.2f} per 100,000. Hover over a province or its border to see its cases, incidence rate and risk; use the toolbar to zoom and pan.')
     with right:
         # Restored: selected-province summary always stays above the hotspot list.
         with st.container(border=True):
             st.markdown('#### Selected Province Forecast')
+            st.caption('Select a province above for its predicted cases, incidence and risk. Otherwise, see the total for the filtered area.')
             if focus is None:
-                st.caption('Select a province to view the individual next-week forecast.')
                 selected_stats = [
                     ('Provinces in view', f'{len(filtered)} / 77'),
                     ('Predicted dengue cases', f'{int(filtered.predicted_cases.sum()):,}'),
@@ -1044,6 +1051,7 @@ def page_forecast_map(risk):
                 )
             if focus:
                 st.markdown('##### Historical → predicted')
+                st.caption('Follow recent observed or estimated provincial cases through to the latest forecast for this province.')
                 _forecast_province_history(focus, risk)
 
         # Display Top 10 hotspots only in the All Provinces view.
@@ -1052,6 +1060,7 @@ def page_forecast_map(risk):
         if focus is None:
             with st.container(border=True):
                 st.markdown('#### Forecast Hotspots · Highest Predicted Incidence')
+                st.caption('Top 10 provinces ranked by predicted incidence per 100,000, not by case count.')
                 top = (active.dropna(subset=['predicted_weekly_incidence_per_100k'])
                        .sort_values('predicted_weekly_incidence_per_100k', ascending=False)
                        .head(10).reset_index(drop=True))
@@ -1077,5 +1086,9 @@ def page_forecast_map(risk):
 
     # National observed-subset + forecast chart, replacing old ranking bar chart.
     with st.container(border=True):
-        st.markdown('#### Weekly Dengue Cases and Forecast')
+        st.markdown('#### National Dengue Cases: Historical Trends & Current-Week Forecast')
+        st.caption(
+            "Explore historical dengue case trends across Thailand's 77 provinces "
+            "and predicted cases for the current reporting week."
+        )
         _render_national_forecast_trend(risk)

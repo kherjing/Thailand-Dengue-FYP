@@ -1,268 +1,408 @@
+"""DDC regional-total reconciliation; NO imputation ML model is loaded.
 
+The official new-case KPI must be collected independently of the Top-5 chart.
+Zero residuals determine zeros. When a complete Top-5 chart ends in zero,
+all unlisted provinces are assigned ASSUMED zero, even if the regional KPI
+exceeds chart total. That discrepancy is recorded as an UNALLOCATED residual.
+Other positive residuals prefer prior-year seasonal statistical allocation.
+If valid historical weights are unavailable, deterministic bounded-midpoint values
+are used as a fallback; any unassigned cases remain in the audit.
+Original DDC records remain unchanged and provenance is retained.
+"""
 import argparse
-import re
 from pathlib import Path
-
-import joblib
 import numpy as np
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parents[1]
-
-HISTORICAL = ROOT / "data/thailand_dengue_nasa_features_FULL.csv"
-MERGED = ROOT / "data/processed/thailand_merged_raw.csv"
-MODEL = ROOT / "models/imputation/selected_model.joblib"
-OUTPUT = ROOT / "data/processed/thailand_cases_estimated.csv"
-
-
-def clean_name(value):
-    return re.sub(r"[^a-z0-9]", "", str(value).lower())
+HISTORICAL = ROOT / 'data/thailand_dengue_nasa_features_FULL.csv'
+MERGED = ROOT / 'data/processed/thailand_merged_raw.csv'
+OUTPUT = ROOT / 'data/processed/thailand_cases_estimated.csv'
+AUDIT = ROOT / 'data/reports/regional_reconciliation.csv'
 
 
-def estimate_missing_cases():
-    # 1. Load files
-    historical = pd.read_csv(HISTORICAL)
-    merged = pd.read_csv(MERGED)
-    bundle = joblib.load(MODEL)
+def normalize(v):
+    return ''.join(c for c in str(v).casefold() if c.isalnum())
 
-    # This is an independent missing-case imputation estimator, NOT the
-    # LightGBM next-week forecasting model. Never interchange the joblib files.
-    if not isinstance(bundle, dict) or not {"model", "features", "province_code_to_number"}.issubset(bundle):
-        raise ValueError(
-            "Incorrect imputation model bundle. Expected models/imputation/selected_model.joblib; "
-            "do not point this script to artifacts_fyp/five_ml_model_training/selected_model.joblib"
+
+def seasonal_shares(historical, region_rows, target_year, target_week, missing_provinces):
+    """Historical prior-year province share, 4-week calendar neighbourhood.
+
+    Uses only full provincial historical records for the named health region;
+    historical 0 totals produce no evidence. Never uses target/future years.
+    """
+    need = {'province','health_region','dengue_cases'}
+    if need - set(historical.columns):
+        raise ValueError(f'Historical allocation dataset missing: {sorted(need-set(historical.columns))}')
+    h = historical.copy()
+    # Existing historical FYP files sometimes store week_start rather than week.
+    # Use DDC's Jan-1/first-Saturday calendar, NOT ISO week numbering.
+    if 'week_start' in h.columns:
+        starts = pd.to_datetime(h['week_start'], errors='raise').dt.normalize()
+        inferred_year = starts.dt.year.astype(int)
+        jan1 = pd.to_datetime(inferred_year.astype(str) + '-01-01')
+        first_saturday = jan1 + pd.to_timedelta(
+            (5 - jan1.dt.dayofweek) % 7, unit='D')
+        inferred_week = pd.Series(
+            np.where(starts <= first_saturday, 1,
+                     ((starts - first_saturday).dt.days - 1) // 7 + 2),
+            index=h.index, dtype='int64')
+        if 'year' in h.columns:
+            years = pd.to_numeric(h['year'], errors='raise').astype(int)
+            if not years.eq(inferred_year).all():
+                raise ValueError('Historical year differs from week_start calendar year')
+        else:
+            h['year'] = inferred_year
+        # If supplied historical week numbering exists, check it is consistent.
+        # Use reporting-date-derived DDC weeks for comparisons with current DDC.
+        if 'week' in h.columns:
+            given_week = pd.to_numeric(h['week'], errors='coerce')
+            mismatch = given_week.notna() & given_week.ne(inferred_week)
+            if mismatch.any():
+                print('WARNING: Historical week labels differ from DDC Jan-1 reporting weeks; '
+                      'using dates to align seasonal weights')
+        h['week'] = inferred_week
+    elif 'week' not in h.columns or 'year' not in h.columns:
+        raise ValueError('Historical data must include week_start or both year and week')
+    h['province_key'] = h['province'].map(normalize)
+    h['year'] = pd.to_numeric(h['year'], errors='raise')
+    h['week'] = pd.to_numeric(h['week'], errors='raise')
+    h['health_region'] = pd.to_numeric(h['health_region'], errors='raise')
+    h['dengue_cases'] = pd.to_numeric(h['dengue_cases'], errors='raise')
+    region = int(region_rows['health_region'].iloc[0])
+    h = h[(h['health_region'] == region) & (h['year'] < target_year) &
+          ((h['week'] - target_week).abs() <= 4)].copy()
+    expected = set(region_rows['province_key'])
+    if h.empty or (h['dengue_cases'] < 0).any() or h['dengue_cases'].isna().any():
+        raise ValueError(f'No valid historical same-season data for region {region}, week {target_week}')
+    if h.duplicated(['province_key','year','week']).any():
+        raise ValueError('Duplicate historical province/year/week for allocation')
+    # Demand complete coverage of this health region for every historical period used.
+    complete = h.groupby(['year','week'])['province_key'].agg(lambda s: set(s) == expected)
+    dates = set(complete[complete].index.tolist())
+    if not dates:
+        raise ValueError(f'No complete historical weeks for region {region}')
+    h = h[h[['year','week']].apply(tuple, axis=1).isin(dates)]
+    # Fraction of regional cases assigned to each province, averaged by week.
+    totals = h.groupby(['year','week'])['dengue_cases'].transform('sum')
+    h = h[totals > 0].copy()
+    if h.empty:
+        raise ValueError(f'No positive regional historical total in region {region}')
+    totals = h.groupby(['year','week'])['dengue_cases'].transform('sum')
+    h['fraction'] = h['dengue_cases'] / totals
+    shares = h.groupby('province_key')['fraction'].mean()
+    weights = np.array([shares.get(p,0.) for p in missing_provinces], dtype=float)
+    if not np.isfinite(weights).all() or weights.sum() <= 0:
+        raise ValueError(f'No nonzero historical weight for missing provinces in region {region}')
+    return weights / weights.sum()
+
+
+def allocate_integer_residual(residual, weights, cap):
+    """Hamilton-style weighted integer allocation respecting Top-5 bound."""
+    weights = np.asarray(weights, dtype=float)
+    n = len(weights)
+    if residual < 0 or (cap is not None and residual > cap*n):
+        raise ValueError('Residual cannot fit the unlisted province count and Top-5 cap')
+    if n == 0:
+        if residual: raise ValueError('Positive residual but no unlisted provinces')
+        return np.empty(0,dtype=int)
+    result = np.zeros(n, dtype=int)
+    capacity = np.full(n, residual if cap is None else int(cap), dtype=int)
+    remaining = int(residual)
+    while remaining:
+        eligible = np.flatnonzero(result < capacity)
+        if not len(eligible):
+            raise ValueError('No feasible residual allocation')
+        w = weights[eligible]
+        if w.sum() <= 0: w = np.ones(len(eligible))
+        quota = remaining * w / w.sum()
+        floor = np.minimum(np.floor(quota).astype(int), capacity[eligible]-result[eligible])
+        result[eligible] += floor
+        remaining -= int(floor.sum())
+        if remaining:
+            eligible = np.flatnonzero(result < capacity)
+            # Prioritize highest fractional remainder; stable deterministic ties.
+            original_quota = remaining * weights[eligible] / (weights[eligible].sum() or 1)
+            best = eligible[int(np.argmax(original_quota))]
+            result[best] += 1
+            remaining -= 1
+    assert result.sum() == residual
+    return result
+
+
+
+def bounded_midpoint_fallback(residual, n, cap):
+    """Simple reproducible fallback, not a regional-total reconstruction.
+
+    Each unlisted province receives at most half of the fifth-ranked count
+    (round-half-up), provided sufficient regional residual remains. When the
+    combined midpoint guesses exceed the residual, distribute that residual
+    evenly without exceeding individual midpoint values.
+    """
+    if cap is None or cap <= 0 or n <= 0 or residual < 0:
+        raise ValueError('Midpoint fallback requires five reported provinces, a positive fifth-place count, and nonnegative residual')
+    per_province = (int(cap) + 1) // 2  # deterministic round-half-up for cap/2
+    target = min(int(residual), n * per_province)
+    if target == n * per_province:
+        return np.full(n, per_province, dtype=int)
+    # Distribute limited residual deterministically, equally across provinces.
+    base, extra = divmod(target, n)
+    values = np.full(n, base, dtype=int)
+    values[:extra] += 1
+    assert (values <= cap).all() and values.sum() <= residual
+    return values
+
+
+def historical_weights_or_none(historical, group, year, week, names):
+    """Fallback only for absence of usable historical allocation evidence.
+
+    Structural corruption, duplicate records, and other unexpected issues
+    still raise rather than being concealed by a fallback.
+    """
+    if historical is None:
+        return None
+    try:
+        return seasonal_shares(historical, group, year, week, names)
+    except ValueError as exc:
+        message = str(exc)
+        acceptable = (
+            'No valid historical same-season data',
+            'No complete historical weeks',
+            'No positive regional historical total',
+            'No nonzero historical weight',
         )
-    model = bundle["model"]
-    features = bundle["features"]
-    if not hasattr(model, "predict"):
-        raise ValueError("Imputation model does not implement predict()")
+        if not message.startswith(acceptable):
+            raise
+        print('WARNING: Historical shares unavailable; using bounded midpoint:', message)
+        return None
 
-    # 2. Prepare province information
-    historical["province_key"] = historical["province"].map(clean_name)
+def reconcile(merged, historical=None, allow_statistical=True):
+    required = {'year','week','week_start','health_region','province_id','province_en',
+                'case_status','dengue_cases','regional_total_cases'}
+    if required-set(merged.columns):
+        raise ValueError(f'Missing required input columns: {sorted(required-set(merged.columns))}')
+    df=merged.copy()
+    df['province_key']=df['province_en'].map(normalize)
+    df['dengue_cases']=pd.to_numeric(df['dengue_cases'],errors='coerce')
+    df['regional_total_cases']=pd.to_numeric(df['regional_total_cases'],errors='coerce')
+    if df['regional_total_cases'].isna().any() or df['dengue_cases'].dropna().lt(0).any():
+        raise ValueError('Missing official totals or negative reported cases')
+    if not df['case_status'].isin(['observed','unobserved_top5']).all():
+        raise ValueError('Invalid case_status')
+    if df.duplicated(['week_start','province_id']).any():
+        raise ValueError('Duplicate province/week')
+    df['cases_for_forecasting']=df['dengue_cases'].astype(float)
+    df['estimated_dengue_cases']=np.nan
+    df['case_origin']=np.where(df['case_status']=='observed','observed','estimated')
+    df['case_provenance']=np.where(df['case_status']=='observed','ddc_direct','unresolved')
+    df['ddc_directly_reported']=df['case_status'].eq('observed')
+    df['estimation_model']=''
+    df['allocation_method']=''
+    df['regional_top5_sum']=np.nan
+    df['regional_remaining_cases']=np.nan
+    df['unallocated_regional_cases']=0
+    audits=[]
+    keys=['year','week','week_start','health_region']
+    for key, group in df.groupby(keys,sort=True):
+        observed=group[group['case_status']=='observed']
+        missing=group[group['case_status']=='unobserved_top5']
+        if observed.empty or len(observed)>5:
+            raise ValueError(f'Invalid Top-5 observations for {key}')
+        if observed['dengue_cases'].isna().any():
+            raise ValueError(f'Observed dengue value missing {key}')
+        totals=group['regional_total_cases'].unique()
+        if len(totals)!=1 or totals[0]%1:
+            raise ValueError(f'Inconsistent official regional total: {key}')
+        total=int(totals[0]); top=int(observed['dengue_cases'].sum()); residual=total-top
+        # Different DDC Tableau snapshots may have a Top-5 sum ABOVE the KPI.
+        # This cannot be reconciled by allocating a nonnegative residual.
+        # Preserve all DDC direct counts; unlisted provinces are assumed zero
+        # by the user-selected operational rule. Audit the SIGNED discrepancy.
+        if residual < 0:
+            print(f'WARNING: DDC KPI conflict {key}: Top-5={top} > KPI={total}; '
+                  'retaining direct reports; unlisted provinces assumed zero.')
+        cap=int(observed['dengue_cases'].min()) if len(observed)==5 else None
+        # DDC KPI and Top-5 chart can disagree even with matching filters.
+        # Never silently violate a Top-5 ceiling: excess stays unallocated.
+        if residual > 0 and missing.empty:
+            # No province to receive a positive excess. Document it in audit.
+            print(f'WARNING: DDC KPI exceeds full displayed province count in {key}; '
+                  'positive difference remains unallocated.')
+        df.loc[group.index,'regional_top5_sum']=top
+        df.loc[group.index,'regional_remaining_cases']=residual
+        method='none_needed'
+        unallocated=0
+        if len(missing):
+            if residual < 0:
+                # User-selected operational fallback: do not add more provincial
+                # cases when the observed Top-5 already exceeds the regional KPI.
+                # These are ASSUMED zeros, not DDC-reported or verified zeros.
+                values=np.zeros(len(missing),dtype=int)
+                method='kpi_conflict_assumed_zero'
+                df.loc[missing.index,'case_provenance']='assumed_zero_kpi_conflict'
+                df.loc[missing.index,'estimation_model']='zero_kpi_conflict_fallback'
+                df.loc[missing.index,'estimated_dengue_cases']=values
+            elif residual==0:
+                values=np.zeros(len(missing),dtype=int)
+                df.loc[missing.index,'case_status']='observed'
+                df.loc[missing.index,'case_origin']='observed'
+                df.loc[missing.index,'dengue_cases']=0
+                df.loc[missing.index,'case_provenance']='inferred_zero_regional_total'
+                method='regional_total_zero'
+            elif cap == 0:
+                # User-selected research assumption, NOT a confirmed DDC zero.
+                # The positive KPI residual is NOT assigned to provinces.
+                values=np.zeros(len(missing),dtype=int)
+                unallocated=residual
+                # Keep original dengue_cases as NaN and case_origin=estimated.
+                # Only the operational cases_for_forecasting receives assumed zero.
+                df.loc[missing.index,'case_provenance']='assumed_zero_top5'
+                method='assumed_zero_top5_unallocated'
+            else:
+                if not allow_statistical:
+                    raise ValueError(f'Positive residual {residual} in {key}, but statistical handling disabled')
+                weights=historical_weights_or_none(
+                    historical, group, int(key[0]), int(key[1]),
+                    missing['province_key'].tolist())
+                if weights is not None:
+                    capacity = cap * len(missing) if cap is not None else residual
+                    assignable = min(residual, capacity)
+                    values=allocate_integer_residual(assignable,weights,cap)
+                    unallocated = residual - int(values.sum())
+                    df.loc[missing.index,'case_provenance']='statistically_estimated'
+                    df.loc[missing.index,'estimation_model']='historical_weekly_share'
+                    method=('historical_weekly_share_rank_conflict'
+                            if unallocated else 'historical_weekly_share')
+                else:
+                    values=bounded_midpoint_fallback(residual,len(missing),cap)
+                    unallocated=residual-int(values.sum())
+                    df.loc[missing.index,'case_provenance']='statistically_estimated'
+                    df.loc[missing.index,'estimation_model']='bounded_midpoint_fallback'
+                    method=('bounded_midpoint_fallback_unallocated' if unallocated
+                            else 'bounded_midpoint_fallback')
+                df.loc[missing.index,'estimated_dengue_cases']=values
+            df.loc[missing.index,'cases_for_forecasting']=values
+            df.loc[missing.index,'allocation_method']=method
+        allocated=int(df.loc[group.index,'cases_for_forecasting'].sum())
+        # Signed difference is positive when KPI exceeds assigned provincial data,
+        # and negative when provincial data exceed KPI. Never hide it.
+        if residual < 0 or (residual > 0 and missing.empty):
+            unallocated = total - allocated
+            if residual < 0 and missing.empty:
+                method = 'kpi_conflict_direct_only'
+            elif residual > 0 and missing.empty:
+                method = 'kpi_positive_gap_no_unlisted'
+        if allocated + unallocated != total:
+            raise ValueError(f'Regional accounting mismatch: {key}, {allocated}+{unallocated} != {total}')
+        df.loc[group.index,'unallocated_regional_cases']=unallocated
+        audits.append(dict(zip(keys,key),regional_total_cases=total,top5_sum=top,
+                           residual_cases=residual,observed_provinces=len(observed),
+                           unlisted_provinces=len(missing),method=method,assigned_total=allocated,
+                           unallocated_regional_cases=unallocated,
+                           kpi_conflict=bool(top > total),
+                           fully_reconciled=bool(unallocated==0)))
+    if df['cases_for_forecasting'].isna().any() or (df['cases_for_forecasting']<0).any():
+        raise ValueError('Incomplete/negative reconstructed counts')
+    return df, pd.DataFrame(audits)
 
-    reference = historical[
-        [
-            "province_key",
-            "province_code",
-            "health_region",
-            "population",
-            "latitude",
-            "longitude",
-        ]
-    ].drop_duplicates("province_key", keep="last")
 
-    reference = reference.rename(columns={
-        "health_region": "historical_health_region",
-        "latitude": "historical_latitude",
-        "longitude": "historical_longitude",
-    })
 
-    merged["province_key"] = merged["province_en"].map(clean_name)
-    merged["week_start"] = pd.to_datetime(merged["week_start"])
+def reconcile_transition(merged, historical, legacy_archive=None, allow_statistical=True):
+    """Keep documented old ML estimates; reconcile W48+ from real KPI totals.
 
-    df = merged.merge(
-        reference,
-        on="province_key",
-        how="left",
-        validate="many_to_one",
-    )
-
-    df["latitude"] = df["historical_latitude"]
-    df["longitude"] = df["historical_longitude"]
-    if df["province_code"].isna().any():
-        missing = df.loc[
-            df["province_code"].isna(), "province_en"
-        ].unique()
-        raise ValueError(f"Unmatched provinces: {missing.tolist()}")
-
-    # 3. Check health regions
-    df["health_region"] = pd.to_numeric(df["health_region"])
-
-    mismatch = df["health_region"] != df["historical_health_region"]
-
-    if mismatch.any():
-        provinces = df.loc[mismatch, "province_en"].unique()
-        raise ValueError(
-            f"Health region mismatch: {provinces.tolist()}"
-        )
-
-    # 4. Prepare weather features
-    df["temperature"] = pd.to_numeric(df["temp_mean"])
-    df["rainfall"] = pd.to_numeric(df["rainfall_total"])
-    df["humidity"] = pd.to_numeric(df["rh_mean"])
-
-    # 5. Prepare seasonal features
-    week = df["week_start"].dt.isocalendar().week.astype(int)
-
-    df["week_sin"] = np.sin(2 * np.pi * week / 52.18)
-    df["week_cos"] = np.cos(2 * np.pi * week / 52.18)
-
-    # 6. Province encoding used during model training
-    province_mapping = bundle["province_code_to_number"]
-
-    df["province_code_num"] = df["province_code"].map(
-        province_mapping
-    )
-
-    if df["province_code_num"].isna().any():
-        raise ValueError("Missing province codes in model mapping")
-
-    # 7. Calculate regional Top-5 features
-    df["dengue_cases"] = pd.to_numeric(
-        df["dengue_cases"], errors="coerce"
-    )
-
-    observed = df[df["case_status"] == "observed"].copy()
-
-    if observed["dengue_cases"].isna().any():
-        raise ValueError("Observed dengue cases contain missing values")
-
-    regional = (
-        observed.groupby(["week_start", "health_region"])["dengue_cases"]
-        .agg(
-            region_top5_min="min",
-            region_top5_mean="mean",
-            region_top5_sum="sum",
-            region_top5_count="size",
-        )
-        .reset_index()
-    )
-
-    df = df.merge(
-        regional,
-        on=["week_start", "health_region"],
-        how="left",
-        validate="many_to_one",
-    )
-
-    # 8. Classify original DDC observations and unlisted Top-5 provinces.
-    if not df["case_status"].isin(["observed", "unobserved_top5"]).all():
-        raise ValueError("Unexpected case_status found")
-
-    direct_observed = df["case_status"].eq("observed")
-    originally_unlisted = df["case_status"].eq("unobserved_top5")
-
-    # A complete Top-5 listing with a last-place count of zero logically
-    # determines zero cases for every unlisted province in THAT region/week.
-    # This assumes DDC ranks the full region by case counts in descending order.
-    # Never apply the rule to fewer than five observed ranking entries.
-    if observed.duplicated(["week_start", "health_region", "province_id"]).any():
-        raise ValueError("Duplicate directly reported provinces in a region/week")
-    if observed["dengue_cases"].lt(0).any():
-        raise ValueError("Negative DDC observed counts")
-
-    has_complete_top5 = df["region_top5_count"].eq(5)
-    inferred_zero = (originally_unlisted & has_complete_top5
-                     & df["region_top5_min"].eq(0))
-    model_missing = originally_unlisted & ~inferred_zero
-
-    # Preserve the original capture/provenance separately from analytic status:
-    # the user treats deterministically known zero cases as observed,
-    # but they were NOT separately listed by DDC in the downloaded Top-5.
-    df["case_provenance"] = np.select(
-        [direct_observed, inferred_zero, model_missing],
-        ["ddc_direct", "inferred_zero_top5", "model_estimated"],
-        default="unknown",
-    )
-    df["ddc_directly_reported"] = direct_observed
-
-    # Set ALL count fields consistently, so downstream checks requiring
-    # case_status='observed' -> dengue_cases is non-null still pass.
-    df.loc[inferred_zero, "dengue_cases"] = 0
-    df.loc[inferred_zero, "case_status"] = "observed"
-
-    # Only genuinely unknown cases should be predicted by the imputation model.
-    missing_features = [col for col in features if col not in df.columns]
-    if missing_features:
-        raise ValueError(f"Missing model features: {missing_features}")
-
-    X = df.loc[model_missing, features].copy()
-    if X.isna().any().any():
-        bad_columns = X.columns[X.isna().any()].tolist()
-        raise ValueError(f"Missing feature values: {bad_columns}")
-
-    uncapped = model_missing & ~has_complete_top5
-    if uncapped.any():
-        print("Warning:", int(uncapped.sum()),
-              "unknown cases have fewer than 5 reported regional records.")
-        print("These model estimates will not use a Top-5 upper limit.")
-
-    # 9. Predict ONLY remaining unlisted provinces without a known zero.
-    df["estimated_dengue_cases"] = np.nan
-    if len(X) > 0:
-        predictions = np.expm1(model.predict(X))
-        predictions = np.maximum(predictions, 0)
-
-        limits = df.loc[model_missing, "region_top5_min"].to_numpy()
-        counts = df.loc[model_missing, "region_top5_count"].to_numpy()
-        valid_top5 = counts == 5
-        predictions[valid_top5] = np.minimum(
-            predictions[valid_top5], limits[valid_top5]
-        )
-        predictions = np.rint(predictions)
-        df.loc[model_missing, "estimated_dengue_cases"] = predictions
-
-    # 10. Combine reported + deterministic zeros + model-estimated counts.
-    df["cases_for_forecasting"] = df["dengue_cases"]
-    df.loc[model_missing, "cases_for_forecasting"] = df.loc[
-        model_missing, "estimated_dengue_cases"
-    ]
-    df["case_origin"] = np.where(model_missing, "estimated", "observed")
-    df["estimation_model"] = np.where(
-        model_missing, bundle.get("model_name", "RandomForest"), ""
-    )
-
-    # 11. Validate results and preserve original DDC data.
-    if df["cases_for_forecasting"].isna().any():
-        raise ValueError("Some dengue cases remain missing")
-    if (df["cases_for_forecasting"] < 0).any():
-        raise ValueError("Negative dengue cases detected")
-    if not df.loc[direct_observed, "cases_for_forecasting"].equals(
-        df.loc[direct_observed, "dengue_cases"]
-    ):
-        raise ValueError("Original directly reported cases were modified")
-    if not (df.loc[inferred_zero, "dengue_cases"].eq(0).all()
-            and df.loc[inferred_zero, "case_status"].eq("observed").all()
-            and df.loc[inferred_zero, "case_origin"].eq("observed").all()
-            and df.loc[inferred_zero, "cases_for_forecasting"].eq(0).all()
-            and df.loc[inferred_zero, "estimated_dengue_cases"].isna().all()):
-        raise ValueError("Top-5 inferred zero records were not marked consistently")
-    if not df.loc[model_missing, "case_origin"].eq("estimated").all():
-        raise ValueError("Unknown provincial cases must remain model-estimated")
-
-    # 12. Save output
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-
-    df.to_csv(OUTPUT, index=False, encoding="utf-8-sig")
-
-    print("\nPHASE 3 COMPLETE")
-    print("Total rows:", len(df))
-    print("Directly observed DDC cases:", int(direct_observed.sum()))
-    print("Top-5 inferred zero cases (recorded as observed):", int(inferred_zero.sum()))
-    print("Total observed-status cases:", int((~model_missing).sum()))
-    print("Model-estimated cases:", int(model_missing.sum()))
-    print("Missing values:", df["cases_for_forecasting"].isna().sum())
-    print("\nEstimated cases summary:")
-    print(df.loc[model_missing, "estimated_dengue_cases"].describe())
-    print("\nSaved:", OUTPUT)
-    print("Note: case_provenance distinguishes DDC-direct, Top-5 inferred zero, and model estimates.")
-    print("Top-5 inferred zeros have observed status but are not separately DDC-reported.")
-
+    Never derive old-region total from the Top-5 sum or silently impute old weeks.
+    Archived records must contain exactly one complete province-week panel.
+    """
+    d = merged.copy()
+    current = (pd.to_numeric(d['year']).gt(2026) | (
+        pd.to_numeric(d['year']).eq(2026) & pd.to_numeric(d['week']).ge(48)))
+    recent = d.loc[current].copy()
+    older = d.loc[~current].copy()
+    if recent.empty:
+        raise ValueError('No current DDC reporting periods (2026 W48 onward)')
+    if recent['regional_total_cases'].isna().any():
+        raise ValueError('New statistical weeks must have independently collected regional totals')
+    new_rows, audit = reconcile(recent, historical, allow_statistical)
+    if older.empty:
+        return new_rows, audit
+    if legacy_archive is None:
+        raise FileNotFoundError(
+            'Old weeks need their EXISTING 77-province ML estimates. '
+            'Place the previous data/processed/thailand_cases_estimated.csv in the repository '
+            'BEFORE switching to statistical mode. Do not use Top-5 sums as totals.')
+    old = legacy_archive.copy()
+    required = {'province_id','week_start','cases_for_forecasting'}
+    if required - set(old):
+        raise ValueError('Saved legacy estimated CSV is missing: '+str(sorted(required-set(old))))
+    old['province_id'] = old['province_id'].astype(str)
+    old['week_start'] = pd.to_datetime(old['week_start']).dt.strftime('%Y-%m-%d')
+    older['province_id'] = older['province_id'].astype(str)
+    older['week_start'] = pd.to_datetime(older['week_start']).dt.strftime('%Y-%m-%d')
+    old = old.loc[old['week_start'].isin(older['week_start'])].copy()
+    if old.duplicated(['province_id','week_start']).any():
+        raise ValueError('Duplicate historical archive province-week values')
+    old['cases_for_forecasting'] = pd.to_numeric(old['cases_for_forecasting'], errors='coerce')
+    if old['cases_for_forecasting'].isna().any() or old['cases_for_forecasting'].lt(0).any() or old['cases_for_forecasting'].mod(1).ne(0).any():
+        raise ValueError('Legacy ML archive has invalid saved case estimates')
+    legacy_cols = ['province_id','week_start','cases_for_forecasting']
+    for optional in ('case_provenance','case_origin','estimated_dengue_cases','estimation_model'):
+        if optional in old: legacy_cols.append(optional)
+    # Use suffixes so the genuine current DDC records remain authoritative.
+    older = older.merge(old[legacy_cols], on=['province_id','week_start'],
+                        how='left', validate='one_to_one', suffixes=('','_archive'))
+    if older['cases_for_forecasting'].isna().any():
+        examples = older.loc[older['cases_for_forecasting'].isna(), ['week_start','province_id']].head(10).values.tolist()
+        raise ValueError('Missing saved legacy province estimates: '+str(examples))
+    observed = older['case_status'].eq('observed')
+    observed_count = pd.to_numeric(older.loc[observed,'dengue_cases'])
+    archived_count = older.loc[observed,'cases_for_forecasting'].astype(float)
+    if not np.array_equal(observed_count.to_numpy(dtype=float),archived_count.to_numpy(dtype=float)):
+        raise ValueError('Legacy archive conflicts with actual DDC observed case counts')
+    older['case_origin'] = np.where(observed,'observed','estimated')
+    older['case_provenance'] = np.where(observed,'ddc_direct','legacy_ml_estimate_preserved')
+    older['ddc_directly_reported'] = observed
+    older['estimated_dengue_cases'] = np.where(observed,np.nan,older['cases_for_forecasting'])
+    older['estimation_model'] = np.where(observed,'','legacy_saved_ml')
+    older['allocation_method'] = 'legacy_ml_preserved'
+    older['regional_top5_sum'] = np.nan
+    older['regional_remaining_cases'] = np.nan
+    older['unallocated_regional_cases'] = np.nan
+    older['case_status'] = np.where(observed,'observed','unobserved_top5')
+    keep = sorted(set(older.columns) | set(new_rows.columns))
+    all_rows = pd.concat([older.reindex(columns=keep),new_rows.reindex(columns=keep)],ignore_index=True)
+    if all_rows.duplicated(['week_start','province_id']).any():
+        raise ValueError('Duplicate province-week after legacy/current combination')
+    print(f'TRANSITION: preserved {len(older)} archived legacy province-weeks; '
+          f'used official KPI for {len(new_rows)} statistical province-weeks')
+    return all_rows.sort_values(['week_start','province_id']).reset_index(drop=True), audit
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "command",
-        choices=["estimate"],
-        help="Estimate missing DDC dengue cases",
-    )
+    ap=argparse.ArgumentParser()
+    ap.add_argument('command',nargs='?',choices=['estimate'],default='estimate')
+    ap.add_argument('--input',default=str(MERGED))
+    ap.add_argument('--historical',default=str(HISTORICAL))
+    ap.add_argument('--output',default=str(OUTPUT))
+    ap.add_argument('--audit',default=str(AUDIT))
+    ap.add_argument('--zero-only',action='store_true',help='Fail rather than allocating positive residuals')
+    ap.add_argument('--legacy-archive',default='data/processed/legacy_case_archive.csv', help='Previously saved ML-imputed 77-province case rows for pre-W48 dates')
+    a=ap.parse_args()
+    merged=pd.read_csv(a.input,encoding='utf-8-sig',dtype={'province_id':str})
+    historical=(None if a.zero_only or not Path(a.historical).is_file()
+                else pd.read_csv(a.historical,encoding='utf-8-sig',low_memory=False))
+    if historical is None and not a.zero_only:
+        print('WARNING: Historical CSV unavailable; midpoint fallback will be used where needed')
+    legacy_file=Path(a.legacy_archive)
+    legacy=pd.read_csv(legacy_file,encoding='utf-8-sig',dtype={'province_id':str},low_memory=False) if legacy_file.exists() else None
+    result,audit=reconcile_transition(merged,historical,legacy,not a.zero_only)
+    for name,frame in [(a.output,result),(a.audit,audit)]:
+        target=Path(name);target.parent.mkdir(parents=True,exist_ok=True)
+        tmp=target.with_suffix('.tmp');frame.to_csv(tmp,index=False,encoding='utf-8-sig');tmp.replace(target)
+        print('Saved',len(frame),'rows ->',target)
+    print('Case provenance:\n',result['case_provenance'].value_counts().to_string())
+    print('Regional accounting validated:',len(audit),'region-weeks')
+    print('Region-weeks with assumed zeros:',int((audit['method']=='assumed_zero_top5_unallocated').sum()))
+    print('Unallocated regional cases:',int(audit['unallocated_regional_cases'].sum()))
+    if audit['unallocated_regional_cases'].gt(0).any():
+        print('WARNING: Province case totals deliberately differ from regional KPI in these weeks; see audit CSV.')
 
-    args = parser.parse_args()
-
-    if args.command == "estimate":
-        estimate_missing_cases()
-
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__': main()

@@ -2,9 +2,9 @@
   "passed": true,
   "errors": [],
   "warnings": [
-    "Some input dengue cases were imputed, not observed"
+    "Some input cases were statistically imputed"
   ],
   "forecast_rows": 77,
   "forecast_week_start": "2026-11-29",
-  "predicted_case_total": 1421
+  "predicted_case_total": 1435
 }

@@ -39,6 +39,67 @@ def normalize_name(value):
     return "".join(c for c in str(value).lower() if c.isalnum())
 
 
+def merge_completed_year_boundary(cases):
+    """Combine a fully available Sun-Dec31 + Jan1-Sat pair into a 7-day model row.
+
+    DDC raw inputs are never altered; the merge is confined to Phase 4 features.
+    A partial pair is not merged. Each input must contain the same 77 provinces.
+    """
+    d = cases.copy()
+    d["week_start"] = pd.to_datetime(d["week_start"], errors="raise")
+    d["week_end"] = pd.to_datetime(d["week_end"], errors="raise")
+    d["model_week_combined"] = False
+    d["model_source_periods"] = d["week_start"].dt.strftime("%Y-%m-%d") + "|" + d["week_end"].dt.strftime("%Y-%m-%d")
+    d["model_source_weeks"] = d["year"].astype(str) + ":" + d["week"].astype(str)
+    periods = d[["week_start", "week_end"]].drop_duplicates()
+    replacements = []
+    remove_indices = []
+    for first in periods.itertuples(index=False):
+        a, b = first
+        if b.month != 12 or b.day != 31 or a.dayofweek != 6 or (b-a).days >= 6:
+            continue
+        c = b + pd.Timedelta(days=1)
+        matches = periods[periods["week_start"].eq(c)]
+        if len(matches) != 1:
+            continue
+        end = matches["week_end"].iloc[0]
+        if end.dayofweek != 5 or (end-c).days >= 6 or (end-a).days != 6:
+            continue
+        left = d[d["week_start"].eq(a) & d["week_end"].eq(b)].set_index("province_id", drop=False)
+        right = d[d["week_start"].eq(c) & d["week_end"].eq(end)].set_index("province_id", drop=False)
+        if (len(left) != 77 or len(right) != 77 or not left.index.is_unique or
+                not right.index.is_unique or set(left.index) != set(right.index)):
+            raise ValueError("Cannot combine year-boundary reporting weeks without 77 matching provinces")
+        len_left, len_right = (b-a).days+1, (end-c).days+1
+        for pid in left.index:
+            x, y = left.loc[pid], right.loc[pid]
+            if str(x["province_en"]) != str(y["province_en"]) or int(x["health_region"]) != int(y["health_region"]):
+                raise ValueError(f"Year-boundary province/region mismatch: {pid}")
+            if not all(str(q).strip().lower() in ("true", "1") for q in (x["complete_weather_week"],y["complete_weather_week"])):
+                raise ValueError(f"Incomplete weather for year-boundary merge: {pid}")
+            merged = x.copy()
+            merged["week_start"], merged["week_end"] = a, end
+            merged["cases_for_forecasting"] = int(x["cases_for_forecasting"]) + int(y["cases_for_forecasting"])
+            merged["rainfall_total"] = float(x["rainfall_total"]) + float(y["rainfall_total"])
+            for mean_col in ("temp_mean", "rh_mean"):
+                merged[mean_col] = (float(x[mean_col])*len_left + float(y[mean_col])*len_right)/7
+            merged["case_origin"] = ("estimated" if "estimated" in (x["case_origin"], y["case_origin"]) else "observed")
+            # DDC original directly reported count must not be misrepresented as
+            # a combined observation if either half was estimated.
+            merged["dengue_cases"] = merged["cases_for_forecasting"] if merged["case_origin"] == "observed" else float("nan")
+            merged["model_week_combined"] = True
+            merged["model_source_periods"] = f"{a.date()}|{b.date()};{c.date()}|{end.date()}"
+            merged["model_source_weeks"] = f"{x['year']}:{x['week']};{y['year']}:{y['week']}"
+            merged["case_provenance"] = "year_boundary_sum_of_reported_and_estimated"
+            replacements.append(merged)
+        remove_indices.extend(d.index[d["week_start"].eq(a) & d["week_end"].eq(b)].tolist())
+        remove_indices.extend(d.index[d["week_start"].eq(c) & d["week_end"].eq(end)].tolist())
+        print(f"MODEL-WEEK MERGE: {a.date()}..{b.date()} + {c.date()}..{end.date()} => {a.date()}..{end.date()} (77 provinces)")
+    if replacements:
+        d = pd.concat([d.drop(index=remove_indices), pd.DataFrame(replacements)], ignore_index=True)
+    return d
+
+
 def build_features(cases, historical):
     required = {"province_en", "province_id", "year", "week", "week_start",
                 "week_end", "cases_for_forecasting", "case_origin",
@@ -46,7 +107,7 @@ def build_features(cases, historical):
     if required - set(cases.columns):
         raise ValueError(f"Missing columns in Phase 3 file: {sorted(required - set(cases.columns))}")
 
-    data = cases.copy()
+    data = merge_completed_year_boundary(cases)
     data["week_start"] = pd.to_datetime(data["week_start"], errors="raise")
     data["week_end"] = pd.to_datetime(data["week_end"], errors="raise")
     data = data.sort_values(["province_id", "week_start"]).reset_index(drop=True)
@@ -71,10 +132,23 @@ def build_features(cases, historical):
     if data["dengue_cases"].isna().any() or (data["dengue_cases"] < 0).any():
         raise ValueError("Dengue values must be complete and nonnegative")
     if (data["dengue_cases"] % 1 != 0).any():
-        raise ValueError("Dengue counts must be whole numbers")
+        raise ValueError("Original dengue counts must be whole numbers")
 
+    # Keep actual reported counts intact. Model inputs represent an equivalent
+    # seven-day count, which allows short DDC reporting weeks in lag/rolling
+    # features. This assumes an approximately constant daily rate within each
+    # partial week; the 7-day-trained model has NOT been revalidated on this.
+    data["actual_reporting_days"] = (
+        data["week_end"] - data["week_start"]).dt.days + 1
+    if not data["actual_reporting_days"].between(1, 7).all():
+        raise ValueError("DDC reporting periods must contain 1 to 7 days")
+    data["dengue_cases_reported"] = data["dengue_cases"].copy()
+    data["duration_adjustment_factor"] = 7.0 / data["actual_reporting_days"]
+    data["dengue_cases"] = (data["dengue_cases_reported"] *
+                              data["duration_adjustment_factor"])
     data["temperature"] = pd.to_numeric(data["temp_mean"], errors="coerce")
-    data["rainfall"] = pd.to_numeric(data["rainfall_total"], errors="coerce")
+    data["rainfall"] = (pd.to_numeric(data["rainfall_total"], errors="coerce") *
+                        data["duration_adjustment_factor"])
     data["humidity"] = pd.to_numeric(data["rh_mean"], errors="coerce")
 
     weather_ok = data["complete_weather_week"].astype(str).str.lower().isin(["true", "1"])
@@ -119,7 +193,10 @@ def build_features(cases, historical):
     month = data["week_start"].dt.month
     data["month_sin"] = np.sin(2 * np.pi * (month - 1) / 12)
     data["month_cos"] = np.cos(2 * np.pi * (month - 1) / 12)
-    data["reporting_days"] = (data["week_end"] - data["week_start"]).dt.days + 1
+    # The saved LightGBM was fitted with 7-day periods; maintain the exact
+    # 54-feature schema and value 7 for the model's reporting_days predictor.
+    # The actual duration is separately preserved in actual_reporting_days.
+    data["reporting_days"] = 7
 
     group = data.groupby("province_id", sort=False)
     for n in DENGUE_LAGS:
@@ -153,7 +230,7 @@ def build_features(cases, historical):
     data["model_ready"] = (
         data["consecutive_history_12"]
         & data[FEATURES].notna().all(axis=1)
-        & data["reporting_days"].eq(7)
+        & data["actual_reporting_days"].between(1, 7)
     )
     data["target_next_week_date"] = data["week_end"] + pd.Timedelta(days=1)
 

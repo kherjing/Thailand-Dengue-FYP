@@ -79,6 +79,9 @@ jobs:
         run: |
           mkdir -p scripts/ddc_selenium_output/downloads
           mkdir -p scripts/ddc_selenium_output/raw_summary
+          # Remove stale weekly exports; retained cumulative masters are restored below.
+          rm -f scripts/ddc_selenium_output/thailand_ddc_summary_*_W*.csv
+          rm -f scripts/ddc_selenium_output/thailand_ddc_regional_*_W*.csv
           mkdir -p scripts/ddc_selenium_output/click_recordings
           mkdir -p data/recent
 
@@ -87,6 +90,10 @@ jobs:
           if [ -f data/recent/thailand_ddc_weekly_master.csv ]; then
             cp data/recent/thailand_ddc_weekly_master.csv \
                scripts/ddc_selenium_output/thailand_ddc_weekly_master.csv
+          fi
+          if [ -f data/recent/thailand_ddc_regional_totals_master.csv ]; then
+            cp data/recent/thailand_ddc_regional_totals_master.csv \
+               scripts/ddc_selenium_output/thailand_ddc_regional_totals_master.csv
           fi
           
       # =========================================

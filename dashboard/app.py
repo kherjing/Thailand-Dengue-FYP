@@ -132,8 +132,10 @@ section[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding:8px 14
   font-size:23px!important;font-weight:750!important;letter-spacing:-.35px!important;
   color:#e9f2ff!important;margin-top:7px!important;margin-bottom:12px!important;
 }
-.wire-page-desc,.dashboard-sub,.surv-kpi-foot,.wire-kpi-foot,
-.wire-header small,[data-testid="stCaptionContainer"]{display:none!important}
+.surv-kpi-foot,.wire-kpi-foot,.wire-header small{display:none!important}
+.wire-page-desc,.dashboard-sub{display:block!important;color:#95a8c6!important;font-size:13px!important;line-height:1.6!important;margin:2px 0 15px!important}
+[data-testid="stCaptionContainer"]{display:block!important;color:#95a8c6!important;font-size:12px!important;line-height:1.55!important}
+[data-testid="stCaptionContainer"] p{color:#9caec8!important;font-size:12px!important;line-height:1.55!important;margin-top:0!important}
 .current-week-card{display:flex;align-items:center;justify-content:space-between;gap:14px;
  background:#141e32;border:1px solid #293851;border-radius:13px;padding:18px 22px;
  margin:8px 0 23px;flex-wrap:wrap}
@@ -415,8 +417,36 @@ def set_chart(fig,height=360):
     fig.update_yaxes(gridcolor='#25354c',zerolinecolor='#25354c')
     return fig
 
-def section(title,helptext=''):
+SECTION_DESCRIPTIONS = {
+    'Weekly Cases: History & Current-Week Forecast':
+        'Compare earlier reported or estimated dengue cases with the forecast for the selected province. Adjust the historical-weeks slider to explore past trends.',
+    'Risk boundaries for selected province':
+        'See the province-specific P50 and P75 incidence thresholds used to assign Low, Moderate, and High relative risk.',
+    'Province incidence trend':
+        'Track how weekly dengue incidence per 100,000 residents has changed in the selected province. Historical estimates are included where reports are incomplete.',
+    'Compare provinces':
+        'Select up to five provinces to compare historical dengue incidence on a common per-100,000 population scale.',
+    'Weather and recent dengue cases':
+        'Compare recent rainfall with reported and estimated dengue cases. Similar timing does not establish a causal relationship.',
+    'Environmental time-lag analysis':
+        'Explore associations between earlier temperature, rainfall and humidity conditions and later dengue cases. Choose a variable and lag to inspect the scatter plot.',
+    'Model feature importance':
+        'Explore which dengue history and environmental predictors the selected LightGBM model relies on most. Importance does not imply causation.',
+    'Forecasting performance':
+        'Review expanding-window cross-validation results and the independent 2025 test metrics. Lower MAE and RMSE indicate smaller case-count errors.',
+    'Actual vs predicted · 2025':
+        'Compare LightGBM predictions against the 2025 holdout observations to see how closely the model follows historical dengue activity.',
+    'Prediction error diagnostics':
+        'Inspect prediction residuals and provinces with larger errors to identify where the forecasting model is less reliable.',
+    'How predicted cases become relative risk':
+        'Learn how predicted case counts are converted to incidence per 100,000 and classified using province-specific historical P50/P75 thresholds.',
+}
+
+def section(title, helptext=''):
     st.subheader(title)
+    description = SECTION_DESCRIPTIONS.get(title) or helptext
+    if description:
+        st.caption(description)
 
 def missing_file(path,label):
     st.info(f'{label} is not available yet. Expected: `{path.relative_to(ROOT)}`')
@@ -806,6 +836,13 @@ except Exception as exc:
 
 if page not in ('Thailand Overview','Dengue Risk Map','Latest Weekly DDC Reports'):
     st.title(page)
+    PAGE_DESCRIPTIONS = {
+        'Province Analytics': 'Select a province to explore its historical dengue cases, current forecast, incidence trend and relative risk. Compare provinces below.',
+        'Environmental Insights': 'Explore weekly weather conditions and investigate delayed relationships between temperature, rainfall, humidity and dengue cases for your selected province.',
+        'Model Performance': 'Review the selected LightGBM model’s historical validation and 2025 test results, error patterns, and research-defined risk classification.',
+    }
+    if page in PAGE_DESCRIPTIONS:
+        st.caption(PAGE_DESCRIPTIONS[page])
 
 # ---------- 1 Overview: observed national surveillance ----------
 if page=='Dengue Risk Map':
@@ -831,7 +868,7 @@ elif page=='Province Analytics':
     province=st.selectbox('Select province',options,index=index)
     pr=risk.loc[risk.province_en==province].iloc[0]
     a,b,c=st.columns(3)
-    a.metric('Next-week predicted cases',str(int(pr.predicted_cases)))
+    a.metric('Current-week predicted cases',str(int(pr.predicted_cases)))
     b.metric('Predicted incidence /100k',f"{pr.predicted_weekly_incidence_per_100k:.2f}")
     c.metric('Risk category',str(pr.risk_level))
     history=load_csv(CASES)
@@ -852,8 +889,8 @@ elif page=='Province Analytics':
                     for origin,part in view.groupby('case_origin'):
                         fig.add_trace(go.Scatter(x=part.week_start,y=part.cases_plot,mode='markers',name=f'{origin.title()} cases',marker=dict(size=8,color='#61e3cf' if origin=='observed' else '#f1b956')))
                 fig.add_trace(go.Scatter(x=view.week_start,y=view.cases_plot,mode='lines',name='Historical series',line=dict(color='#a0c8ff',width=2)))
-                fig.add_trace(go.Scatter(x=[pd.to_datetime(pr.forecast_week_start)],y=[pr.predicted_cases],mode='markers',name='Curent-week forecast',marker=dict(size=15,symbol='diamond',color='#ff7187')))
-                section('Weekly cases: history and next-week forecast')
+                fig.add_trace(go.Scatter(x=[pd.to_datetime(pr.forecast_week_start)],y=[pr.predicted_cases],mode='markers',name='Current-week forecast',marker=dict(size=15,symbol='diamond',color='#ff7187')))
+                section('Weekly Cases: History & Current-Week Forecast')
                 st.plotly_chart(set_chart(fig,380),use_container_width=True)
                 latest=hd.tail(12)
                 if 'case_origin' in latest:
@@ -1062,7 +1099,6 @@ elif page=='Environmental Insights':
         st.info('Saved forecasting model or metadata is unavailable. '
                 'The chart requires artifacts_fyp/five_ml_model_training/'
                 'selected_model.joblib and selected_model_metadata.json.')
-    st.markdown('<div class="note">Objective 2 (time-lag effects) requires separate historical cross-correlation and lag analysis. The dashboard illustrates temporal patterns but does not establish that rainfall, humidity or temperature cause outbreaks.</div>',unsafe_allow_html=True)
 
 # ---------- 5 Selected Model Performance ----------
 elif page == 'Model Performance':

@@ -129,8 +129,17 @@ def make_risk(forecast, historical, calibration_end_year=2024, population=None):
     if counts.isna().any() or (counts < 0).any() or ((counts % 1) != 0).any():
         raise ValueError('Predicted cases must be complete nonnegative whole numbers')
     result['predicted_weekly_incidence_per_100k'] = counts / result['population_denominator'] * 100000
-    # Strictly greater than the relevant percentile is required to move up a category.
-    inc = result['predicted_weekly_incidence_per_100k']
+    days = ((pd.to_datetime(result['forecast_week_end']) -
+             pd.to_datetime(result['forecast_week_start'])).dt.days + 1)
+    if not days.between(1,7).all():
+        raise ValueError('Invalid DDC target period length')
+    result['forecast_reporting_days'] = days.to_numpy()
+    # Published incidence is the actual period incidence. P50/P75 were fitted
+    # on 7-day historical periods, therefore compare a 7-day-equivalent rate
+    # rather than classifying short weeks as artificially low risk.
+    result['risk_comparison_incidence_per_100k'] = (
+        result['predicted_weekly_incidence_per_100k'] * 7.0 / days)
+    inc = result['risk_comparison_incidence_per_100k']
     result['risk_level'] = np.select(
         [
             inc <= result['low_cutoff_per_100k'], 
@@ -139,13 +148,76 @@ def make_risk(forecast, historical, calibration_end_year=2024, population=None):
         ['Low', 'Moderate'], 
         default='High'
     )
-    result['risk_method'] = 'Province-specific historical weekly incidence P50/P75'
+    result['risk_method'] = 'Province-specific 7-day-equivalent incidence P50/P75'
+    result['short_week_method_validated'] = False
     result['risk_cutoffs_official'] = False
     result['population_is_proxy'] = result['population_year'].astype(int) < forecast_year
     result['population_year'] = result['population_year'].astype(int)
     result['calibration_end_year'] = calibration_end_year
     result = result.drop(columns=['province_key'])
     return result.sort_values('province_id').reset_index(drop=True)
+
+
+def validate(risk, forecast, expected_provinces=77):
+    errors=[]; warnings=[]
+    required={'province_id','province_en','forecast_week_start','forecast_week_end',
+              'predicted_cases','population_denominator','population_year',
+              'predicted_weekly_incidence_per_100k','low_cutoff_per_100k','high_cutoff_per_100k',
+              'risk_level','historical_weeks','calibration_end_year','risk_method',
+              'risk_cutoffs_official','population_is_proxy'}
+    missing=required-set(risk.columns)
+    if missing:
+        return {'passed':False,'errors':[f'Missing columns: {sorted(missing)}'],'warnings':[]}
+    if len(risk)!=expected_provinces or risk['province_id'].nunique()!=expected_provinces:
+        errors.append(f'Expected exactly {expected_provinces} distinct provinces')
+    if risk.duplicated('province_id').any():errors.append('Duplicate province identifiers')
+    if set(risk['province_id'].astype(str))!=set(forecast['province_id'].astype(str)):
+        errors.append('Province IDs do not match Phase 5 forecast')
+    cmp=['predicted_cases','forecast_week_start','forecast_week_end']
+    joined=risk.set_index('province_id')[cmp].join(forecast.set_index('province_id')[cmp],rsuffix='_phase5',how='left')
+    for col in cmp:
+        if not joined[col].astype(str).eq(joined[col+'_phase5'].astype(str)).all():
+            errors.append('Mismatch with Phase 5: '+col)
+    nums=['predicted_cases','population_denominator','predicted_weekly_incidence_per_100k','low_cutoff_per_100k','high_cutoff_per_100k']
+    numeric=risk[nums].apply(pd.to_numeric,errors='coerce')
+    if not np.isfinite(numeric.to_numpy(dtype=float)).all():
+        errors.append('Nonfinite counts/populations/incidence/thresholds')
+    else:
+        if (numeric['population_denominator']<=0).any() or (numeric['predicted_cases']<0).any():
+            errors.append('Invalid population or cases')
+        expected_inc=numeric['predicted_cases']/numeric['population_denominator']*100000
+        if not np.allclose(expected_inc.to_numpy(),numeric['predicted_weekly_incidence_per_100k'].to_numpy(),rtol=1e-10,atol=1e-10):
+            errors.append('Weekly incidence does not match predicted cases / population * 100000')
+        if (numeric['low_cutoff_per_100k']>numeric['high_cutoff_per_100k']).any():
+            errors.append('P50 exceeds P75')
+        days=(pd.to_datetime(risk['forecast_week_end'])-pd.to_datetime(risk['forecast_week_start'])).dt.days+1
+        if not days.between(1,7).all():
+            errors.append('Forecast period outside 1..7 days')
+        adjusted_inc=expected_inc * 7.0 / days
+        if 'risk_comparison_incidence_per_100k' not in risk or not np.allclose(
+                adjusted_inc.to_numpy(), pd.to_numeric(risk['risk_comparison_incidence_per_100k'],errors='coerce').to_numpy()):
+            errors.append('Risk comparison incidence is not normalized to 7-day equivalent')
+        labels=np.select([adjusted_inc<=numeric['low_cutoff_per_100k'],adjusted_inc<=numeric['high_cutoff_per_100k']],['Low','Moderate'],default='High')
+        if not (risk['risk_level'].values==labels).all():
+            errors.append('Risk labels do not match study-defined P50/P75 thresholds')
+    if risk['forecast_week_start'].nunique()!=1 or risk['forecast_week_end'].nunique()!=1:
+        errors.append('Multiple forecast periods')
+    if not risk['risk_level'].isin(['Low','Moderate','High']).all():
+        errors.append('Unknown risk level')
+    if not risk['risk_cutoffs_official'].astype(str).str.lower().eq('false').all():
+        errors.append('Thresholds must not be misrepresented as official cutoffs')
+    if risk['population_is_proxy'].astype(str).str.lower().eq('true').any():
+        warnings.append('Population from a prior year was used as a proxy for the forecast year')
+    if pd.to_numeric(risk['historical_weeks'],errors='coerce').lt(52).any():
+        errors.append('Fewer than 52 historical calibration weeks for some provinces')
+    if risk['calibration_end_year'].nunique()!=1:
+        errors.append('Inconsistent calibration year')
+    warnings.append('Risk categories are study-defined P50/P75 incidence bands, not official Thailand DDC cutoffs')
+    return {'passed':not errors, 'errors':errors,'warnings':warnings,
+            'forecast_week_start':str(risk['forecast_week_start'].iloc[0]) if len(risk) else None,
+            'forecast_rows':len(risk),
+            'risk_counts':risk['risk_level'].value_counts().reindex(['Low','Moderate','High'],fill_value=0).to_dict()}
+
 
 
 def main():
@@ -162,6 +234,13 @@ def main():
     hist = pd.read_csv(historical_file, low_memory=False)
     official = pd.read_csv(resolve_path(args.population)) if args.population else None
     result = make_risk(forecast, hist, args.calibration_end_year, official)
+    # Integrated risk validation, before writing the final published output.
+    validation=validate(result,forecast,expected_provinces=77)
+    report_file=resolve_path('data/reports/thailand_risk_validation.json')
+    report_file.parent.mkdir(parents=True,exist_ok=True)
+    report_file.write_text(json.dumps(validation,indent=2),encoding='utf-8')
+    if not validation['passed']:
+        raise ValueError('Dengue risk validation failed: '+'; '.join(validation['errors']))
     out = resolve_path(args.output)
     out.parent.mkdir(parents=True,exist_ok=True)
     result.to_csv(out, index=False, encoding='utf-8-sig')
