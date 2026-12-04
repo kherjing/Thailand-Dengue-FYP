@@ -1,6 +1,3 @@
-"""Merge observed DDC top-five cases with the full 77-province weekly weather panel.
-Missing dengue cases remain unknown until the explicit reconciliation stage.
-"""
 import argparse
 import json
 import unicodedata

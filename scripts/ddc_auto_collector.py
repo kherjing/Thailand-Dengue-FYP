@@ -140,8 +140,6 @@ def reporting_cutoff():
     if days_since_saturday == 0:
         days_since_saturday = 7
     cutoff = effective_day - timedelta(days=days_since_saturday)
-    # A Dec 31 DDC period is complete on Jan 1 even if Dec 31 was not Saturday.
-    # Accept it as an eligible completed report, without accepting any future week.
     prior_dec31 = date(effective_day.year-1, 12, 31)
     if effective_day > prior_dec31 and cutoff < prior_dec31:
         cutoff = prior_dec31
@@ -173,11 +171,6 @@ def activate_custom_week_mode(d):
 
 
 def select_latest_completed_week(d):
-    """Always choose an explicitly listed, *completed* Tableau week.
-
-    Never trust the dashboard's default current week, even if parseable.
-    Optional DDC_TARGET_WEEK_END=YYYY-MM-DD is for controlled manual backfills.
-    """
     zone = 'tabZoneId7'
     now, cutoff = reporting_cutoff()
     override = os.environ.get('DDC_TARGET_WEEK_END','').strip()

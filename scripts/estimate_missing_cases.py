@@ -1,14 +1,3 @@
-"""DDC regional-total reconciliation; NO imputation ML model is loaded.
-
-The official new-case KPI must be collected independently of the Top-5 chart.
-Zero residuals determine zeros. When a complete Top-5 chart ends in zero,
-all unlisted provinces are assigned ASSUMED zero, even if the regional KPI
-exceeds chart total. That discrepancy is recorded as an UNALLOCATED residual.
-Other positive residuals prefer prior-year seasonal statistical allocation.
-If valid historical weights are unavailable, deterministic bounded-midpoint values
-are used as a fallback; any unassigned cases remain in the audit.
-Original DDC records remain unchanged and provenance is retained.
-"""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -26,11 +15,6 @@ def normalize(v):
 
 
 def seasonal_shares(historical, region_rows, target_year, target_week, missing_provinces):
-    """Historical prior-year province share, 4-week calendar neighbourhood.
-
-    Uses only full provincial historical records for the named health region;
-    historical 0 totals produce no evidence. Never uses target/future years.
-    """
     need = {'province','health_region','dengue_cases'}
     if need - set(historical.columns):
         raise ValueError(f'Historical allocation dataset missing: {sorted(need-set(historical.columns))}')

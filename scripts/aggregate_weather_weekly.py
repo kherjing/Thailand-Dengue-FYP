@@ -1,9 +1,3 @@
-"""Aggregate Open-Meteo daily weather into Thailand DDC reporting weeks.
-
-Each year starts on 1 January. Week 1 ends on the first Saturday;
-subsequent weeks run Sunday to Saturday. At the year boundary,
-the last week can also be shorter than seven days.
-"""
 import argparse
 from pathlib import Path
 

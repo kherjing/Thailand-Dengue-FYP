@@ -1,8 +1,3 @@
-"""Update historical ERA5 then fill all absent daily weather with IFS for DDC weeks.
-
-Run inside the pipeline staging directory. Designed to fail closed if any date
-cannot be collected: downstream weekly completeness checks reject it.
-"""
 from datetime import timedelta
 from pathlib import Path
 import pandas as pd
