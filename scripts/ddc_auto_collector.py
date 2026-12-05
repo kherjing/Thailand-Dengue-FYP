@@ -27,11 +27,12 @@ ARCHIVE = ROOT / 'raw_summary'
 DEBUG = ROOT / 'debug'
 for p in (ROOT, DOWNLOADS, ARCHIVE, RECORDS, DEBUG):
     p.mkdir(parents=True, exist_ok=True)
-REGIONS = list(range(1, 14))  # First verify Region 7. Then [7, 8, 9], then list(range(1, 14))
+REGIONS = list(range(1, 14))
 FIELDS = ['year', 'week', 'week_start', 'week_end', 'health_region',
           'province_th', 'dengue_cases', 'source_status']
 REGION_FIELDS = ['year', 'week', 'week_start', 'week_end', 'health_region',
                  'regional_total_cases', 'total_source']
+NATIONAL_FIELDS = ['year','week','week_start','week_end','weekly_new_cases','source_url','recorded_at']
 MONTHS = {'มกราคม': 1, 'กุมภาพันธ์': 2, 'มีนาคม': 3, 'เมษายน': 4,
           'พฤษภาคม': 5, 'มิถุนายน': 6, 'กรกฎาคม': 7, 'สิงหาคม': 8,
           'กันยายน': 9, 'ตุลาคม': 10, 'พฤศจิกายน': 11, 'ธันวาคม': 12}
@@ -140,6 +141,8 @@ def reporting_cutoff():
     if days_since_saturday == 0:
         days_since_saturday = 7
     cutoff = effective_day - timedelta(days=days_since_saturday)
+    # A Dec 31 DDC period is complete on Jan 1 even if Dec 31 was not Saturday.
+    # Accept it as an eligible completed report, without accepting any future week.
     prior_dec31 = date(effective_day.year-1, 12, 31)
     if effective_day > prior_dec31 and cutoff < prior_dec31:
         cutoff = prior_dec31
@@ -171,6 +174,11 @@ def activate_custom_week_mode(d):
 
 
 def select_latest_completed_week(d):
+    """Always choose an explicitly listed, *completed* Tableau week.
+
+    Never trust the dashboard's default current week, even if parseable.
+    Optional DDC_TARGET_WEEK_END=YYYY-MM-DD is for controlled manual backfills.
+    """
     zone = 'tabZoneId7'
     now, cutoff = reporting_cutoff()
     override = os.environ.get('DDC_TARGET_WEEK_END','').strip()
@@ -236,6 +244,87 @@ def safe_week_matches(d,zone,week,start,end):
         return parse_week(filter_value(d,zone))==(week,start,end)
     except (ValueError,WebDriverException):
         return False
+
+
+def choose_all_regions(d):
+    """Choose the actual nationwide selection in the Tableau Health Region filter.
+
+    Do not assume 13 regional KPI values sum to the verified national KPI.
+    The selector label may differ across Tableau deployments; reject unknown labels.
+    """
+    zone = 'tabZoneId31'
+    patterns = (
+        r'^(?:all(?: regions?| health regions?)?|all values|\(all\))$',
+        r'^(?:ทั้งหมด|ทุกเขตสุขภาพ|ทุกเขต|ทุกภูมิภาค|รวมทุกเขตสุขภาพ|เขตสุขภาพทั้งหมด)$',
+    )
+    def national_label(value):
+        compact = re.sub(r'\s+', ' ', value or '').strip().casefold()
+        return any(re.fullmatch(pat, compact, flags=re.I) for pat in patterns)
+
+    if national_label(filter_value(d, zone)):
+        print('  National region filter already selected:', filter_value(d, zone))
+        return
+    d.find_element(By.CSS_SELECTOR, f'#{zone} [role="combobox"]').click()
+    time.sleep(.7)
+    options = [el for el in d.find_elements(By.CSS_SELECTOR, '[role="listbox"] *')
+               if el.is_displayed() and national_label(el.text)]
+    options.sort(key=lambda e: len(e.text.strip()))
+    if not options:
+        # Save evidence rather than guessing a menu item and publishing wrong figures.
+        observed = [e.text.strip() for e in d.find_elements(By.CSS_SELECTOR, '[role="listbox"] *')
+                    if e.is_displayed() and e.text.strip()]
+        d.save_screenshot(str(DEBUG / 'missing_all_regions_selector.png'))
+        raise RuntimeError('Unable to identify All Regions Tableau option. '
+                           f'Visible dropdown labels: {observed[:50]!r}')
+    opt = options[0]
+    try:
+        opt.click()
+    except WebDriverException:
+        d.execute_script('arguments[0].click()', opt)
+    WebDriverWait(d, 25).until(lambda drv: national_label(filter_value(drv, zone)))
+    time.sleep(2.5)
+    print('  National region filter VERIFIED:', filter_value(d, zone))
+
+
+def national_total_from_dashboard(d, main_handle, year, week):
+    """Obtain official nationwide new-case KPI under an authenticated ALL selection."""
+    before = {(q.name, q.stat().st_size, q.stat().st_mtime_ns)
+              for q in DOWNLOADS.glob('*.csv')}
+    canvas = 'div[id^="view2933910580923611970_4304838864410209590"] canvas.tabCanvas'
+    try:
+        open_view_data(d, main_handle, expected_names=None, region=0,
+                       canvas_selector=canvas, click_fraction=(0.81, 0.50),
+                       expected_rows=1)
+        download_summary(d)
+        exported = wait_new_csv(before)
+        count = parse_regional_total_csv(exported)   # strict one-row count_report validator
+        shutil.copy2(exported, ARCHIVE / f'{year}_W{week:02d}_national_new_cases.csv')
+        return count
+    finally:
+        _close_unverified_popup(d, main_handle)
+        dismiss_overlay(d)
+
+
+def save_national_csv(path, rows):
+    temp = path.with_suffix('.tmp')
+    with temp.open('w', newline='', encoding='utf-8-sig') as f:
+        writer = csv.DictWriter(f, fieldnames=NATIONAL_FIELDS)
+        writer.writeheader()
+        writer.writerows([{k:r.get(k,'') for k in NATIONAL_FIELDS} for r in rows])
+    temp.replace(path)
+
+
+def write_national_master(rows, year, week):
+    path = ROOT / 'thailand_ddc_national_weekly_master.csv'
+    old = []
+    if path.exists():
+        with path.open(encoding='utf-8-sig', newline='') as f:
+            old = list(csv.DictReader(f))
+    old = [r for r in old if (str(r['year']), str(r['week'])) != (str(year), str(week))]
+    old.extend(rows)
+    old.sort(key=lambda r:(int(r['year']), int(r['week'])))
+    save_national_csv(path, old)
+    print('NATIONAL MASTER updated:', path)
 
 
 def choose_region(d, number):
@@ -764,6 +853,24 @@ def main():
         weekly_path = ROOT / f'thailand_ddc_summary_{year}_W{week:02d}.csv'
         regional_weekly_path = ROOT / f'thailand_ddc_regional_{year}_W{week:02d}.csv'
         main_handle = driver.current_window_handle
+        # Read a separate DDC nationwide KPI with the filter set to All Regions.
+        # The 13 region KPIs and Top-5 records are still collected unchanged below.
+        national_weekly_path = ROOT / f'thailand_ddc_national_{year}_W{week:02d}.csv'
+        choose_all_regions(driver)
+        if not safe_week_matches(driver, 'tabZoneId7', week, start, end):
+            raise RuntimeError('Reporting week changed while selecting All Regions')
+        if filter_value(driver, 'tabZoneId30') != 'ไข้เลือดออก(รวม)':
+            raise RuntimeError('Disease selection changed while selecting All Regions')
+        national_cases = national_total_from_dashboard(driver, main_handle, year, week)
+        national_rows = [{
+            'year':year, 'week':week,
+            'week_start':start.isoformat(), 'week_end':end.isoformat(),
+            'weekly_new_cases':national_cases,
+            'source_url':URL,
+            'recorded_at':datetime.now(ZoneInfo('Asia/Bangkok')).isoformat(timespec='seconds')
+        }]
+        save_national_csv(national_weekly_path, national_rows)
+        print(f'OFFICIAL NATIONAL WEEKLY TOTAL: {national_cases:,} cases')
         for region in REGIONS:
             print(f'\n=== HEALTH REGION {region} ===')
             try:
@@ -826,6 +933,12 @@ def main():
         if successful == list(range(1, 14)) and REGIONS == list(range(1, 14)):
             write_master(results, year, week)
             write_regional_master(regional_results, year, week)
+            write_national_master(national_rows, year, week)
+            region_sum = sum(int(r['regional_total_cases']) for r in regional_results)
+            if region_sum != national_cases:
+                print(f'NOTE: Nationwide DDC KPI {national_cases} differs from 13-region '
+                      f'KPI sum {region_sum} by {national_cases-region_sum}; '
+                      'national KPI preserved as independently reported.')
         else:
             print('MASTER NOT UPDATED: all 13 regions were not verified.')
         print('Saved week:', weekly_path if weekly_path and weekly_path.exists() else 'none')

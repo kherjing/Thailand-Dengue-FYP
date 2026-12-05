@@ -464,7 +464,7 @@ def page_overview():
 
     next_forecast = int(risk.predicted_cases.sum()) if risk is not None else None
     week_new = int(official['weekly_new_cases']) if official else None
-    ytd = int(official['ytd_cases']) if official else None
+    ytd = int(official['ytd_cases']) if official and official.get('ytd_cases') is not None else None
     delta = None
     if (week_new is not None and previous_official is not None
             and previous_official['weekly_new_cases'] > 0):
@@ -903,72 +903,65 @@ def _forecast_province_history(name, risk):
 
 
 def _render_national_forecast_trend(risk):
-    """Display true observed subset for incomplete weeks; never call it a national total.
+    """Official DDC nationwide weekly totals; LightGBM nationwide forecast marker.
 
-    Historical weeks with all 77 provinces reporting are shown as an observed
-    national line. Incomplete weeks appear as amber x-markers only.
-    Forecast is the 77-province total of next-week case predictions.
+    Do not substitute provincial Top-5 subsets or estimated provincial values for
+    the official nationwide historical series.
     """
-    try:
-        history, populations, province_refs = all_history()
-    except Exception as exc:
-        st.warning(f'Historical surveillance trend unavailable: {exc}')
-        return
-    if history is None or history.empty:
-        st.info('No historical surveillance observations are available.')
-        return
-    h = history.copy()
-    h['week_start'] = pd.to_datetime(h['week_start'], errors='coerce')
-    h['dengue_cases'] = pd.to_numeric(h['dengue_cases'], errors='coerce')
-    h['observed'] = (h['case_status'].isin(['observed', 'observed_historical'])
-                     & h['dengue_cases'].notna())
-    h = h.dropna(subset=['week_start']).sort_values('week_start')
-    weeks = (h.groupby('week_start', as_index=False)
-             .agg(cases=('dengue_cases', lambda v: v.sum(min_count=1)),
-                  observed=('observed', 'sum'),
-                  provinces=('province_id', 'nunique')))
-    weeks['complete'] = weeks['observed'].eq(77) & weeks['provinces'].eq(77)
-    last_forecast = pd.to_datetime(risk['forecast_week_start'].iloc[0], errors='coerce')
-    if pd.notna(last_forecast):
-        weeks = weeks.loc[weeks.week_start.lt(last_forecast)]
-    weeks = weeks.tail(12)
+    from .ddc_reports import official_summary_frame
+
     fig = go.Figure()
-    fig.add_trace(go.Scatter(
-        x=weeks['week_start'], y=weeks['cases'].where(weeks['complete']),
-        mode='lines+markers', name='Observed national total · complete',
-        connectgaps=False, line=dict(color='#22d3ee', width=2.4),
-        marker=dict(size=7, color='#22d3ee')))
-    partial = weeks.loc[~weeks['complete']]
-    if not partial.empty:
-        fig.add_trace(go.Scatter(
-            x=partial['week_start'], y=partial['cases'], mode='lines+markers',
-            line=dict(color='#f2b84b', width=2, dash='dot'),
-            marker=dict(size=8, symbol='x'),
-            name='Observed provincial subset · incomplete',
-            customdata=partial[['observed']].to_numpy(),
-            hovertemplate='Observed subset: %{y:,.0f} cases<br>Reporting: %{customdata[0]}/77 provinces<extra></extra>'))
+    latest_forecast = pd.to_datetime(risk['forecast_week_start'].iloc[0], errors='coerce')
+    official_available = False
+    try:
+        raw = official_summary_frame()
+        if raw is not None and not raw.empty:
+            raw = raw.copy()
+            needed = {'year','week','week_start','weekly_new_cases','source_url'}
+            if needed.issubset(raw.columns):
+                raw['week_start'] = pd.to_datetime(raw['week_start'], errors='coerce')
+                raw['weekly_new_cases'] = pd.to_numeric(raw['weekly_new_cases'], errors='coerce')
+                valid = (raw['week_start'].notna() & raw['weekly_new_cases'].ge(0)
+                         & raw['source_url'].fillna('').astype(str).str.startswith('https://dvis3.ddc.moph.go.th/'))
+                nat = raw.loc[valid].sort_values('week_start')
+                if pd.notna(latest_forecast):
+                    nat = nat.loc[nat.week_start.lt(latest_forecast)]
+                nat = nat.drop_duplicates('week_start', keep='last').tail(12)
+                if not nat.empty:
+                    fig.add_trace(go.Scatter(
+                        x=nat.week_start, y=nat.weekly_new_cases,
+                        mode='lines+markers', name='Historical Dengue Cases (DDC)',
+                        line=dict(color='#e7b663', width=2.4),
+                        marker=dict(size=7, color='#e7b663'),
+                        hovertemplate='Week of %{x|%d %b %Y}<br>Official DDC cases: %{y:,.0f}<extra></extra>'))
+                    official_available = True
+    except (KeyError, OSError, TypeError, ValueError) as exc:
+        st.warning(f'Could not load official national DDC history: {exc}')
+    if not official_available:
+        st.info('Official national weekly cases are not yet available. '
+                'The chart will show them once the All Regions DDC extraction is published.')
     try:
         if (len(risk) == 77 and risk['province_id'].nunique() == 77
                 and risk['forecast_week_start'].nunique() == 1):
-            estimate = pd.to_numeric(risk['predicted_cases'], errors='raise')
-            if estimate.notna().all() and (estimate >= 0).all():
+            forecast = pd.to_numeric(risk['predicted_cases'], errors='raise')
+            if forecast.notna().all() and (forecast >= 0).all():
                 fig.add_trace(go.Scatter(
-                    x=[last_forecast], y=[int(estimate.sum())], mode='markers',
+                    x=[latest_forecast], y=[int(forecast.sum())], mode='markers',
                     marker=dict(size=15, symbol='diamond', color='#4ad5a2',
                                 line=dict(width=1, color='#defbf2')),
-                    name='LightGBM forecast (77 provinces)',
+                    name='LightGBM Forecast (77 Provinces)',
                     hovertemplate='Forecast: %{y:,.0f} cases<extra></extra>'))
         else:
-            st.warning('National forecast marker requires all 77 unique provinces from one week.')
+            st.warning('National forecast marker requires 77 unique provinces for one week.')
     except (ValueError, TypeError) as exc:
         st.warning(f'Could not aggregate national forecast: {exc}')
     fig.update_layout(xaxis_title='', yaxis_title='Dengue cases',
                       legend=dict(orientation='h', y=-.26),
                       margin=dict(l=10, r=15, t=20, b=70))
     st.plotly_chart(chart_theme(fig, 380), use_container_width=True)
-    if not partial.empty:
-        st.caption('Amber values are partial DDC reporting subsets, NOT national totals; '
-                   'missing provinces are not zero. Forecast sums all 77 provincial predictions.')
+    if official_available:
+        st.caption('Historical cases are official DDC national weekly totals. '
+                   'The forecast sums LightGBM predictions across 77 provinces.')
 
 
 def page_forecast_map(risk):

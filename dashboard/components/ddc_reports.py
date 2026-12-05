@@ -15,7 +15,7 @@ from github_data import resolve as github_resolve, snapshot as github_snapshot, 
 import api_client
 
 ROOT = Path(__file__).resolve().parents[2]
-OFFICIAL_SUMMARY = ROOT / "data" / "raw" / "thailand_ddc_official_summary.csv"
+OFFICIAL_SUMMARY = ROOT / "data" / "recent" / "thailand_ddc_official_summary.csv"
 
 
 def official_summary_frame():
@@ -38,7 +38,7 @@ def _official_summary(year, week):
         df = official_summary_frame()
         if df is None:
             return None, "Official national totals not supplied; add the verified DDC summary CSV."
-        need = {"year", "week", "weekly_new_cases", "ytd_cases", "source_url"}
+        need = {"year", "week", "weekly_new_cases", "source_url"}
         missing = need - set(df.columns)
         if missing:
             return None, "Official summary file missing: " + ", ".join(sorted(missing))
@@ -51,11 +51,16 @@ def _official_summary(year, week):
         if not isinstance(rec.source_url, str) or not rec.source_url.strip():
             return None, "Official summary lacks a source URL."
         result = {}
-        for col in ("weekly_new_cases", "ytd_cases"):
-            value = pd.to_numeric(rec[col], errors="coerce")
-            if pd.isna(value) or value < 0:
-                return None, f"Invalid official summary value for {col}."
-            result[col] = int(value)
+        value = pd.to_numeric(rec["weekly_new_cases"], errors="coerce")
+        if pd.isna(value) or value < 0:
+            return None, "Invalid official summary weekly case value."
+        result["weekly_new_cases"] = int(value)
+        # The weekly DDC KPI does NOT verify year-to-date cases.
+        result["ytd_cases"] = None
+        if "ytd_cases" in rec.index:
+            ytd = pd.to_numeric(rec["ytd_cases"], errors="coerce")
+            if pd.notna(ytd) and ytd >= 0:
+                result["ytd_cases"] = int(ytd)
         result["source_url"] = rec.source_url.strip()
         result["recorded_at"] = str(rec.get("recorded_at", "")).strip()
         return result, None

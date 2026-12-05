@@ -1,0 +1,4 @@
+weather,lag_weeks,season_adjusted_spearman_r,n_pairs
+humidity,0,-0.19274492112058156,35651
+rainfall,0,-0.06943297913484799,35651
+temperature,0,0.21083959216958667,35651

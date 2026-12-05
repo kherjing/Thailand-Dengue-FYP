@@ -16,6 +16,9 @@ DST = ROOT / 'data' / 'recent'
 NAME = 'thailand_ddc_weekly_master.csv'
 FIELDS = ['year','week','week_start','week_end','health_region','province_th','dengue_cases','source_status']
 PATTERN = re.compile(r'thailand_ddc_summary_(\d{4})_W(\d{2})\.csv$')
+NATIONAL_NAME = 'thailand_ddc_official_summary.csv'
+NATIONAL_FIELDS = ['year','week','week_start','week_end','weekly_new_cases','source_url','recorded_at']
+NATIONAL_PATTERN = re.compile(r'thailand_ddc_national_(\d{4})_W(\d{2})\.csv$')
 
 
 def read_records(p):
@@ -159,6 +162,55 @@ def record_values(r):
     return tuple(str(r.get(c,'')) for c in FIELDS)
 
 
+def validated_national_week(week_period):
+    files = sorted(p for p in SRC.glob('thailand_ddc_national_*_W*.csv')
+                   if NATIONAL_PATTERN.fullmatch(p.name))
+    if len(files) != 1:
+        raise SystemExit(f'FAILED: expected 1 national KPI CSV for this run, got {[p.name for p in files]}')
+    path = files[0]
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        if not set(NATIONAL_FIELDS).issubset(reader.fieldnames or []):
+            raise SystemExit('FAILED: national KPI CSV schema incorrect')
+        rows = list(reader)
+    if len(rows) != 1:
+        raise SystemExit('FAILED: national KPI must contain exactly one row')
+    row = rows[0]
+    if (int(row['year']), int(row['week'])) != tuple(week_period[:2]):
+        raise SystemExit('FAILED: national KPI week does not match collected provincial records')
+    start, end = canonical_ddc_period(row)
+    if (start, end) != tuple(week_period[2:4]):
+        raise SystemExit('FAILED: national KPI reporting dates do not match collected provincial records')
+    v = str(row['weekly_new_cases']).strip()
+    if not v.isdecimal() or int(v) < 0:
+        raise SystemExit('FAILED: invalid official national weekly case value')
+    if not row['source_url'].startswith('https://dvis3.ddc.moph.go.th/'):
+        raise SystemExit('FAILED: national KPI missing official DDC source URL')
+    row['week_start'], row['week_end'] = start.isoformat(), end.isoformat()
+    return row, path
+
+
+def publish_national_week(row, fresh_path):
+    output = DST / NATIONAL_NAME
+    existing=[]
+    if output.exists():
+        with output.open(encoding='utf-8-sig', newline='') as f:
+            existing=list(csv.DictReader(f))
+    existing = [r for r in existing if (str(r['year']),str(r['week'])) !=
+                (str(row['year']),str(row['week']))]
+    existing.append(row)
+    existing.sort(key=lambda r:(int(r['year']),int(r['week'])))
+    tmp=output.with_suffix('.tmp')
+    with tmp.open('w', encoding='utf-8-sig', newline='') as f:
+        w=csv.DictWriter(f, fieldnames=NATIONAL_FIELDS)
+        w.writeheader()
+        w.writerows([{k:r.get(k,'') for k in NATIONAL_FIELDS} for r in existing])
+    os.replace(tmp,output)
+    shutil.copy2(fresh_path,DST / fresh_path.name)
+    print(f'PUBLISHED official national weekly cases: {row["weekly_new_cases"]} '
+          f'for {row["year"]} W{int(row["week"]):02d}')
+
+
 def main():
     collected=read_records(SRC / NAME)
     check_records(collected,'collector master')
@@ -181,6 +233,8 @@ def main():
     check_records(relevant,'collector current week',require_complete=True)
     if len(relevant)!=len(fresh) or {record_key(r):record_values(r) for r in relevant}!={record_key(r):record_values(r) for r in fresh}:
         raise SystemExit('FAILED: new weekly CSV does not match collector master records')
+
+    national_row, national_path = validated_national_week(new_period)
 
     historical=read_records(DST / NAME)
     if historical:
@@ -207,6 +261,7 @@ def main():
         w.writeheader();w.writerows([{c:r.get(c,'') for c in FIELDS} for r in merged])
     os.replace(temp,output)
     shutil.copy2(weekly,DST / weekly.name)
+    publish_national_week(national_row, national_path)
     print(f'VALIDATED new collection: {new_period}, {len(fresh)} rows / 13 regions')
     print(f'PUBLISHED cumulative master: {len(merged)} rows, {len({period(r)[:2] for r in merged})} weeks')
     print('Old weeks (including any newer provisional week) preserved unless explicitly re-collected.')

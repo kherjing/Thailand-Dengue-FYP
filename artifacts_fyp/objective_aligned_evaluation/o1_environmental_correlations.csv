@@ -1,0 +1,4 @@
+Environmental_Factor,Spearman_Correlation,Observations
+temperature,0.10655778979194405,35651
+rainfall,0.26442573308279654,35651
+humidity,0.24660154955693123,35651

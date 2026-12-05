@@ -1,0 +1,3004 @@
+province,weather,lag_weeks,season_adjusted_spearman_r,n_pairs
+Amnat Charoen,temperature,0,0.17704841319974124,463
+Ang Thong,temperature,0,0.25248395547603386,463
+Bangkok,temperature,0,0.08762794580095618,463
+Bueng Kan,temperature,0,0.2914550237281751,463
+Buri Ram,temperature,0,0.32132742761280975,463
+Chachoengsao,temperature,0,0.173284345462808,463
+Chai Nat,temperature,0,0.31665372841132466,463
+Chaiyaphum,temperature,0,0.2891606389190515,463
+Chanthaburi,temperature,0,0.2857977180769619,463
+Chiang Mai,temperature,0,0.16726371531580694,463
+Chiang Rai,temperature,0,0.2971485862626383,463
+Chon Buri,temperature,0,0.2600694441820672,463
+Chumphon,temperature,0,0.1536292986976622,463
+Kalasin,temperature,0,0.21840654678053265,463
+Kamphaeng Phet,temperature,0,0.21040331509016447,463
+Kanchanaburi,temperature,0,0.14237423507073657,463
+Khon Kaen,temperature,0,0.29426318694669273,463
+Krabi,temperature,0,0.09970565637817613,463
+Lampang,temperature,0,0.29396160398108007,463
+Lamphun,temperature,0,0.1662933279882859,463
+Loei,temperature,0,0.3787709348272468,463
+Lop Buri,temperature,0,0.32277592673635197,463
+Mae Hong Son,temperature,0,0.07109260958295899,463
+Maha Sarakham,temperature,0,0.24147287853842772,463
+Mukdahan,temperature,0,0.2508313945059123,463
+Nakhon Nayok,temperature,0,0.17253446168620462,463
+Nakhon Pathom,temperature,0,0.16316380359681248,463
+Nakhon Phanom,temperature,0,0.20709327395012503,463
+Nakhon Ratchasima,temperature,0,0.3663187434745948,463
+Nakhon Sawan,temperature,0,0.20791579671264676,463
+Nakhon Si Thammarat,temperature,0,0.1861104796400397,463
+Nan,temperature,0,0.1705049533188686,463
+Narathiwat,temperature,0,0.19867155009670429,463
+Nong Bua Lam Phu,temperature,0,0.29499575110915255,463
+Nong Khai,temperature,0,0.1381191843111781,463
+Nonthaburi,temperature,0,0.14917669118809707,463
+Pathum Thani,temperature,0,0.14118349581711756,463
+Pattani,temperature,0,0.35257832234266195,463
+Phangnga,temperature,0,0.1470745837155924,463
+Phatthalung,temperature,0,0.27164706732950994,463
+Phayao,temperature,0,0.32131974523640733,463
+Phetchabun,temperature,0,0.2943826722292437,463
+Phetchaburi,temperature,0,0.1884182821821645,463
+Phichit,temperature,0,0.08698550715088692,463
+Phitsanulok,temperature,0,0.13882797263037794,463
+Phra Nakhon Si Ayutthaya,temperature,0,0.1954748801222419,463
+Phrae,temperature,0,0.24964777222807136,463
+Phuket,temperature,0,0.3226027627888963,463
+Prachin Buri,temperature,0,0.20861621089189022,463
+Prachuap Khiri Khan,temperature,0,0.14148562188058478,463
+Ranong,temperature,0,-0.12708456643393445,463
+Ratchaburi,temperature,0,0.1721549638779926,463
+Rayong,temperature,0,0.28045529389095336,463
+Roi Et,temperature,0,0.20502989938889496,463
+Sa Kaeo,temperature,0,0.19663391566698946,463
+Sakon Nakhon,temperature,0,0.17434403178679597,463
+Samut Prakan,temperature,0,0.20398265923663847,463
+Samut Sakhon,temperature,0,0.22330201528425267,463
+Samut Songkhram,temperature,0,0.24552830671522932,463
+Saraburi,temperature,0,0.3050976896609917,463
+Satun,temperature,0,0.17570702341843603,463
+Si Sa Ket,temperature,0,0.21271441250794484,463
+Sing Buri,temperature,0,0.2180172807599037,463
+Songkhla,temperature,0,0.3012699384151767,463
+Sukhothai,temperature,0,0.3110466383315644,463
+Suphan Buri,temperature,0,0.14586011103089835,463
+Surat Thani,temperature,0,0.21548731216849265,463
+Surin,temperature,0,0.19858986149430097,463
+Tak,temperature,0,-0.045209054191398465,463
+Trang,temperature,0,0.32440984751626734,463
+Trat,temperature,0,0.2497518518209889,463
+Ubon Ratchathani,temperature,0,0.3232361335375316,463
+Udon Thani,temperature,0,0.226347035455578,463
+Uthai Thani,temperature,0,0.19036256058019338,463
+Uttaradit,temperature,0,0.24968086600044384,463
+Yala,temperature,0,0.33488828927241826,463
+Yasothon,temperature,0,0.1742661789841377,463
+Amnat Charoen,temperature,1,0.18582868085555196,456
+Ang Thong,temperature,1,0.23502162673619167,456
+Bangkok,temperature,1,0.07773292499888802,456
+Bueng Kan,temperature,1,0.3136277984849577,456
+Buri Ram,temperature,1,0.3157631979222726,456
+Chachoengsao,temperature,1,0.13814845868363093,456
+Chai Nat,temperature,1,0.26827028369630573,456
+Chaiyaphum,temperature,1,0.2955125744349931,456
+Chanthaburi,temperature,1,0.29742962633327896,456
+Chiang Mai,temperature,1,0.18582262504295458,456
+Chiang Rai,temperature,1,0.30797060833846407,456
+Chon Buri,temperature,1,0.27010315756282366,456
+Chumphon,temperature,1,0.17286011556436034,456
+Kalasin,temperature,1,0.22060998090750134,456
+Kamphaeng Phet,temperature,1,0.1957795935804138,456
+Kanchanaburi,temperature,1,0.1618518149157311,456
+Khon Kaen,temperature,1,0.2895036975602715,456
+Krabi,temperature,1,0.09982467632131801,456
+Lampang,temperature,1,0.2866693387324453,456
+Lamphun,temperature,1,0.18208216575493638,456
+Loei,temperature,1,0.39645176688541495,456
+Lop Buri,temperature,1,0.31748325258129434,456
+Mae Hong Son,temperature,1,0.08213054374613156,456
+Maha Sarakham,temperature,1,0.21690771450644042,456
+Mukdahan,temperature,1,0.28238594398771083,456
+Nakhon Nayok,temperature,1,0.15461263992154628,456
+Nakhon Pathom,temperature,1,0.12468674182996026,456
+Nakhon Phanom,temperature,1,0.2124516870823621,456
+Nakhon Ratchasima,temperature,1,0.35352147372499515,456
+Nakhon Sawan,temperature,1,0.18812118515289886,456
+Nakhon Si Thammarat,temperature,1,0.16592422067691853,456
+Nan,temperature,1,0.17743584110281407,456
+Narathiwat,temperature,1,0.20459452229418354,456
+Nong Bua Lam Phu,temperature,1,0.2899200806235085,456
+Nong Khai,temperature,1,0.1852033534090074,456
+Nonthaburi,temperature,1,0.1142505493003495,456
+Pathum Thani,temperature,1,0.12481787542752036,456
+Pattani,temperature,1,0.35209846503691244,456
+Phangnga,temperature,1,0.13027610109743462,456
+Phatthalung,temperature,1,0.25241136965191985,456
+Phayao,temperature,1,0.33294801073107,456
+Phetchabun,temperature,1,0.2875272728320755,456
+Phetchaburi,temperature,1,0.15994973378096405,456
+Phichit,temperature,1,0.08019641524274741,456
+Phitsanulok,temperature,1,0.13335867863806242,456
+Phra Nakhon Si Ayutthaya,temperature,1,0.17289935395403286,456
+Phrae,temperature,1,0.26207237696555863,456
+Phuket,temperature,1,0.2853321849473684,456
+Prachin Buri,temperature,1,0.2035379632801454,456
+Prachuap Khiri Khan,temperature,1,0.09817650171958806,456
+Ranong,temperature,1,-0.14232632547160515,456
+Ratchaburi,temperature,1,0.1478927732813748,456
+Rayong,temperature,1,0.269304577971411,456
+Roi Et,temperature,1,0.18896211628427784,456
+Sa Kaeo,temperature,1,0.1766529601229352,456
+Sakon Nakhon,temperature,1,0.1276705917994091,456
+Samut Prakan,temperature,1,0.18834264935668504,456
+Samut Sakhon,temperature,1,0.2137907579828951,456
+Samut Songkhram,temperature,1,0.20397305818318293,456
+Saraburi,temperature,1,0.26810699631448887,456
+Satun,temperature,1,0.1431840702027375,456
+Si Sa Ket,temperature,1,0.1861659939487661,456
+Sing Buri,temperature,1,0.22782753057049757,456
+Songkhla,temperature,1,0.2934982583750586,456
+Sukhothai,temperature,1,0.2522668275137687,456
+Suphan Buri,temperature,1,0.13465298931384065,456
+Surat Thani,temperature,1,0.21925702743458364,456
+Surin,temperature,1,0.1864847179270798,456
+Tak,temperature,1,-0.014300522901943323,456
+Trang,temperature,1,0.32218427632555124,456
+Trat,temperature,1,0.2257428133396713,456
+Ubon Ratchathani,temperature,1,0.30515689764465265,456
+Udon Thani,temperature,1,0.22365478448171888,456
+Uthai Thani,temperature,1,0.19628457981909486,456
+Uttaradit,temperature,1,0.2582887034418054,456
+Yala,temperature,1,0.35106300042949157,456
+Yasothon,temperature,1,0.1685542419520224,456
+Amnat Charoen,temperature,2,0.18823931889600873,449
+Ang Thong,temperature,2,0.24496413198496367,449
+Bangkok,temperature,2,0.04615256430643267,449
+Bueng Kan,temperature,2,0.32792858984247303,449
+Buri Ram,temperature,2,0.30323167673324763,449
+Chachoengsao,temperature,2,0.11583009586788562,449
+Chai Nat,temperature,2,0.2753049856615923,449
+Chaiyaphum,temperature,2,0.2859823137128957,449
+Chanthaburi,temperature,2,0.27013800681641953,449
+Chiang Mai,temperature,2,0.18556382521886694,449
+Chiang Rai,temperature,2,0.29142319534488426,449
+Chon Buri,temperature,2,0.24815776939738254,449
+Chumphon,temperature,2,0.14773197481134584,449
+Kalasin,temperature,2,0.1980949388662796,449
+Kamphaeng Phet,temperature,2,0.176390087172618,449
+Kanchanaburi,temperature,2,0.16736842509953004,449
+Khon Kaen,temperature,2,0.2562628031328074,449
+Krabi,temperature,2,0.04817094658754332,449
+Lampang,temperature,2,0.2779907037873382,449
+Lamphun,temperature,2,0.18843394721596937,449
+Loei,temperature,2,0.3922808701181108,449
+Lop Buri,temperature,2,0.271041100172052,449
+Mae Hong Son,temperature,2,0.03687690134057945,449
+Maha Sarakham,temperature,2,0.19204703841559664,449
+Mukdahan,temperature,2,0.27230843680075323,449
+Nakhon Nayok,temperature,2,0.1282459677807807,449
+Nakhon Pathom,temperature,2,0.07552113411818377,449
+Nakhon Phanom,temperature,2,0.24481113089256135,449
+Nakhon Ratchasima,temperature,2,0.33004699531638326,449
+Nakhon Sawan,temperature,2,0.16648208538578924,449
+Nakhon Si Thammarat,temperature,2,0.15325335289621206,449
+Nan,temperature,2,0.18676758265740528,449
+Narathiwat,temperature,2,0.1995207934830045,449
+Nong Bua Lam Phu,temperature,2,0.2363722420252313,449
+Nong Khai,temperature,2,0.1817884076220068,449
+Nonthaburi,temperature,2,0.12247728458699364,449
+Pathum Thani,temperature,2,0.1175704841918189,449
+Pattani,temperature,2,0.3517834716069633,449
+Phangnga,temperature,2,0.12325147059681445,449
+Phatthalung,temperature,2,0.2563061466254187,449
+Phayao,temperature,2,0.3395818018362531,449
+Phetchabun,temperature,2,0.2967983088595194,449
+Phetchaburi,temperature,2,0.15612586396945577,449
+Phichit,temperature,2,0.042159254655407666,449
+Phitsanulok,temperature,2,0.09247912946221068,449
+Phra Nakhon Si Ayutthaya,temperature,2,0.13186609087638113,449
+Phrae,temperature,2,0.2650577920065054,449
+Phuket,temperature,2,0.2851523222305964,449
+Prachin Buri,temperature,2,0.1931185379243161,449
+Prachuap Khiri Khan,temperature,2,0.05240004763230936,449
+Ranong,temperature,2,-0.12031543529578398,449
+Ratchaburi,temperature,2,0.10926312925269419,449
+Rayong,temperature,2,0.2718366480906639,449
+Roi Et,temperature,2,0.1641836073975659,449
+Sa Kaeo,temperature,2,0.17121281574820985,449
+Sakon Nakhon,temperature,2,0.11339268077904016,449
+Samut Prakan,temperature,2,0.15746912169033878,449
+Samut Sakhon,temperature,2,0.16989566327461486,449
+Samut Songkhram,temperature,2,0.1920625230397542,449
+Saraburi,temperature,2,0.25987085909459134,449
+Satun,temperature,2,0.17389187113361115,449
+Si Sa Ket,temperature,2,0.16270066046578324,449
+Sing Buri,temperature,2,0.22537093575164477,449
+Songkhla,temperature,2,0.2779070259183164,449
+Sukhothai,temperature,2,0.25396648426507595,449
+Suphan Buri,temperature,2,0.09661040362318447,449
+Surat Thani,temperature,2,0.2180546017431359,449
+Surin,temperature,2,0.1434653160107989,449
+Tak,temperature,2,-0.04191543793570085,449
+Trang,temperature,2,0.3046051555321768,449
+Trat,temperature,2,0.2089565822288669,449
+Ubon Ratchathani,temperature,2,0.28999209387132086,449
+Udon Thani,temperature,2,0.19962160466147796,449
+Uthai Thani,temperature,2,0.1659814277750945,449
+Uttaradit,temperature,2,0.23741682395022942,449
+Yala,temperature,2,0.3100856593203939,449
+Yasothon,temperature,2,0.17473989617862945,449
+Amnat Charoen,temperature,3,0.1536010137426999,442
+Ang Thong,temperature,3,0.21162603275390915,442
+Bangkok,temperature,3,0.009300890649775517,442
+Bueng Kan,temperature,3,0.3005890902394304,442
+Buri Ram,temperature,3,0.2620730440118531,442
+Chachoengsao,temperature,3,0.09588540808609262,442
+Chai Nat,temperature,3,0.2582858488083604,442
+Chaiyaphum,temperature,3,0.25787081153235075,442
+Chanthaburi,temperature,3,0.26914331518357343,442
+Chiang Mai,temperature,3,0.1631002171002181,442
+Chiang Rai,temperature,3,0.2683470755958356,442
+Chon Buri,temperature,3,0.2342201232866964,442
+Chumphon,temperature,3,0.11352733563458454,442
+Kalasin,temperature,3,0.16291664933902308,442
+Kamphaeng Phet,temperature,3,0.14581299613980708,442
+Kanchanaburi,temperature,3,0.12479122557132304,442
+Khon Kaen,temperature,3,0.22680785509074589,442
+Krabi,temperature,3,0.019013618056888556,442
+Lampang,temperature,3,0.2608285059285129,442
+Lamphun,temperature,3,0.16820011903716317,442
+Loei,temperature,3,0.37971311795068097,442
+Lop Buri,temperature,3,0.2318077610494927,442
+Mae Hong Son,temperature,3,0.02430895063667146,442
+Maha Sarakham,temperature,3,0.1716531864749734,442
+Mukdahan,temperature,3,0.22903420117827922,442
+Nakhon Nayok,temperature,3,0.13243394186248356,442
+Nakhon Pathom,temperature,3,0.04614097926515562,442
+Nakhon Phanom,temperature,3,0.23188026199487444,442
+Nakhon Ratchasima,temperature,3,0.31510078907774025,442
+Nakhon Sawan,temperature,3,0.1054660593830947,442
+Nakhon Si Thammarat,temperature,3,0.12460968492444656,442
+Nan,temperature,3,0.21663046985839748,442
+Narathiwat,temperature,3,0.1715691262733834,442
+Nong Bua Lam Phu,temperature,3,0.23282239373021882,442
+Nong Khai,temperature,3,0.16665863537901593,442
+Nonthaburi,temperature,3,0.10067637068308376,442
+Pathum Thani,temperature,3,0.09035218678939286,442
+Pattani,temperature,3,0.32608639460490546,442
+Phangnga,temperature,3,0.09694363781819759,442
+Phatthalung,temperature,3,0.2391983647834859,442
+Phayao,temperature,3,0.3310938037874275,442
+Phetchabun,temperature,3,0.3081722361624032,442
+Phetchaburi,temperature,3,0.11647424552118948,442
+Phichit,temperature,3,0.013693694369758142,442
+Phitsanulok,temperature,3,0.05784387634309254,442
+Phra Nakhon Si Ayutthaya,temperature,3,0.09805397701660404,442
+Phrae,temperature,3,0.24428158529823216,442
+Phuket,temperature,3,0.2606601061630687,442
+Prachin Buri,temperature,3,0.1514608600162772,442
+Prachuap Khiri Khan,temperature,3,0.01837769506597866,442
+Ranong,temperature,3,-0.15827633189484325,442
+Ratchaburi,temperature,3,0.06615753892415531,442
+Rayong,temperature,3,0.23036937265297347,442
+Roi Et,temperature,3,0.1206233048433764,442
+Sa Kaeo,temperature,3,0.15579766626203592,442
+Sakon Nakhon,temperature,3,0.07942116957449026,442
+Samut Prakan,temperature,3,0.13048491704269286,442
+Samut Sakhon,temperature,3,0.11463370765812096,442
+Samut Songkhram,temperature,3,0.15407932100975363,442
+Saraburi,temperature,3,0.24146789569653135,442
+Satun,temperature,3,0.19344918435137187,442
+Si Sa Ket,temperature,3,0.10991075818180289,442
+Sing Buri,temperature,3,0.21701309444585065,442
+Songkhla,temperature,3,0.26281063045960157,442
+Sukhothai,temperature,3,0.21604868744333533,442
+Suphan Buri,temperature,3,0.06080946854303028,442
+Surat Thani,temperature,3,0.21132861877326126,442
+Surin,temperature,3,0.13132532966826807,442
+Tak,temperature,3,-0.12023285996803937,442
+Trang,temperature,3,0.2979224711401249,442
+Trat,temperature,3,0.19764941753481008,442
+Ubon Ratchathani,temperature,3,0.2700106731372348,442
+Udon Thani,temperature,3,0.18711983680178873,442
+Uthai Thani,temperature,3,0.1439693773196619,442
+Uttaradit,temperature,3,0.20555380609264823,442
+Yala,temperature,3,0.3082431982474568,442
+Yasothon,temperature,3,0.1370326438087755,442
+Amnat Charoen,temperature,4,0.14492447627823626,435
+Ang Thong,temperature,4,0.21200121658940865,435
+Bangkok,temperature,4,-0.0007229527436887623,435
+Bueng Kan,temperature,4,0.3198229892361534,435
+Buri Ram,temperature,4,0.26864543485127107,435
+Chachoengsao,temperature,4,0.09432462042771296,435
+Chai Nat,temperature,4,0.25519273666239417,435
+Chaiyaphum,temperature,4,0.2565532820400109,435
+Chanthaburi,temperature,4,0.2789465222864869,435
+Chiang Mai,temperature,4,0.1301355711288199,435
+Chiang Rai,temperature,4,0.2705259829369274,435
+Chon Buri,temperature,4,0.2218995573098808,435
+Chumphon,temperature,4,0.10195108354005819,435
+Kalasin,temperature,4,0.16221203380124066,435
+Kamphaeng Phet,temperature,4,0.1425942073080599,435
+Kanchanaburi,temperature,4,0.1472205732193564,435
+Khon Kaen,temperature,4,0.2397434428361432,435
+Krabi,temperature,4,0.0012867074165321284,435
+Lampang,temperature,4,0.22541572995960008,435
+Lamphun,temperature,4,0.1764031082223262,435
+Loei,temperature,4,0.3613565813960524,435
+Lop Buri,temperature,4,0.228996691271715,435
+Mae Hong Son,temperature,4,-0.001857386928992138,435
+Maha Sarakham,temperature,4,0.17334835075349903,435
+Mukdahan,temperature,4,0.26989551881990015,435
+Nakhon Nayok,temperature,4,0.13987123755989656,435
+Nakhon Pathom,temperature,4,-0.003387483230511085,435
+Nakhon Phanom,temperature,4,0.21580731551014434,435
+Nakhon Ratchasima,temperature,4,0.3026563596925941,435
+Nakhon Sawan,temperature,4,0.09024321333347135,435
+Nakhon Si Thammarat,temperature,4,0.11033143538171972,435
+Nan,temperature,4,0.20329352002651713,435
+Narathiwat,temperature,4,0.13894405370756682,435
+Nong Bua Lam Phu,temperature,4,0.22334842851460965,435
+Nong Khai,temperature,4,0.18152063357037598,435
+Nonthaburi,temperature,4,0.07093298490477026,435
+Pathum Thani,temperature,4,0.050039008693001534,435
+Pattani,temperature,4,0.30183363898599974,435
+Phangnga,temperature,4,0.10282312888599755,435
+Phatthalung,temperature,4,0.2187531617353929,435
+Phayao,temperature,4,0.3324230551323853,435
+Phetchabun,temperature,4,0.32789907081404446,435
+Phetchaburi,temperature,4,0.10636954702504177,435
+Phichit,temperature,4,-0.009123583059747961,435
+Phitsanulok,temperature,4,0.05751592976278399,435
+Phra Nakhon Si Ayutthaya,temperature,4,0.09867818726156802,435
+Phrae,temperature,4,0.2457362294849376,435
+Phuket,temperature,4,0.24971230025348012,435
+Prachin Buri,temperature,4,0.1318204670156573,435
+Prachuap Khiri Khan,temperature,4,0.021971116367587314,435
+Ranong,temperature,4,-0.15254149136764591,435
+Ratchaburi,temperature,4,0.04150199681275405,435
+Rayong,temperature,4,0.22113272295408345,435
+Roi Et,temperature,4,0.1392522453323421,435
+Sa Kaeo,temperature,4,0.14622072754113488,435
+Sakon Nakhon,temperature,4,0.07628630473495783,435
+Samut Prakan,temperature,4,0.09955659918889073,435
+Samut Sakhon,temperature,4,0.08414274654852462,435
+Samut Songkhram,temperature,4,0.11520949273233962,435
+Saraburi,temperature,4,0.25646076568316445,435
+Satun,temperature,4,0.14340499878612678,435
+Si Sa Ket,temperature,4,0.09387896707849638,435
+Sing Buri,temperature,4,0.19668179717144627,435
+Songkhla,temperature,4,0.24618649324741357,435
+Sukhothai,temperature,4,0.18566683023884165,435
+Suphan Buri,temperature,4,0.026200879410336508,435
+Surat Thani,temperature,4,0.215362912316901,435
+Surin,temperature,4,0.13451768416907706,435
+Tak,temperature,4,-0.10187088266169671,435
+Trang,temperature,4,0.28705763099976456,435
+Trat,temperature,4,0.17718372771116492,435
+Ubon Ratchathani,temperature,4,0.26855152419996936,435
+Udon Thani,temperature,4,0.1606947431515225,435
+Uthai Thani,temperature,4,0.14133945306387502,435
+Uttaradit,temperature,4,0.22533624045693598,435
+Yala,temperature,4,0.2926251235400457,435
+Yasothon,temperature,4,0.1606833138556061,435
+Amnat Charoen,temperature,5,0.1505929153522446,428
+Ang Thong,temperature,5,0.2037263838034264,428
+Bangkok,temperature,5,-0.020827496452337096,428
+Bueng Kan,temperature,5,0.32090067612917317,428
+Buri Ram,temperature,5,0.2623818821653402,428
+Chachoengsao,temperature,5,0.07391219950312439,428
+Chai Nat,temperature,5,0.23635880741366078,428
+Chaiyaphum,temperature,5,0.2581461966868112,428
+Chanthaburi,temperature,5,0.2733007485699979,428
+Chiang Mai,temperature,5,0.1467756292572003,428
+Chiang Rai,temperature,5,0.2735608266594292,428
+Chon Buri,temperature,5,0.22138550373161958,428
+Chumphon,temperature,5,0.07952399355631172,428
+Kalasin,temperature,5,0.1338286964278452,428
+Kamphaeng Phet,temperature,5,0.12329593786998613,428
+Kanchanaburi,temperature,5,0.13176285821657235,428
+Khon Kaen,temperature,5,0.21891842458704408,428
+Krabi,temperature,5,-0.007729364786644092,428
+Lampang,temperature,5,0.2333338205661034,428
+Lamphun,temperature,5,0.1628482134843674,428
+Loei,temperature,5,0.39413682439459025,428
+Lop Buri,temperature,5,0.22168644622208566,428
+Mae Hong Son,temperature,5,-0.012299945282217629,428
+Maha Sarakham,temperature,5,0.16874728180785908,428
+Mukdahan,temperature,5,0.27019254173798646,428
+Nakhon Nayok,temperature,5,0.1400904498195305,428
+Nakhon Pathom,temperature,5,-0.011474201127285512,428
+Nakhon Phanom,temperature,5,0.23428839389227668,428
+Nakhon Ratchasima,temperature,5,0.2861958677593054,428
+Nakhon Sawan,temperature,5,0.07968492051611946,428
+Nakhon Si Thammarat,temperature,5,0.0848886223491214,428
+Nan,temperature,5,0.22865874109005155,428
+Narathiwat,temperature,5,0.16157723109915145,428
+Nong Bua Lam Phu,temperature,5,0.21298571120641807,428
+Nong Khai,temperature,5,0.2056304052630917,428
+Nonthaburi,temperature,5,0.0228023131308545,428
+Pathum Thani,temperature,5,0.04624165008615959,428
+Pattani,temperature,5,0.3026797948579841,428
+Phangnga,temperature,5,0.10046183734021485,428
+Phatthalung,temperature,5,0.2199150443030918,428
+Phayao,temperature,5,0.3586040629964732,428
+Phetchabun,temperature,5,0.34513045665319053,428
+Phetchaburi,temperature,5,0.09887126419672691,428
+Phichit,temperature,5,-0.006593915212825364,428
+Phitsanulok,temperature,5,0.05062564797990981,428
+Phra Nakhon Si Ayutthaya,temperature,5,0.11300239916431155,428
+Phrae,temperature,5,0.21317708969710342,428
+Phuket,temperature,5,0.27955414860646743,428
+Prachin Buri,temperature,5,0.1323711313066458,428
+Prachuap Khiri Khan,temperature,5,0.02305324785371454,428
+Ranong,temperature,5,-0.1523593264464452,428
+Ratchaburi,temperature,5,0.039421058377248255,428
+Rayong,temperature,5,0.20911387629306746,428
+Roi Et,temperature,5,0.1311344797255908,428
+Sa Kaeo,temperature,5,0.13982822267319073,428
+Sakon Nakhon,temperature,5,0.116629189219894,428
+Samut Prakan,temperature,5,0.06602376220560233,428
+Samut Sakhon,temperature,5,0.08330595849552414,428
+Samut Songkhram,temperature,5,0.10696470991416723,428
+Saraburi,temperature,5,0.22974132481688764,428
+Satun,temperature,5,0.12076105052776757,428
+Si Sa Ket,temperature,5,0.11695629140542606,428
+Sing Buri,temperature,5,0.20866730835681216,428
+Songkhla,temperature,5,0.24462441872887913,428
+Sukhothai,temperature,5,0.1769825657130668,428
+Suphan Buri,temperature,5,-0.010765014174582026,428
+Surat Thani,temperature,5,0.2120713480581043,428
+Surin,temperature,5,0.13315710895180422,428
+Tak,temperature,5,-0.13935690013654953,428
+Trang,temperature,5,0.30040006731434654,428
+Trat,temperature,5,0.18163103479571155,428
+Ubon Ratchathani,temperature,5,0.2583019490547707,428
+Udon Thani,temperature,5,0.17046188307764057,428
+Uthai Thani,temperature,5,0.13122606185062605,428
+Uttaradit,temperature,5,0.1588065232104389,428
+Yala,temperature,5,0.2822122153698834,428
+Yasothon,temperature,5,0.12593713256799194,428
+Amnat Charoen,temperature,6,0.17246612973673514,421
+Ang Thong,temperature,6,0.16762618953732378,421
+Bangkok,temperature,6,-0.008249051097390844,421
+Bueng Kan,temperature,6,0.35824244616864853,421
+Buri Ram,temperature,6,0.27957319704885863,421
+Chachoengsao,temperature,6,0.06346285184365151,421
+Chai Nat,temperature,6,0.24977325464250252,421
+Chaiyaphum,temperature,6,0.2653499858984252,421
+Chanthaburi,temperature,6,0.275111126996469,421
+Chiang Mai,temperature,6,0.16772555943812903,421
+Chiang Rai,temperature,6,0.2940955320724937,421
+Chon Buri,temperature,6,0.2230584990911931,421
+Chumphon,temperature,6,0.0837097839749588,421
+Kalasin,temperature,6,0.14187572142436267,421
+Kamphaeng Phet,temperature,6,0.1408966605071707,421
+Kanchanaburi,temperature,6,0.1788807469728089,421
+Khon Kaen,temperature,6,0.21441240236525053,421
+Krabi,temperature,6,-0.007648072243783373,421
+Lampang,temperature,6,0.22543603777015503,421
+Lamphun,temperature,6,0.22873047028382823,421
+Loei,temperature,6,0.39884010839368306,421
+Lop Buri,temperature,6,0.22478018808505323,421
+Mae Hong Son,temperature,6,-0.029747507626040722,421
+Maha Sarakham,temperature,6,0.16852850262845376,421
+Mukdahan,temperature,6,0.34570942723027387,421
+Nakhon Nayok,temperature,6,0.11942413781376435,421
+Nakhon Pathom,temperature,6,-0.030500132293750933,421
+Nakhon Phanom,temperature,6,0.24163177978043202,421
+Nakhon Ratchasima,temperature,6,0.2769362071806272,421
+Nakhon Sawan,temperature,6,0.08069304645788818,421
+Nakhon Si Thammarat,temperature,6,0.08762563737113294,421
+Nan,temperature,6,0.23296636751108138,421
+Narathiwat,temperature,6,0.1598206867576579,421
+Nong Bua Lam Phu,temperature,6,0.22605359471871586,421
+Nong Khai,temperature,6,0.21920026104780246,421
+Nonthaburi,temperature,6,-0.0003367550936921767,421
+Pathum Thani,temperature,6,0.07201388962039248,421
+Pattani,temperature,6,0.30178465409997113,421
+Phangnga,temperature,6,0.12950578476412017,421
+Phatthalung,temperature,6,0.24492389536871534,421
+Phayao,temperature,6,0.3383741976668719,421
+Phetchabun,temperature,6,0.36501901385286967,421
+Phetchaburi,temperature,6,0.09242165610078891,421
+Phichit,temperature,6,-0.018951245515861644,421
+Phitsanulok,temperature,6,0.06381838191361554,421
+Phra Nakhon Si Ayutthaya,temperature,6,0.09552113679137007,421
+Phrae,temperature,6,0.23850536588552382,421
+Phuket,temperature,6,0.27108092696638525,421
+Prachin Buri,temperature,6,0.14673640590443007,421
+Prachuap Khiri Khan,temperature,6,0.01816688247911555,421
+Ranong,temperature,6,-0.150543078944646,421
+Ratchaburi,temperature,6,0.03839369910956579,421
+Rayong,temperature,6,0.22497867841085384,421
+Roi Et,temperature,6,0.15171838171809035,421
+Sa Kaeo,temperature,6,0.12927920515404728,421
+Sakon Nakhon,temperature,6,0.13821615049816818,421
+Samut Prakan,temperature,6,0.05985901237257158,421
+Samut Sakhon,temperature,6,0.07895638381228816,421
+Samut Songkhram,temperature,6,0.1161623617882236,421
+Saraburi,temperature,6,0.2489783561549622,421
+Satun,temperature,6,0.17550965910126004,421
+Si Sa Ket,temperature,6,0.1061120961723546,421
+Sing Buri,temperature,6,0.2099995314086935,421
+Songkhla,temperature,6,0.23617933189014628,421
+Sukhothai,temperature,6,0.20106742901377414,421
+Suphan Buri,temperature,6,-0.02185587107716121,421
+Surat Thani,temperature,6,0.21383287624509686,421
+Surin,temperature,6,0.12422047999817311,421
+Tak,temperature,6,-0.18149520604515515,421
+Trang,temperature,6,0.31211939657151455,421
+Trat,temperature,6,0.14363866774018208,421
+Ubon Ratchathani,temperature,6,0.26047032494614103,421
+Udon Thani,temperature,6,0.2046917712739439,421
+Uthai Thani,temperature,6,0.16005537340157056,421
+Uttaradit,temperature,6,0.18165035228890866,421
+Yala,temperature,6,0.2961129416570553,421
+Yasothon,temperature,6,0.1837001761524004,421
+Amnat Charoen,temperature,7,0.18256529168665306,414
+Ang Thong,temperature,7,0.17440882101065988,414
+Bangkok,temperature,7,0.002491659552904094,414
+Bueng Kan,temperature,7,0.34679218987238863,414
+Buri Ram,temperature,7,0.2900149159836154,414
+Chachoengsao,temperature,7,0.0416072877905441,414
+Chai Nat,temperature,7,0.22904214028456207,414
+Chaiyaphum,temperature,7,0.24310269002652782,414
+Chanthaburi,temperature,7,0.26934350246145217,414
+Chiang Mai,temperature,7,0.20369044146648477,414
+Chiang Rai,temperature,7,0.3087190391646991,414
+Chon Buri,temperature,7,0.22579314742407824,414
+Chumphon,temperature,7,0.09301552960443711,414
+Kalasin,temperature,7,0.15935150711110913,414
+Kamphaeng Phet,temperature,7,0.12409927593698292,414
+Kanchanaburi,temperature,7,0.14764546988501473,414
+Khon Kaen,temperature,7,0.23235119356909067,414
+Krabi,temperature,7,0.021083223200521334,414
+Lampang,temperature,7,0.2718195867472465,414
+Lamphun,temperature,7,0.24047378923099116,414
+Loei,temperature,7,0.4407323725074561,414
+Lop Buri,temperature,7,0.231853450495943,414
+Mae Hong Son,temperature,7,0.0004923791786433805,414
+Maha Sarakham,temperature,7,0.17284540015451977,414
+Mukdahan,temperature,7,0.3390788696956863,414
+Nakhon Nayok,temperature,7,0.1187170282403622,414
+Nakhon Pathom,temperature,7,-0.05038983390726121,414
+Nakhon Phanom,temperature,7,0.23491792825867794,414
+Nakhon Ratchasima,temperature,7,0.27388685781430194,414
+Nakhon Sawan,temperature,7,0.07446136997069147,414
+Nakhon Si Thammarat,temperature,7,0.06629606182110355,414
+Nan,temperature,7,0.2160073057977233,414
+Narathiwat,temperature,7,0.13229313343343654,414
+Nong Bua Lam Phu,temperature,7,0.21808970199307445,414
+Nong Khai,temperature,7,0.23464392526735037,414
+Nonthaburi,temperature,7,-0.011442931731755354,414
+Pathum Thani,temperature,7,0.04326188888922727,414
+Pattani,temperature,7,0.3125894461700418,414
+Phangnga,temperature,7,0.1253792411591612,414
+Phatthalung,temperature,7,0.24902979579960527,414
+Phayao,temperature,7,0.3431431665873132,414
+Phetchabun,temperature,7,0.37425368310132656,414
+Phetchaburi,temperature,7,0.06950130064436727,414
+Phichit,temperature,7,0.011095826842123345,414
+Phitsanulok,temperature,7,0.07832395948556327,414
+Phra Nakhon Si Ayutthaya,temperature,7,0.09560019926855175,414
+Phrae,temperature,7,0.23548194972960076,414
+Phuket,temperature,7,0.251721087148049,414
+Prachin Buri,temperature,7,0.15327691783763678,414
+Prachuap Khiri Khan,temperature,7,0.020319199144513536,414
+Ranong,temperature,7,-0.14409353990853993,414
+Ratchaburi,temperature,7,0.025582829387416413,414
+Rayong,temperature,7,0.2188639030949253,414
+Roi Et,temperature,7,0.17285585607105902,414
+Sa Kaeo,temperature,7,0.11419357048135474,414
+Sakon Nakhon,temperature,7,0.17509392832289328,414
+Samut Prakan,temperature,7,0.08823850357693562,414
+Samut Sakhon,temperature,7,0.07667354726449842,414
+Samut Songkhram,temperature,7,0.09655075609372826,414
+Saraburi,temperature,7,0.22437654555614292,414
+Satun,temperature,7,0.16368461400366716,414
+Si Sa Ket,temperature,7,0.10336840389188363,414
+Sing Buri,temperature,7,0.17086004509443475,414
+Songkhla,temperature,7,0.24302735617105783,414
+Sukhothai,temperature,7,0.22077394635631603,414
+Suphan Buri,temperature,7,-0.026679625406288966,414
+Surat Thani,temperature,7,0.21360888430776848,414
+Surin,temperature,7,0.13549522951223605,414
+Tak,temperature,7,-0.21967943359922482,414
+Trang,temperature,7,0.3244512293497551,414
+Trat,temperature,7,0.09292762090512774,414
+Ubon Ratchathani,temperature,7,0.26200538750524316,414
+Udon Thani,temperature,7,0.18797646311704677,414
+Uthai Thani,temperature,7,0.16165265732421905,414
+Uttaradit,temperature,7,0.2300087606064134,414
+Yala,temperature,7,0.27744218950264976,414
+Yasothon,temperature,7,0.1572642052061666,414
+Amnat Charoen,temperature,8,0.2084637933814852,407
+Ang Thong,temperature,8,0.15870836452351605,407
+Bangkok,temperature,8,-0.001435595059313857,407
+Bueng Kan,temperature,8,0.35565811374865025,407
+Buri Ram,temperature,8,0.28358054606710875,407
+Chachoengsao,temperature,8,0.021659427649129967,407
+Chai Nat,temperature,8,0.25531181905424644,407
+Chaiyaphum,temperature,8,0.23018876034944694,407
+Chanthaburi,temperature,8,0.27708573706107564,407
+Chiang Mai,temperature,8,0.23164288774160166,407
+Chiang Rai,temperature,8,0.3231848164184959,407
+Chon Buri,temperature,8,0.2149521452696686,407
+Chumphon,temperature,8,0.13794870480468444,407
+Kalasin,temperature,8,0.20087789269443027,407
+Kamphaeng Phet,temperature,8,0.10113209662925449,407
+Kanchanaburi,temperature,8,0.1542861506209647,407
+Khon Kaen,temperature,8,0.23331640035192971,407
+Krabi,temperature,8,0.03203493273344059,407
+Lampang,temperature,8,0.28590796682706193,407
+Lamphun,temperature,8,0.2306644749819152,407
+Loei,temperature,8,0.434247852558076,407
+Lop Buri,temperature,8,0.2443593739297759,407
+Mae Hong Son,temperature,8,-0.003358622305394014,407
+Maha Sarakham,temperature,8,0.15377718874250176,407
+Mukdahan,temperature,8,0.33508573811636655,407
+Nakhon Nayok,temperature,8,0.12788872303694596,407
+Nakhon Pathom,temperature,8,-0.04341555929269693,407
+Nakhon Phanom,temperature,8,0.30885157708066646,407
+Nakhon Ratchasima,temperature,8,0.28543402442035,407
+Nakhon Sawan,temperature,8,0.0710099467323054,407
+Nakhon Si Thammarat,temperature,8,0.0765746026281969,407
+Nan,temperature,8,0.20827128624990582,407
+Narathiwat,temperature,8,0.13400749622645736,407
+Nong Bua Lam Phu,temperature,8,0.27053912174762557,407
+Nong Khai,temperature,8,0.22153188113879604,407
+Nonthaburi,temperature,8,-0.0029464811585576847,407
+Pathum Thani,temperature,8,0.042026249652526076,407
+Pattani,temperature,8,0.3044021872213597,407
+Phangnga,temperature,8,0.13347090348561663,407
+Phatthalung,temperature,8,0.24832427041679642,407
+Phayao,temperature,8,0.33320593392947007,407
+Phetchabun,temperature,8,0.3757656614600115,407
+Phetchaburi,temperature,8,0.05259363618657474,407
+Phichit,temperature,8,0.02941979267649601,407
+Phitsanulok,temperature,8,0.08264315047064008,407
+Phra Nakhon Si Ayutthaya,temperature,8,0.0674832203491277,407
+Phrae,temperature,8,0.23429454254783397,407
+Phuket,temperature,8,0.1941659051938057,407
+Prachin Buri,temperature,8,0.15731548225679814,407
+Prachuap Khiri Khan,temperature,8,0.006312489125796347,407
+Ranong,temperature,8,-0.10418490077544909,407
+Ratchaburi,temperature,8,0.014936919375851478,407
+Rayong,temperature,8,0.21054426020236375,407
+Roi Et,temperature,8,0.18194663547770498,407
+Sa Kaeo,temperature,8,0.12290723817059356,407
+Sakon Nakhon,temperature,8,0.19680059585578638,407
+Samut Prakan,temperature,8,0.0549539843770129,407
+Samut Sakhon,temperature,8,0.05518450866668264,407
+Samut Songkhram,temperature,8,0.07652244360256195,407
+Saraburi,temperature,8,0.2491333113691562,407
+Satun,temperature,8,0.09921134413631617,407
+Si Sa Ket,temperature,8,0.09376133308948455,407
+Sing Buri,temperature,8,0.1644017069061287,407
+Songkhla,temperature,8,0.22169199368003692,407
+Sukhothai,temperature,8,0.21868327239034036,407
+Suphan Buri,temperature,8,-0.06720625563901235,407
+Surat Thani,temperature,8,0.21395866629006563,407
+Surin,temperature,8,0.14400502649634603,407
+Tak,temperature,8,-0.22738753215426646,407
+Trang,temperature,8,0.33006455284133945,407
+Trat,temperature,8,0.08454225468547034,407
+Ubon Ratchathani,temperature,8,0.25445002489219865,407
+Udon Thani,temperature,8,0.20610633727144156,407
+Uthai Thani,temperature,8,0.11026770765746939,407
+Uttaradit,temperature,8,0.28495542804615737,407
+Yala,temperature,8,0.2859158618528152,407
+Yasothon,temperature,8,0.15914513526451995,407
+Amnat Charoen,temperature,9,0.20533994220843677,400
+Ang Thong,temperature,9,0.15888943629070004,400
+Bangkok,temperature,9,-0.03647694844078475,400
+Bueng Kan,temperature,9,0.377110073563222,400
+Buri Ram,temperature,9,0.29685793590786663,400
+Chachoengsao,temperature,9,0.013931255074844604,400
+Chai Nat,temperature,9,0.24681359731880462,400
+Chaiyaphum,temperature,9,0.24063318091986152,400
+Chanthaburi,temperature,9,0.23789993773084914,400
+Chiang Mai,temperature,9,0.2704232028211056,400
+Chiang Rai,temperature,9,0.3328020955135914,400
+Chon Buri,temperature,9,0.20060603199792523,400
+Chumphon,temperature,9,0.15323942146116787,400
+Kalasin,temperature,9,0.19503549257556177,400
+Kamphaeng Phet,temperature,9,0.14968120337167004,400
+Kanchanaburi,temperature,9,0.1672035689380258,400
+Khon Kaen,temperature,9,0.23315492750571087,400
+Krabi,temperature,9,0.02005555380293988,400
+Lampang,temperature,9,0.29222312988564897,400
+Lamphun,temperature,9,0.2640113975148503,400
+Loei,temperature,9,0.45059805870571484,400
+Lop Buri,temperature,9,0.24713455323200575,400
+Mae Hong Son,temperature,9,-0.015043973961141363,400
+Maha Sarakham,temperature,9,0.15703154033396094,400
+Mukdahan,temperature,9,0.3169222859605185,400
+Nakhon Nayok,temperature,9,0.11335410060172549,400
+Nakhon Pathom,temperature,9,-0.041302010073594735,400
+Nakhon Phanom,temperature,9,0.32541051753469724,400
+Nakhon Ratchasima,temperature,9,0.2783289610393644,400
+Nakhon Sawan,temperature,9,0.08458432179668159,400
+Nakhon Si Thammarat,temperature,9,0.06609370672823822,400
+Nan,temperature,9,0.19649426395174097,400
+Narathiwat,temperature,9,0.14686726484242194,400
+Nong Bua Lam Phu,temperature,9,0.2768252425428319,400
+Nong Khai,temperature,9,0.21914591529353386,400
+Nonthaburi,temperature,9,-0.028461276969470616,400
+Pathum Thani,temperature,9,-0.0013823527136933795,400
+Pattani,temperature,9,0.28879072674803746,400
+Phangnga,temperature,9,0.1413514137082065,400
+Phatthalung,temperature,9,0.27011174045926567,400
+Phayao,temperature,9,0.367966119633006,400
+Phetchabun,temperature,9,0.3996135221679691,400
+Phetchaburi,temperature,9,0.04906868627947859,400
+Phichit,temperature,9,0.02956829795605984,400
+Phitsanulok,temperature,9,0.10580739492538331,400
+Phra Nakhon Si Ayutthaya,temperature,9,0.043261034576493496,400
+Phrae,temperature,9,0.2346330950091646,400
+Phuket,temperature,9,0.20076070219992956,400
+Prachin Buri,temperature,9,0.1485640728956389,400
+Prachuap Khiri Khan,temperature,9,-0.020812538279539713,400
+Ranong,temperature,9,-0.10767815486571244,400
+Ratchaburi,temperature,9,-0.0045666858621037625,400
+Rayong,temperature,9,0.21766348475570943,400
+Roi Et,temperature,9,0.20151682851458358,400
+Sa Kaeo,temperature,9,0.13698689983367152,400
+Sakon Nakhon,temperature,9,0.23239289094114338,400
+Samut Prakan,temperature,9,0.05172276319177453,400
+Samut Sakhon,temperature,9,0.02900588374293223,400
+Samut Songkhram,temperature,9,0.07850416418926698,400
+Saraburi,temperature,9,0.24613930037629067,400
+Satun,temperature,9,0.1147272110064798,400
+Si Sa Ket,temperature,9,0.09197467721435898,400
+Sing Buri,temperature,9,0.16652119789331815,400
+Songkhla,temperature,9,0.2134404890181272,400
+Sukhothai,temperature,9,0.2350700425281803,400
+Suphan Buri,temperature,9,-0.0492601296120846,400
+Surat Thani,temperature,9,0.21963950622655903,400
+Surin,temperature,9,0.14268493640756535,400
+Tak,temperature,9,-0.23191588697429358,400
+Trang,temperature,9,0.3815244739477612,400
+Trat,temperature,9,0.03378826545328456,400
+Ubon Ratchathani,temperature,9,0.2577275341210054,400
+Udon Thani,temperature,9,0.1906139687319547,400
+Uthai Thani,temperature,9,0.09374557612906065,400
+Uttaradit,temperature,9,0.27872013395130113,400
+Yala,temperature,9,0.28581552301586854,400
+Yasothon,temperature,9,0.20035463228929934,400
+Amnat Charoen,temperature,10,0.2660673779969895,393
+Ang Thong,temperature,10,0.13912217691711218,393
+Bangkok,temperature,10,-0.04627887536638121,393
+Bueng Kan,temperature,10,0.4077889285296403,393
+Buri Ram,temperature,10,0.2888047477283672,393
+Chachoengsao,temperature,10,-0.013704666081906645,393
+Chai Nat,temperature,10,0.23469327133779405,393
+Chaiyaphum,temperature,10,0.267211165706717,393
+Chanthaburi,temperature,10,0.24778263488014596,393
+Chiang Mai,temperature,10,0.2695026122827881,393
+Chiang Rai,temperature,10,0.3461195927401264,393
+Chon Buri,temperature,10,0.1859929119639851,393
+Chumphon,temperature,10,0.13944944515506666,393
+Kalasin,temperature,10,0.18051091792971477,393
+Kamphaeng Phet,temperature,10,0.11065414415420619,393
+Kanchanaburi,temperature,10,0.17940084032413262,393
+Khon Kaen,temperature,10,0.22713772294680865,393
+Krabi,temperature,10,0.039172811551766225,393
+Lampang,temperature,10,0.3051945497253757,393
+Lamphun,temperature,10,0.26563864137105275,393
+Loei,temperature,10,0.4349036741453688,393
+Lop Buri,temperature,10,0.23090168622169988,393
+Mae Hong Son,temperature,10,0.0196534507710572,393
+Maha Sarakham,temperature,10,0.16021199366570038,393
+Mukdahan,temperature,10,0.28983781657063684,393
+Nakhon Nayok,temperature,10,0.09416080084453027,393
+Nakhon Pathom,temperature,10,-0.06192009988589265,393
+Nakhon Phanom,temperature,10,0.31583660459240664,393
+Nakhon Ratchasima,temperature,10,0.29510429758108797,393
+Nakhon Sawan,temperature,10,0.05945241573226695,393
+Nakhon Si Thammarat,temperature,10,0.05747403557531086,393
+Nan,temperature,10,0.214980623885464,393
+Narathiwat,temperature,10,0.15146809743423714,393
+Nong Bua Lam Phu,temperature,10,0.25328277721465076,393
+Nong Khai,temperature,10,0.2662250128388512,393
+Nonthaburi,temperature,10,-0.054023875428490124,393
+Pathum Thani,temperature,10,-0.013830395108745603,393
+Pattani,temperature,10,0.28206643778606716,393
+Phangnga,temperature,10,0.12163984808932259,393
+Phatthalung,temperature,10,0.2956024497800653,393
+Phayao,temperature,10,0.35442487101123676,393
+Phetchabun,temperature,10,0.38727345112484024,393
+Phetchaburi,temperature,10,0.06959530731609238,393
+Phichit,temperature,10,0.050448398466761225,393
+Phitsanulok,temperature,10,0.09685674442121757,393
+Phra Nakhon Si Ayutthaya,temperature,10,0.03420693311939581,393
+Phrae,temperature,10,0.2450195255150811,393
+Phuket,temperature,10,0.21695424114028752,393
+Prachin Buri,temperature,10,0.12078724739993295,393
+Prachuap Khiri Khan,temperature,10,-0.017382862562093832,393
+Ranong,temperature,10,-0.06287542542361663,393
+Ratchaburi,temperature,10,-0.03043926502481252,393
+Rayong,temperature,10,0.19661829361748298,393
+Roi Et,temperature,10,0.1920464832027981,393
+Sa Kaeo,temperature,10,0.12701940862348773,393
+Sakon Nakhon,temperature,10,0.22837056964854652,393
+Samut Prakan,temperature,10,0.03187357171096458,393
+Samut Sakhon,temperature,10,0.008028398812475492,393
+Samut Songkhram,temperature,10,0.05599555487306297,393
+Saraburi,temperature,10,0.23164577207521347,393
+Satun,temperature,10,0.10464363061413029,393
+Si Sa Ket,temperature,10,0.06401769888585264,393
+Sing Buri,temperature,10,0.14375175207880558,393
+Songkhla,temperature,10,0.205528134303482,393
+Sukhothai,temperature,10,0.24504377103751462,393
+Suphan Buri,temperature,10,-0.039300767016378246,393
+Surat Thani,temperature,10,0.22318000197009413,393
+Surin,temperature,10,0.1442271184359803,393
+Tak,temperature,10,-0.2025290954914147,393
+Trang,temperature,10,0.4184663784597238,393
+Trat,temperature,10,0.012961433256462108,393
+Ubon Ratchathani,temperature,10,0.28320294612405933,393
+Udon Thani,temperature,10,0.17129485793343438,393
+Uthai Thani,temperature,10,0.08122152864515422,393
+Uttaradit,temperature,10,0.29277853411816124,393
+Yala,temperature,10,0.2795521462410731,393
+Yasothon,temperature,10,0.2151343882561789,393
+Amnat Charoen,temperature,11,0.30493348733145464,386
+Ang Thong,temperature,11,0.17188524190912338,386
+Bangkok,temperature,11,-0.04357610725415249,386
+Bueng Kan,temperature,11,0.40873124135701283,386
+Buri Ram,temperature,11,0.2926410653692996,386
+Chachoengsao,temperature,11,-0.017023084321400858,386
+Chai Nat,temperature,11,0.2547344272291018,386
+Chaiyaphum,temperature,11,0.27171760525003247,386
+Chanthaburi,temperature,11,0.24798275367060513,386
+Chiang Mai,temperature,11,0.2990080325229838,386
+Chiang Rai,temperature,11,0.33408446281393067,386
+Chon Buri,temperature,11,0.17723067633253528,386
+Chumphon,temperature,11,0.13362247623741366,386
+Kalasin,temperature,11,0.19029785270050978,386
+Kamphaeng Phet,temperature,11,0.09683869896550182,386
+Kanchanaburi,temperature,11,0.1810981899852507,386
+Khon Kaen,temperature,11,0.2299218593470361,386
+Krabi,temperature,11,0.044060402021148706,386
+Lampang,temperature,11,0.30536978568109563,386
+Lamphun,temperature,11,0.27675672596974943,386
+Loei,temperature,11,0.45739272381613866,386
+Lop Buri,temperature,11,0.22245047635400966,386
+Mae Hong Son,temperature,11,-0.03302698541789352,386
+Maha Sarakham,temperature,11,0.15898516286484485,386
+Mukdahan,temperature,11,0.33525612828466034,386
+Nakhon Nayok,temperature,11,0.11406830223546421,386
+Nakhon Pathom,temperature,11,-0.07885068710884632,386
+Nakhon Phanom,temperature,11,0.2725765255281251,386
+Nakhon Ratchasima,temperature,11,0.30552406940472177,386
+Nakhon Sawan,temperature,11,0.04163731847481528,386
+Nakhon Si Thammarat,temperature,11,0.04877717990895163,386
+Nan,temperature,11,0.22854474789749438,386
+Narathiwat,temperature,11,0.1545658905772035,386
+Nong Bua Lam Phu,temperature,11,0.22100128807272065,386
+Nong Khai,temperature,11,0.2953492053880761,386
+Nonthaburi,temperature,11,-0.07265144293741015,386
+Pathum Thani,temperature,11,-0.029622102705250265,386
+Pattani,temperature,11,0.28904917072304975,386
+Phangnga,temperature,11,0.15071670376672128,386
+Phatthalung,temperature,11,0.32270599117118504,386
+Phayao,temperature,11,0.3251393550515135,386
+Phetchabun,temperature,11,0.3868855475922103,386
+Phetchaburi,temperature,11,0.07604849257113305,386
+Phichit,temperature,11,0.06215691089871341,386
+Phitsanulok,temperature,11,0.08784212647975956,386
+Phra Nakhon Si Ayutthaya,temperature,11,0.0508386659547466,386
+Phrae,temperature,11,0.2495119459806493,386
+Phuket,temperature,11,0.2536654030179075,386
+Prachin Buri,temperature,11,0.11745882096177494,386
+Prachuap Khiri Khan,temperature,11,0.004825544080629762,386
+Ranong,temperature,11,0.04082292679120094,386
+Ratchaburi,temperature,11,-0.021700528697853737,386
+Rayong,temperature,11,0.1870388793558176,386
+Roi Et,temperature,11,0.19610700440730186,386
+Sa Kaeo,temperature,11,0.12533538883574022,386
+Sakon Nakhon,temperature,11,0.21161693933091583,386
+Samut Prakan,temperature,11,0.03457309228687612,386
+Samut Sakhon,temperature,11,0.009652344603965267,386
+Samut Songkhram,temperature,11,0.04260288223462396,386
+Saraburi,temperature,11,0.23482131819083882,386
+Satun,temperature,11,0.13289091238472936,386
+Si Sa Ket,temperature,11,0.07280114307843347,386
+Sing Buri,temperature,11,0.1552880328828164,386
+Songkhla,temperature,11,0.22162659063809512,386
+Sukhothai,temperature,11,0.26613009024150996,386
+Suphan Buri,temperature,11,0.00763113015361061,386
+Surat Thani,temperature,11,0.19535733613971595,386
+Surin,temperature,11,0.16981769251056614,386
+Tak,temperature,11,-0.2223349289983824,386
+Trang,temperature,11,0.4481405387297811,386
+Trat,temperature,11,-0.008848997115241647,386
+Ubon Ratchathani,temperature,11,0.2964999637206569,386
+Udon Thani,temperature,11,0.14166082482549733,386
+Uthai Thani,temperature,11,0.06556553042503822,386
+Uttaradit,temperature,11,0.2984878307077937,386
+Yala,temperature,11,0.27983159700126004,386
+Yasothon,temperature,11,0.2414761577413652,386
+Amnat Charoen,temperature,12,0.30430305902706045,379
+Ang Thong,temperature,12,0.18256677777843286,379
+Bangkok,temperature,12,-0.052084259245533615,379
+Bueng Kan,temperature,12,0.4097281187677335,379
+Buri Ram,temperature,12,0.30748614374609934,379
+Chachoengsao,temperature,12,-0.01828010306777914,379
+Chai Nat,temperature,12,0.27988857998985234,379
+Chaiyaphum,temperature,12,0.2747089672781145,379
+Chanthaburi,temperature,12,0.25200790586932587,379
+Chiang Mai,temperature,12,0.3246111278973124,379
+Chiang Rai,temperature,12,0.3094711023025676,379
+Chon Buri,temperature,12,0.17204292305554258,379
+Chumphon,temperature,12,0.16309819471682707,379
+Kalasin,temperature,12,0.16254785905436261,379
+Kamphaeng Phet,temperature,12,0.050680039740970344,379
+Kanchanaburi,temperature,12,0.18484157442580387,379
+Khon Kaen,temperature,12,0.23813131743133178,379
+Krabi,temperature,12,0.04794706024529009,379
+Lampang,temperature,12,0.2987258542427614,379
+Lamphun,temperature,12,0.29627652299516694,379
+Loei,temperature,12,0.43980035611254986,379
+Lop Buri,temperature,12,0.19895836490571517,379
+Mae Hong Son,temperature,12,-0.020519089145316458,379
+Maha Sarakham,temperature,12,0.1794613752769776,379
+Mukdahan,temperature,12,0.34672558168228085,379
+Nakhon Nayok,temperature,12,0.09571406324506052,379
+Nakhon Pathom,temperature,12,-0.10317185351085809,379
+Nakhon Phanom,temperature,12,0.2480473125275246,379
+Nakhon Ratchasima,temperature,12,0.30543767710354974,379
+Nakhon Sawan,temperature,12,0.034046421467744045,379
+Nakhon Si Thammarat,temperature,12,0.0655893395735043,379
+Nan,temperature,12,0.21948185665100947,379
+Narathiwat,temperature,12,0.16561701620206462,379
+Nong Bua Lam Phu,temperature,12,0.24486260728632067,379
+Nong Khai,temperature,12,0.3013084939304714,379
+Nonthaburi,temperature,12,-0.07368047949259285,379
+Pathum Thani,temperature,12,-0.03822959945752675,379
+Pattani,temperature,12,0.29960566513467096,379
+Phangnga,temperature,12,0.1362773187486397,379
+Phatthalung,temperature,12,0.3188020878510564,379
+Phayao,temperature,12,0.299130015984329,379
+Phetchabun,temperature,12,0.3778175822135695,379
+Phetchaburi,temperature,12,0.07020839644231502,379
+Phichit,temperature,12,0.04682862915869768,379
+Phitsanulok,temperature,12,0.11358785195044098,379
+Phra Nakhon Si Ayutthaya,temperature,12,0.035184609010854864,379
+Phrae,temperature,12,0.23144467479049816,379
+Phuket,temperature,12,0.2630695001599677,379
+Prachin Buri,temperature,12,0.10947018961386436,379
+Prachuap Khiri Khan,temperature,12,-0.03678931682651184,379
+Ranong,temperature,12,0.03301539667889862,379
+Ratchaburi,temperature,12,-0.029074122496800078,379
+Rayong,temperature,12,0.19813674447075863,379
+Roi Et,temperature,12,0.20301955449524928,379
+Sa Kaeo,temperature,12,0.11098614051621493,379
+Sakon Nakhon,temperature,12,0.21690229778290437,379
+Samut Prakan,temperature,12,0.019401627386497682,379
+Samut Sakhon,temperature,12,0.0036548074533340243,379
+Samut Songkhram,temperature,12,0.02231757178107999,379
+Saraburi,temperature,12,0.23563265643521686,379
+Satun,temperature,12,0.15279112446351284,379
+Si Sa Ket,temperature,12,0.0783141977981676,379
+Sing Buri,temperature,12,0.19353284992722478,379
+Songkhla,temperature,12,0.20777728310066615,379
+Sukhothai,temperature,12,0.2611535101494117,379
+Suphan Buri,temperature,12,-0.01705440317028359,379
+Surat Thani,temperature,12,0.20507868511121205,379
+Surin,temperature,12,0.1723227563546902,379
+Tak,temperature,12,-0.23672263332032809,379
+Trang,temperature,12,0.42794338990782704,379
+Trat,temperature,12,-0.01821212508300583,379
+Ubon Ratchathani,temperature,12,0.31515864365825086,379
+Udon Thani,temperature,12,0.1329736227628804,379
+Uthai Thani,temperature,12,0.0666215816618234,379
+Uttaradit,temperature,12,0.2608733747904413,379
+Yala,temperature,12,0.29821293460836995,379
+Yasothon,temperature,12,0.25398188909623737,379
+Amnat Charoen,rainfall,0,-0.08051690182894701,463
+Ang Thong,rainfall,0,-0.030724743394006087,463
+Bangkok,rainfall,0,-0.16516805533609938,463
+Bueng Kan,rainfall,0,-0.09557652995929203,463
+Buri Ram,rainfall,0,-0.1050799565948036,463
+Chachoengsao,rainfall,0,-0.11097184967375154,463
+Chai Nat,rainfall,0,-0.03195342653224768,463
+Chaiyaphum,rainfall,0,-0.03872147894342538,463
+Chanthaburi,rainfall,0,-0.06255350378172587,463
+Chiang Mai,rainfall,0,-0.07369235697785921,463
+Chiang Rai,rainfall,0,-0.038361653786311664,463
+Chon Buri,rainfall,0,-0.14062792955836126,463
+Chumphon,rainfall,0,-0.027384133089583172,463
+Kalasin,rainfall,0,-0.037263664230273684,463
+Kamphaeng Phet,rainfall,0,-0.03781985226238267,463
+Kanchanaburi,rainfall,0,0.004433449249610229,463
+Khon Kaen,rainfall,0,-0.08158204127395852,463
+Krabi,rainfall,0,-0.12177575328201992,463
+Lampang,rainfall,0,-0.08158706680142006,463
+Lamphun,rainfall,0,0.017843267282213502,463
+Loei,rainfall,0,-0.10380900616759732,463
+Lop Buri,rainfall,0,-0.13564776430470088,463
+Mae Hong Son,rainfall,0,0.010412216154597616,463
+Maha Sarakham,rainfall,0,-0.045276935860338915,463
+Mukdahan,rainfall,0,-0.06167442625363767,463
+Nakhon Nayok,rainfall,0,-0.06529633601576382,463
+Nakhon Pathom,rainfall,0,-0.12862352538362387,463
+Nakhon Phanom,rainfall,0,-0.012501869109910177,463
+Nakhon Ratchasima,rainfall,0,-0.07823452888135808,463
+Nakhon Sawan,rainfall,0,-0.08617259558642355,463
+Nakhon Si Thammarat,rainfall,0,-0.1391013363660069,463
+Nan,rainfall,0,0.01449642940072584,463
+Narathiwat,rainfall,0,-0.05470243068850797,463
+Nong Bua Lam Phu,rainfall,0,-0.06546951651824127,463
+Nong Khai,rainfall,0,-0.09174399471995037,463
+Nonthaburi,rainfall,0,-0.09121310987847335,463
+Pathum Thani,rainfall,0,-0.09126528277578719,463
+Pattani,rainfall,0,0.005531475523604769,463
+Phangnga,rainfall,0,-0.08529827167520004,463
+Phatthalung,rainfall,0,-0.00173509271565453,463
+Phayao,rainfall,0,-0.03780814673611327,463
+Phetchabun,rainfall,0,-0.04557287703511001,463
+Phetchaburi,rainfall,0,-0.10632624390954303,463
+Phichit,rainfall,0,-0.042761325534392665,463
+Phitsanulok,rainfall,0,-0.043256813330581075,463
+Phra Nakhon Si Ayutthaya,rainfall,0,-0.10493184314667195,463
+Phrae,rainfall,0,0.025524995062807837,463
+Phuket,rainfall,0,-0.08813856294945886,463
+Prachin Buri,rainfall,0,-0.018795089258037707,463
+Prachuap Khiri Khan,rainfall,0,-0.18809510035114757,463
+Ranong,rainfall,0,0.007978877026930021,463
+Ratchaburi,rainfall,0,-0.08868788297564971,463
+Rayong,rainfall,0,-0.16957734260767127,463
+Roi Et,rainfall,0,-0.10907420278528887,463
+Sa Kaeo,rainfall,0,-0.04650931385647053,463
+Sakon Nakhon,rainfall,0,-0.07389272150200725,463
+Samut Prakan,rainfall,0,-0.13463191185698795,463
+Samut Sakhon,rainfall,0,-0.12285820456914448,463
+Samut Songkhram,rainfall,0,-0.1402333521849769,463
+Saraburi,rainfall,0,-0.12135007872622924,463
+Satun,rainfall,0,-0.09642120824279646,463
+Si Sa Ket,rainfall,0,-0.0552465406895212,463
+Sing Buri,rainfall,0,-0.07475866727439541,463
+Songkhla,rainfall,0,-0.03409689486441641,463
+Sukhothai,rainfall,0,-0.13269057846293295,463
+Suphan Buri,rainfall,0,-0.04584834071892012,463
+Surat Thani,rainfall,0,-0.004433821416704061,463
+Surin,rainfall,0,-0.048275679045533565,463
+Tak,rainfall,0,-0.015989451760076184,463
+Trang,rainfall,0,-0.05203550827406055,463
+Trat,rainfall,0,-0.14631278554744273,463
+Ubon Ratchathani,rainfall,0,-0.08510314813061648,463
+Udon Thani,rainfall,0,-0.06798833495323296,463
+Uthai Thani,rainfall,0,-0.07056012168379902,463
+Uttaradit,rainfall,0,-0.13459661238472034,463
+Yala,rainfall,0,-0.04714613182629403,463
+Yasothon,rainfall,0,-0.02995296903040114,463
+Amnat Charoen,rainfall,1,-0.08459474201070848,456
+Ang Thong,rainfall,1,-0.024565433400678925,456
+Bangkok,rainfall,1,-0.160879418443547,456
+Bueng Kan,rainfall,1,-0.1403638861279022,456
+Buri Ram,rainfall,1,-0.12710622065316662,456
+Chachoengsao,rainfall,1,-0.09598620238981682,456
+Chai Nat,rainfall,1,-0.0661994481856919,456
+Chaiyaphum,rainfall,1,-0.033115599877813505,456
+Chanthaburi,rainfall,1,-0.04959099353662872,456
+Chiang Mai,rainfall,1,-0.0740969531161836,456
+Chiang Rai,rainfall,1,-0.059339080697120586,456
+Chon Buri,rainfall,1,-0.11591003096014663,456
+Chumphon,rainfall,1,-0.09910487572119828,456
+Kalasin,rainfall,1,-0.05599850635014572,456
+Kamphaeng Phet,rainfall,1,-0.036979771545845926,456
+Kanchanaburi,rainfall,1,-0.012588955538157327,456
+Khon Kaen,rainfall,1,-0.06377856175175102,456
+Krabi,rainfall,1,-0.11506418931906061,456
+Lampang,rainfall,1,-0.10110025208530105,456
+Lamphun,rainfall,1,0.010966313667135557,456
+Loei,rainfall,1,-0.08899535752811864,456
+Lop Buri,rainfall,1,-0.11847859019804716,456
+Mae Hong Son,rainfall,1,0.020584741235553074,456
+Maha Sarakham,rainfall,1,-0.051105318929155534,456
+Mukdahan,rainfall,1,-0.09723462632176978,456
+Nakhon Nayok,rainfall,1,-0.053662677397520606,456
+Nakhon Pathom,rainfall,1,-0.1583707223251353,456
+Nakhon Phanom,rainfall,1,-0.03639246984504529,456
+Nakhon Ratchasima,rainfall,1,-0.07805616348686494,456
+Nakhon Sawan,rainfall,1,-0.09034699581793136,456
+Nakhon Si Thammarat,rainfall,1,-0.09198421938386209,456
+Nan,rainfall,1,0.02116251082557469,456
+Narathiwat,rainfall,1,-0.0288751708688281,456
+Nong Bua Lam Phu,rainfall,1,-0.059249471927305085,456
+Nong Khai,rainfall,1,-0.13766965975697243,456
+Nonthaburi,rainfall,1,-0.09750871794968437,456
+Pathum Thani,rainfall,1,-0.07910085583299326,456
+Pattani,rainfall,1,0.004873551039748349,456
+Phangnga,rainfall,1,-0.06176432537140458,456
+Phatthalung,rainfall,1,-0.0070783797673514256,456
+Phayao,rainfall,1,-0.06273427200577371,456
+Phetchabun,rainfall,1,-0.055402640865999046,456
+Phetchaburi,rainfall,1,-0.053389866706154414,456
+Phichit,rainfall,1,-0.025499416423253738,456
+Phitsanulok,rainfall,1,-0.031489500378843016,456
+Phra Nakhon Si Ayutthaya,rainfall,1,-0.09346986139324914,456
+Phrae,rainfall,1,0.023549712040692884,456
+Phuket,rainfall,1,-0.06387158834482987,456
+Prachin Buri,rainfall,1,-0.040968889473602825,456
+Prachuap Khiri Khan,rainfall,1,-0.12677893564783907,456
+Ranong,rainfall,1,0.00700335955481815,456
+Ratchaburi,rainfall,1,-0.0859493312040579,456
+Rayong,rainfall,1,-0.13864050430491098,456
+Roi Et,rainfall,1,-0.05904109699305842,456
+Sa Kaeo,rainfall,1,-0.034271114180287054,456
+Sakon Nakhon,rainfall,1,-0.053409135205577475,456
+Samut Prakan,rainfall,1,-0.1361118334584918,456
+Samut Sakhon,rainfall,1,-0.09633064416386095,456
+Samut Songkhram,rainfall,1,-0.11552550355683677,456
+Saraburi,rainfall,1,-0.13649989935503912,456
+Satun,rainfall,1,-0.038951997026013686,456
+Si Sa Ket,rainfall,1,-0.04162160508525633,456
+Sing Buri,rainfall,1,-0.05956594353430832,456
+Songkhla,rainfall,1,-0.03879229841537964,456
+Sukhothai,rainfall,1,-0.08299539471285874,456
+Suphan Buri,rainfall,1,-0.04529601974340244,456
+Surat Thani,rainfall,1,-0.025206278257608457,456
+Surin,rainfall,1,-0.0632943696943771,456
+Tak,rainfall,1,-0.01993594724502443,456
+Trang,rainfall,1,-0.06892995886365325,456
+Trat,rainfall,1,-0.14755315910962655,456
+Ubon Ratchathani,rainfall,1,-0.08920015765787861,456
+Udon Thani,rainfall,1,-0.05541918644387334,456
+Uthai Thani,rainfall,1,-0.08832934040052035,456
+Uttaradit,rainfall,1,-0.03728332292481984,456
+Yala,rainfall,1,-0.043423254987505724,456
+Yasothon,rainfall,1,-0.03013579655734816,456
+Amnat Charoen,rainfall,2,-0.08719562339285064,449
+Ang Thong,rainfall,2,-0.02577885215808797,449
+Bangkok,rainfall,2,-0.12491179958941077,449
+Bueng Kan,rainfall,2,-0.14115293300092965,449
+Buri Ram,rainfall,2,-0.10254238731911906,449
+Chachoengsao,rainfall,2,-0.0710628369369307,449
+Chai Nat,rainfall,2,-0.09434039117505306,449
+Chaiyaphum,rainfall,2,-0.04176469315227565,449
+Chanthaburi,rainfall,2,-0.04331947249676964,449
+Chiang Mai,rainfall,2,-0.04269887130014979,449
+Chiang Rai,rainfall,2,-0.05466443170619083,449
+Chon Buri,rainfall,2,-0.09090625572432058,449
+Chumphon,rainfall,2,-0.11228903760122545,449
+Kalasin,rainfall,2,-0.09135445484815172,449
+Kamphaeng Phet,rainfall,2,-0.04806252163674989,449
+Kanchanaburi,rainfall,2,-0.013453164482165844,449
+Khon Kaen,rainfall,2,-0.0683534092508363,449
+Krabi,rainfall,2,-0.08747184342716681,449
+Lampang,rainfall,2,-0.07816534977795342,449
+Lamphun,rainfall,2,0.0519556339336576,449
+Loei,rainfall,2,-0.09917125208140147,449
+Lop Buri,rainfall,2,-0.10022524728333526,449
+Mae Hong Son,rainfall,2,0.061596632774054895,449
+Maha Sarakham,rainfall,2,-0.05644319546766716,449
+Mukdahan,rainfall,2,-0.12742225215570802,449
+Nakhon Nayok,rainfall,2,-0.013819414082412013,449
+Nakhon Pathom,rainfall,2,-0.12311350323504651,449
+Nakhon Phanom,rainfall,2,-0.03566624901486972,449
+Nakhon Ratchasima,rainfall,2,-0.07561654637508189,449
+Nakhon Sawan,rainfall,2,-0.05743333937451301,449
+Nakhon Si Thammarat,rainfall,2,-0.07987068616807423,449
+Nan,rainfall,2,0.038286947649919016,449
+Narathiwat,rainfall,2,-0.005434498016027429,449
+Nong Bua Lam Phu,rainfall,2,-0.03590110117747272,449
+Nong Khai,rainfall,2,-0.13765345498426912,449
+Nonthaburi,rainfall,2,-0.05095100205147703,449
+Pathum Thani,rainfall,2,-0.04509320197247658,449
+Pattani,rainfall,2,0.01926636421316302,449
+Phangnga,rainfall,2,-0.03394886697414832,449
+Phatthalung,rainfall,2,-0.01109072371613985,449
+Phayao,rainfall,2,-0.09365514415201127,449
+Phetchabun,rainfall,2,-0.08923803562973615,449
+Phetchaburi,rainfall,2,-0.07999485629270893,449
+Phichit,rainfall,2,-0.0002231822823910395,449
+Phitsanulok,rainfall,2,-0.0023665826832818156,449
+Phra Nakhon Si Ayutthaya,rainfall,2,-0.06989626757979257,449
+Phrae,rainfall,2,0.024900413393691274,449
+Phuket,rainfall,2,-0.07232166577669155,449
+Prachin Buri,rainfall,2,-0.041229452685783236,449
+Prachuap Khiri Khan,rainfall,2,-0.08713232362474323,449
+Ranong,rainfall,2,0.04284820145970305,449
+Ratchaburi,rainfall,2,-0.07214411310138913,449
+Rayong,rainfall,2,-0.12569461160660772,449
+Roi Et,rainfall,2,-0.06970550212035051,449
+Sa Kaeo,rainfall,2,-0.020702337554632484,449
+Sakon Nakhon,rainfall,2,0.010644130275793593,449
+Samut Prakan,rainfall,2,-0.12853022868781702,449
+Samut Sakhon,rainfall,2,-0.08021782838188578,449
+Samut Songkhram,rainfall,2,-0.12012154108028872,449
+Saraburi,rainfall,2,-0.1027002707579931,449
+Satun,rainfall,2,-0.0024852955501121483,449
+Si Sa Ket,rainfall,2,-0.005649138921515214,449
+Sing Buri,rainfall,2,-0.04669440661069699,449
+Songkhla,rainfall,2,-0.04714239471120994,449
+Sukhothai,rainfall,2,-0.10324544830825574,449
+Suphan Buri,rainfall,2,-0.04519141794324662,449
+Surat Thani,rainfall,2,-0.019328550964525293,449
+Surin,rainfall,2,-0.04898809340252672,449
+Tak,rainfall,2,-0.014650129039831268,449
+Trang,rainfall,2,-0.0490441836127006,449
+Trat,rainfall,2,-0.1384031367918474,449
+Ubon Ratchathani,rainfall,2,-0.08636053285567324,449
+Udon Thani,rainfall,2,-0.015336576749400258,449
+Uthai Thani,rainfall,2,-0.04673075981061701,449
+Uttaradit,rainfall,2,-0.06515522572602181,449
+Yala,rainfall,2,0.002372667873626509,449
+Yasothon,rainfall,2,-0.020732751113617734,449
+Amnat Charoen,rainfall,3,-0.04877001065910743,442
+Ang Thong,rainfall,3,0.010858608923639294,442
+Bangkok,rainfall,3,-0.07829547610539497,442
+Bueng Kan,rainfall,3,-0.14644940241352888,442
+Buri Ram,rainfall,3,-0.0815078527519064,442
+Chachoengsao,rainfall,3,-0.08430883651278095,442
+Chai Nat,rainfall,3,-0.05543001025768731,442
+Chaiyaphum,rainfall,3,-0.01873783841570407,442
+Chanthaburi,rainfall,3,-0.06711634613831341,442
+Chiang Mai,rainfall,3,-0.006668182594566487,442
+Chiang Rai,rainfall,3,-0.03882118708407818,442
+Chon Buri,rainfall,3,-0.053461501300798575,442
+Chumphon,rainfall,3,-0.07069917476263185,442
+Kalasin,rainfall,3,-0.060020129121992304,442
+Kamphaeng Phet,rainfall,3,-0.034585720641655396,442
+Kanchanaburi,rainfall,3,-0.0013056151491978288,442
+Khon Kaen,rainfall,3,-0.04377083110641095,442
+Krabi,rainfall,3,-0.04484086477808087,442
+Lampang,rainfall,3,-0.07746718180599457,442
+Lamphun,rainfall,3,0.06746861530406845,442
+Loei,rainfall,3,-0.16754662988009109,442
+Lop Buri,rainfall,3,-0.07401853135855473,442
+Mae Hong Son,rainfall,3,0.03879205488480648,442
+Maha Sarakham,rainfall,3,-0.024783679229342076,442
+Mukdahan,rainfall,3,-0.07173893557608907,442
+Nakhon Nayok,rainfall,3,0.006204226859771477,442
+Nakhon Pathom,rainfall,3,-0.09210747660359703,442
+Nakhon Phanom,rainfall,3,-0.026393839096380583,442
+Nakhon Ratchasima,rainfall,3,-0.07030039881499597,442
+Nakhon Sawan,rainfall,3,-0.04943300613090773,442
+Nakhon Si Thammarat,rainfall,3,-0.08819899776535052,442
+Nan,rainfall,3,0.04446219860545945,442
+Narathiwat,rainfall,3,-0.030012356394178704,442
+Nong Bua Lam Phu,rainfall,3,-0.050628600652218476,442
+Nong Khai,rainfall,3,-0.0917417413635382,442
+Nonthaburi,rainfall,3,-0.031854838779745716,442
+Pathum Thani,rainfall,3,-0.04263631551529609,442
+Pattani,rainfall,3,0.0009107309284487539,442
+Phangnga,rainfall,3,-0.06139134505355822,442
+Phatthalung,rainfall,3,-0.02651668240776792,442
+Phayao,rainfall,3,-0.06813063396157758,442
+Phetchabun,rainfall,3,-0.0748241524531823,442
+Phetchaburi,rainfall,3,-0.07596633929360865,442
+Phichit,rainfall,3,-0.010661232969830134,442
+Phitsanulok,rainfall,3,0.04013115790278766,442
+Phra Nakhon Si Ayutthaya,rainfall,3,-0.05813394744614096,442
+Phrae,rainfall,3,0.0437909004935096,442
+Phuket,rainfall,3,-0.04962425303471864,442
+Prachin Buri,rainfall,3,-0.055125668185224644,442
+Prachuap Khiri Khan,rainfall,3,-0.08592317537698728,442
+Ranong,rainfall,3,0.0651583565471866,442
+Ratchaburi,rainfall,3,-0.037497122911196626,442
+Rayong,rainfall,3,-0.08851959834320283,442
+Roi Et,rainfall,3,-0.014614297955218408,442
+Sa Kaeo,rainfall,3,-0.036358471141867375,442
+Sakon Nakhon,rainfall,3,0.027503194129822477,442
+Samut Prakan,rainfall,3,-0.09769745816794627,442
+Samut Sakhon,rainfall,3,-0.06379599711449603,442
+Samut Songkhram,rainfall,3,-0.10932345248309094,442
+Saraburi,rainfall,3,-0.06782027787398388,442
+Satun,rainfall,3,-0.09520336616902539,442
+Si Sa Ket,rainfall,3,0.012576127572265347,442
+Sing Buri,rainfall,3,-0.038659875779029185,442
+Songkhla,rainfall,3,-0.049675784523769057,442
+Sukhothai,rainfall,3,-0.07186724896876714,442
+Suphan Buri,rainfall,3,-0.010867441031774647,442
+Surat Thani,rainfall,3,-0.027585289703045,442
+Surin,rainfall,3,-0.03668342534401203,442
+Tak,rainfall,3,0.03523665084835399,442
+Trang,rainfall,3,-0.04688304498039095,442
+Trat,rainfall,3,-0.12235674679857912,442
+Ubon Ratchathani,rainfall,3,-0.08027605751973979,442
+Udon Thani,rainfall,3,-0.009888784140344477,442
+Uthai Thani,rainfall,3,-0.037444466810868014,442
+Uttaradit,rainfall,3,-0.09587953754042805,442
+Yala,rainfall,3,-0.07318659447152959,442
+Yasothon,rainfall,3,-0.014801431990067691,442
+Amnat Charoen,rainfall,4,-0.03607098747038603,435
+Ang Thong,rainfall,4,-0.012672581378702752,435
+Bangkok,rainfall,4,-0.06567256807695934,435
+Bueng Kan,rainfall,4,-0.1327338843948902,435
+Buri Ram,rainfall,4,-0.0813457935918441,435
+Chachoengsao,rainfall,4,-0.08606765376316695,435
+Chai Nat,rainfall,4,-0.08673816486689843,435
+Chaiyaphum,rainfall,4,-0.026160924391573682,435
+Chanthaburi,rainfall,4,-0.05749201165238948,435
+Chiang Mai,rainfall,4,0.05866850844498699,435
+Chiang Rai,rainfall,4,-0.04751151077798697,435
+Chon Buri,rainfall,4,-0.03909375486674691,435
+Chumphon,rainfall,4,-0.046769684410453156,435
+Kalasin,rainfall,4,-0.024209783377290163,435
+Kamphaeng Phet,rainfall,4,-0.017232633980371347,435
+Kanchanaburi,rainfall,4,0.01933847393653232,435
+Khon Kaen,rainfall,4,-0.03553947688817383,435
+Krabi,rainfall,4,-0.012003728477201355,435
+Lampang,rainfall,4,-0.02683581307978565,435
+Lamphun,rainfall,4,0.03829629333204378,435
+Loei,rainfall,4,-0.12108993604451351,435
+Lop Buri,rainfall,4,-0.0759211605905365,435
+Mae Hong Son,rainfall,4,0.04396038514400997,435
+Maha Sarakham,rainfall,4,-0.020785468213549044,435
+Mukdahan,rainfall,4,-0.07944954975211306,435
+Nakhon Nayok,rainfall,4,-0.048105697215931914,435
+Nakhon Pathom,rainfall,4,-0.0689595450302734,435
+Nakhon Phanom,rainfall,4,-0.04694498283430178,435
+Nakhon Ratchasima,rainfall,4,-0.05010042141825447,435
+Nakhon Sawan,rainfall,4,-0.012854500686237735,435
+Nakhon Si Thammarat,rainfall,4,-0.0890681019978628,435
+Nan,rainfall,4,0.07129994809623716,435
+Narathiwat,rainfall,4,0.015336323209904627,435
+Nong Bua Lam Phu,rainfall,4,-0.05023441480421999,435
+Nong Khai,rainfall,4,-0.08328751362516236,435
+Nonthaburi,rainfall,4,-0.03766618665361466,435
+Pathum Thani,rainfall,4,-0.0032224573672073142,435
+Pattani,rainfall,4,-0.009305522024769851,435
+Phangnga,rainfall,4,-0.07981341136094287,435
+Phatthalung,rainfall,4,0.0034691618536310817,435
+Phayao,rainfall,4,-0.03794354419511172,435
+Phetchabun,rainfall,4,-0.08072426231257229,435
+Phetchaburi,rainfall,4,-0.09752298590212997,435
+Phichit,rainfall,4,0.003501501145807118,435
+Phitsanulok,rainfall,4,0.02985522105034667,435
+Phra Nakhon Si Ayutthaya,rainfall,4,-0.037310122998781725,435
+Phrae,rainfall,4,0.05003988228376486,435
+Phuket,rainfall,4,-0.010914492680520724,435
+Prachin Buri,rainfall,4,-0.05851590076135111,435
+Prachuap Khiri Khan,rainfall,4,-0.010561174755201654,435
+Ranong,rainfall,4,0.09375079271666482,435
+Ratchaburi,rainfall,4,-0.03175428139530921,435
+Rayong,rainfall,4,-0.08179556742771989,435
+Roi Et,rainfall,4,-0.019615204653112176,435
+Sa Kaeo,rainfall,4,0.006277375247670726,435
+Sakon Nakhon,rainfall,4,0.10115966632327171,435
+Samut Prakan,rainfall,4,-0.07607491847005662,435
+Samut Sakhon,rainfall,4,-0.07238689705653957,435
+Samut Songkhram,rainfall,4,-0.14535706275553847,435
+Saraburi,rainfall,4,-0.040136206679206,435
+Satun,rainfall,4,-0.052128789537945655,435
+Si Sa Ket,rainfall,4,0.02686541618877583,435
+Sing Buri,rainfall,4,-0.07751986531835808,435
+Songkhla,rainfall,4,-0.03666058386778176,435
+Sukhothai,rainfall,4,-0.025500145896572207,435
+Suphan Buri,rainfall,4,-0.011800818867167974,435
+Surat Thani,rainfall,4,-0.018972495809108383,435
+Surin,rainfall,4,-0.048113232063569746,435
+Tak,rainfall,4,0.01263387033667013,435
+Trang,rainfall,4,-0.030859181862003846,435
+Trat,rainfall,4,-0.12318045040848047,435
+Ubon Ratchathani,rainfall,4,-0.10116886522753421,435
+Udon Thani,rainfall,4,-0.0006391679510831858,435
+Uthai Thani,rainfall,4,-0.09895321502535893,435
+Uttaradit,rainfall,4,-0.03247314148027935,435
+Yala,rainfall,4,-0.06616208413117011,435
+Yasothon,rainfall,4,-0.0581963924233076,435
+Amnat Charoen,rainfall,5,-0.02088607386885889,428
+Ang Thong,rainfall,5,-0.04991316288972126,428
+Bangkok,rainfall,5,-0.041822394011514975,428
+Bueng Kan,rainfall,5,-0.09465231929352637,428
+Buri Ram,rainfall,5,-0.07244645652335159,428
+Chachoengsao,rainfall,5,-0.1062048164026818,428
+Chai Nat,rainfall,5,-0.03874830345332329,428
+Chaiyaphum,rainfall,5,-0.015290998826633631,428
+Chanthaburi,rainfall,5,-0.06649406199021377,428
+Chiang Mai,rainfall,5,0.04219285415732737,428
+Chiang Rai,rainfall,5,-0.05166747959415737,428
+Chon Buri,rainfall,5,-0.054606958990943415,428
+Chumphon,rainfall,5,-0.040441412526820784,428
+Kalasin,rainfall,5,-0.04429203916752243,428
+Kamphaeng Phet,rainfall,5,0.005145607195504547,428
+Kanchanaburi,rainfall,5,0.012596264378508604,428
+Khon Kaen,rainfall,5,-0.04281306119551631,428
+Krabi,rainfall,5,0.00668352764967675,428
+Lampang,rainfall,5,-0.019984694180330356,428
+Lamphun,rainfall,5,0.11817176674432757,428
+Loei,rainfall,5,-0.11355999205519281,428
+Lop Buri,rainfall,5,-0.0717829513663954,428
+Mae Hong Son,rainfall,5,0.059618928951231866,428
+Maha Sarakham,rainfall,5,-0.007951677019535535,428
+Mukdahan,rainfall,5,-0.08952657018147865,428
+Nakhon Nayok,rainfall,5,-0.03972842989288009,428
+Nakhon Pathom,rainfall,5,-0.09325011829408429,428
+Nakhon Phanom,rainfall,5,-0.04963204176242669,428
+Nakhon Ratchasima,rainfall,5,-0.048518240946667644,428
+Nakhon Sawan,rainfall,5,-0.037627995013258954,428
+Nakhon Si Thammarat,rainfall,5,-0.09294108216064854,428
+Nan,rainfall,5,0.04179976484964296,428
+Narathiwat,rainfall,5,0.041518699091424874,428
+Nong Bua Lam Phu,rainfall,5,-0.01700719109534219,428
+Nong Khai,rainfall,5,-0.06789209101734452,428
+Nonthaburi,rainfall,5,-0.03389115032523138,428
+Pathum Thani,rainfall,5,0.0018100504636139605,428
+Pattani,rainfall,5,-0.015058563332963844,428
+Phangnga,rainfall,5,-0.05221722411147708,428
+Phatthalung,rainfall,5,0.0024859483346870836,428
+Phayao,rainfall,5,-0.06650287219129168,428
+Phetchabun,rainfall,5,-0.03340650243009602,428
+Phetchaburi,rainfall,5,-0.09642391331050025,428
+Phichit,rainfall,5,0.05923243993954209,428
+Phitsanulok,rainfall,5,0.03424751596455515,428
+Phra Nakhon Si Ayutthaya,rainfall,5,-0.0682706268619618,428
+Phrae,rainfall,5,0.06095386038218552,428
+Phuket,rainfall,5,-0.06985472960551187,428
+Prachin Buri,rainfall,5,-0.007833006671082358,428
+Prachuap Khiri Khan,rainfall,5,-0.07002466432178722,428
+Ranong,rainfall,5,-0.03429005259259018,428
+Ratchaburi,rainfall,5,-0.07199453770425275,428
+Rayong,rainfall,5,-0.06033036141853759,428
+Roi Et,rainfall,5,0.0012937563009587814,428
+Sa Kaeo,rainfall,5,-0.021514726399317292,428
+Sakon Nakhon,rainfall,5,0.024398703142311556,428
+Samut Prakan,rainfall,5,-0.08233508079585848,428
+Samut Sakhon,rainfall,5,-0.089729613489256,428
+Samut Songkhram,rainfall,5,-0.07611827938016999,428
+Saraburi,rainfall,5,-0.03410071908862493,428
+Satun,rainfall,5,0.024635202017875606,428
+Si Sa Ket,rainfall,5,0.012758364476480575,428
+Sing Buri,rainfall,5,-0.011571550124862962,428
+Songkhla,rainfall,5,-0.057121370169640806,428
+Sukhothai,rainfall,5,-0.034221638205342415,428
+Suphan Buri,rainfall,5,0.02647327303504922,428
+Surat Thani,rainfall,5,-0.026025057010806305,428
+Surin,rainfall,5,-0.011631307169617128,428
+Tak,rainfall,5,0.07786208922114848,428
+Trang,rainfall,5,-0.0286750228236263,428
+Trat,rainfall,5,-0.14784183286430375,428
+Ubon Ratchathani,rainfall,5,-0.07203417167045546,428
+Udon Thani,rainfall,5,0.009073780847375845,428
+Uthai Thani,rainfall,5,-0.059558509029183866,428
+Uttaradit,rainfall,5,0.010322903646463991,428
+Yala,rainfall,5,-0.03388592434955827,428
+Yasothon,rainfall,5,0.0010366254293237387,428
+Amnat Charoen,rainfall,6,-0.10191153740117448,421
+Ang Thong,rainfall,6,0.035572880664446756,421
+Bangkok,rainfall,6,-0.02673707007913107,421
+Bueng Kan,rainfall,6,-0.11576095762994644,421
+Buri Ram,rainfall,6,-0.09270570639762285,421
+Chachoengsao,rainfall,6,-0.057449186839467925,421
+Chai Nat,rainfall,6,-0.11149663661264982,421
+Chaiyaphum,rainfall,6,-0.014104200704494302,421
+Chanthaburi,rainfall,6,-0.07653477918289926,421
+Chiang Mai,rainfall,6,0.06790959325546173,421
+Chiang Rai,rainfall,6,-0.0720710872320936,421
+Chon Buri,rainfall,6,-0.03933730173073076,421
+Chumphon,rainfall,6,-0.020001709506585676,421
+Kalasin,rainfall,6,-0.011168216012076975,421
+Kamphaeng Phet,rainfall,6,-0.00047377597320577525,421
+Kanchanaburi,rainfall,6,-0.023630026175051846,421
+Khon Kaen,rainfall,6,-0.03644930731700114,421
+Krabi,rainfall,6,0.016334953920316184,421
+Lampang,rainfall,6,0.021048684702698446,421
+Lamphun,rainfall,6,0.09087833018673135,421
+Loei,rainfall,6,-0.11851500191582366,421
+Lop Buri,rainfall,6,-0.06636525004478294,421
+Mae Hong Son,rainfall,6,0.06521994871024965,421
+Maha Sarakham,rainfall,6,-0.019895460692241376,421
+Mukdahan,rainfall,6,-0.11626308777067434,421
+Nakhon Nayok,rainfall,6,-0.021134524138325898,421
+Nakhon Pathom,rainfall,6,-0.0757875594264096,421
+Nakhon Phanom,rainfall,6,-0.05653065660280271,421
+Nakhon Ratchasima,rainfall,6,-0.051014171068085104,421
+Nakhon Sawan,rainfall,6,-0.022000917556007003,421
+Nakhon Si Thammarat,rainfall,6,-0.08964487417257162,421
+Nan,rainfall,6,0.039269742389771836,421
+Narathiwat,rainfall,6,0.03408149569431141,421
+Nong Bua Lam Phu,rainfall,6,-0.05624129579274139,421
+Nong Khai,rainfall,6,-0.1332211773491328,421
+Nonthaburi,rainfall,6,-0.027921509937918136,421
+Pathum Thani,rainfall,6,0.026522142734215718,421
+Pattani,rainfall,6,0.012261006285894813,421
+Phangnga,rainfall,6,-0.07657786946789363,421
+Phatthalung,rainfall,6,-0.010769172132106252,421
+Phayao,rainfall,6,-0.05155191607990499,421
+Phetchabun,rainfall,6,-0.0899936021861882,421
+Phetchaburi,rainfall,6,-0.0832980938516093,421
+Phichit,rainfall,6,0.03893524515771029,421
+Phitsanulok,rainfall,6,0.017822693676395485,421
+Phra Nakhon Si Ayutthaya,rainfall,6,-0.04860823172004141,421
+Phrae,rainfall,6,0.05222314203497906,421
+Phuket,rainfall,6,-0.06908234401099811,421
+Prachin Buri,rainfall,6,-0.06099133673136846,421
+Prachuap Khiri Khan,rainfall,6,-0.05383569875346774,421
+Ranong,rainfall,6,0.09429436548155576,421
+Ratchaburi,rainfall,6,-0.06444607667092253,421
+Rayong,rainfall,6,-0.08225588262976335,421
+Roi Et,rainfall,6,-0.03190846681150961,421
+Sa Kaeo,rainfall,6,0.007901135971734205,421
+Sakon Nakhon,rainfall,6,0.02903193707326164,421
+Samut Prakan,rainfall,6,-0.027771458924907427,421
+Samut Sakhon,rainfall,6,-0.050110878847922584,421
+Samut Songkhram,rainfall,6,-0.08798059441819864,421
+Saraburi,rainfall,6,-0.04737416949864114,421
+Satun,rainfall,6,-0.024264489692352443,421
+Si Sa Ket,rainfall,6,0.0034983232678991666,421
+Sing Buri,rainfall,6,-0.053349590291984765,421
+Songkhla,rainfall,6,-0.04193203313563452,421
+Sukhothai,rainfall,6,-0.01744664252403597,421
+Suphan Buri,rainfall,6,0.0018837574427733763,421
+Surat Thani,rainfall,6,-0.05597499648108351,421
+Surin,rainfall,6,-0.02300369862015817,421
+Tak,rainfall,6,0.05687514780530062,421
+Trang,rainfall,6,-0.025847561631388686,421
+Trat,rainfall,6,-0.12174155810853228,421
+Ubon Ratchathani,rainfall,6,-0.08392335906252998,421
+Udon Thani,rainfall,6,0.003569733781278024,421
+Uthai Thani,rainfall,6,-0.08115557458601816,421
+Uttaradit,rainfall,6,0.01689423655192323,421
+Yala,rainfall,6,-0.023595940733019405,421
+Yasothon,rainfall,6,-0.0425552949902436,421
+Amnat Charoen,rainfall,7,-0.05330203262523259,414
+Ang Thong,rainfall,7,-0.0022802755153250795,414
+Bangkok,rainfall,7,-0.029514019835896417,414
+Bueng Kan,rainfall,7,-0.15666479525422616,414
+Buri Ram,rainfall,7,-0.10119659961234075,414
+Chachoengsao,rainfall,7,-0.0059145617386023265,414
+Chai Nat,rainfall,7,-0.06442011060113695,414
+Chaiyaphum,rainfall,7,0.008945070842068168,414
+Chanthaburi,rainfall,7,-0.04608739033928776,414
+Chiang Mai,rainfall,7,0.04021281642401962,414
+Chiang Rai,rainfall,7,-0.07108200996452445,414
+Chon Buri,rainfall,7,-0.005685232436460165,414
+Chumphon,rainfall,7,-0.06467966351469687,414
+Kalasin,rainfall,7,-0.07634292071213679,414
+Kamphaeng Phet,rainfall,7,-0.011026263992213067,414
+Kanchanaburi,rainfall,7,-0.029896050391872885,414
+Khon Kaen,rainfall,7,-0.07004480522670059,414
+Krabi,rainfall,7,-0.04753855881226961,414
+Lampang,rainfall,7,-0.00214643245661919,414
+Lamphun,rainfall,7,0.042985367301698926,414
+Loei,rainfall,7,-0.13069709563092352,414
+Lop Buri,rainfall,7,-0.05503978880777289,414
+Mae Hong Son,rainfall,7,0.07600622369142715,414
+Maha Sarakham,rainfall,7,-0.04316084278721674,414
+Mukdahan,rainfall,7,-0.1493202964627304,414
+Nakhon Nayok,rainfall,7,-0.032347114339976335,414
+Nakhon Pathom,rainfall,7,-0.04839065161136747,414
+Nakhon Phanom,rainfall,7,-0.0410162997322436,414
+Nakhon Ratchasima,rainfall,7,-0.05126319268413864,414
+Nakhon Sawan,rainfall,7,-0.016124474995867062,414
+Nakhon Si Thammarat,rainfall,7,-0.047777599220243716,414
+Nan,rainfall,7,0.02582393936302607,414
+Narathiwat,rainfall,7,0.06705420558819457,414
+Nong Bua Lam Phu,rainfall,7,-0.04884746049209518,414
+Nong Khai,rainfall,7,-0.11483602138340293,414
+Nonthaburi,rainfall,7,0.006403556294856984,414
+Pathum Thani,rainfall,7,0.009221527331535405,414
+Pattani,rainfall,7,-0.016770655656585268,414
+Phangnga,rainfall,7,-0.052800509578294054,414
+Phatthalung,rainfall,7,-0.02028530268309482,414
+Phayao,rainfall,7,-0.05416011878718936,414
+Phetchabun,rainfall,7,-0.09447498493652233,414
+Phetchaburi,rainfall,7,-0.04731745058662146,414
+Phichit,rainfall,7,0.03795621511924333,414
+Phitsanulok,rainfall,7,0.015286574223203252,414
+Phra Nakhon Si Ayutthaya,rainfall,7,-0.03384699500084696,414
+Phrae,rainfall,7,0.01718234314469983,414
+Phuket,rainfall,7,-0.03414692470511956,414
+Prachin Buri,rainfall,7,-0.05235399088845217,414
+Prachuap Khiri Khan,rainfall,7,-0.05797989794570644,414
+Ranong,rainfall,7,0.02699231019895362,414
+Ratchaburi,rainfall,7,-0.041971432242506754,414
+Rayong,rainfall,7,-0.07442940403738234,414
+Roi Et,rainfall,7,-0.0819300567708478,414
+Sa Kaeo,rainfall,7,-0.010855658674281553,414
+Sakon Nakhon,rainfall,7,0.013190578165984158,414
+Samut Prakan,rainfall,7,-0.013932572336582204,414
+Samut Sakhon,rainfall,7,-0.06412200533960433,414
+Samut Songkhram,rainfall,7,-0.0922161388504005,414
+Saraburi,rainfall,7,-0.076350548966269,414
+Satun,rainfall,7,-0.11005373156475651,414
+Si Sa Ket,rainfall,7,-0.04822352076703406,414
+Sing Buri,rainfall,7,-0.0914305681384419,414
+Songkhla,rainfall,7,-0.05903179235657415,414
+Sukhothai,rainfall,7,-0.03237825851873406,414
+Suphan Buri,rainfall,7,0.06461611454450802,414
+Surat Thani,rainfall,7,-0.04257725085181854,414
+Surin,rainfall,7,-0.022195847584689194,414
+Tak,rainfall,7,0.07268003079317621,414
+Trang,rainfall,7,-0.025740444828148246,414
+Trat,rainfall,7,-0.0895563695187551,414
+Ubon Ratchathani,rainfall,7,-0.10064250321804,414
+Udon Thani,rainfall,7,0.0034356091545174904,414
+Uthai Thani,rainfall,7,-0.09396311870072466,414
+Uttaradit,rainfall,7,0.027349896657385526,414
+Yala,rainfall,7,-0.011131762911470658,414
+Yasothon,rainfall,7,-0.060156552528010165,414
+Amnat Charoen,rainfall,8,-0.08407597827567917,407
+Ang Thong,rainfall,8,0.03408149973963095,407
+Bangkok,rainfall,8,-0.026670802019690715,407
+Bueng Kan,rainfall,8,-0.17765555721032325,407
+Buri Ram,rainfall,8,-0.11463936273900742,407
+Chachoengsao,rainfall,8,-0.03488975352639634,407
+Chai Nat,rainfall,8,-0.08869972380375296,407
+Chaiyaphum,rainfall,8,-0.03945322962358539,407
+Chanthaburi,rainfall,8,-0.0662582844770884,407
+Chiang Mai,rainfall,8,0.00436796413374084,407
+Chiang Rai,rainfall,8,-0.10121683692695489,407
+Chon Buri,rainfall,8,-0.009874645067089533,407
+Chumphon,rainfall,8,-0.06911816389033197,407
+Kalasin,rainfall,8,-0.024450461994679908,407
+Kamphaeng Phet,rainfall,8,0.041236117466008894,407
+Kanchanaburi,rainfall,8,-0.01158043154704328,407
+Khon Kaen,rainfall,8,-0.06389317172608122,407
+Krabi,rainfall,8,-0.0783170597377545,407
+Lampang,rainfall,8,-0.06109762017069324,407
+Lamphun,rainfall,8,0.060499263747295834,407
+Loei,rainfall,8,-0.161559839625164,407
+Lop Buri,rainfall,8,-0.08780764215138119,407
+Mae Hong Son,rainfall,8,0.10646785647516056,407
+Maha Sarakham,rainfall,8,-0.08385495669701223,407
+Mukdahan,rainfall,8,-0.13186460035789577,407
+Nakhon Nayok,rainfall,8,-0.015222522766583937,407
+Nakhon Pathom,rainfall,8,-0.03795359763471292,407
+Nakhon Phanom,rainfall,8,-0.04793738414401921,407
+Nakhon Ratchasima,rainfall,8,-0.06827129903844674,407
+Nakhon Sawan,rainfall,8,-0.011994171984899552,407
+Nakhon Si Thammarat,rainfall,8,-0.09349523908987567,407
+Nan,rainfall,8,0.003179410414066859,407
+Narathiwat,rainfall,8,0.033159482520019344,407
+Nong Bua Lam Phu,rainfall,8,-0.07095954930355988,407
+Nong Khai,rainfall,8,-0.09703252477977047,407
+Nonthaburi,rainfall,8,0.0301237704960544,407
+Pathum Thani,rainfall,8,0.0035084061088222983,407
+Pattani,rainfall,8,-0.02387123303629587,407
+Phangnga,rainfall,8,-0.10089066827643577,407
+Phatthalung,rainfall,8,-0.021865627738163092,407
+Phayao,rainfall,8,-0.044810289201182796,407
+Phetchabun,rainfall,8,-0.06736470783757272,407
+Phetchaburi,rainfall,8,-0.0774655627475308,407
+Phichit,rainfall,8,0.0223012579690376,407
+Phitsanulok,rainfall,8,-0.0019161838865766041,407
+Phra Nakhon Si Ayutthaya,rainfall,8,-0.05560455537706725,407
+Phrae,rainfall,8,-0.022772359132130843,407
+Phuket,rainfall,8,-0.008990206381474585,407
+Prachin Buri,rainfall,8,-0.06517864500960485,407
+Prachuap Khiri Khan,rainfall,8,-0.09177689530297173,407
+Ranong,rainfall,8,0.015411363656080134,407
+Ratchaburi,rainfall,8,-0.07554744562912435,407
+Rayong,rainfall,8,-0.04901830911165127,407
+Roi Et,rainfall,8,-0.1298167539111729,407
+Sa Kaeo,rainfall,8,0.014037508885166692,407
+Sakon Nakhon,rainfall,8,-0.04563253282229604,407
+Samut Prakan,rainfall,8,-0.008665641134722473,407
+Samut Sakhon,rainfall,8,-0.026905858729707445,407
+Samut Songkhram,rainfall,8,-0.06145929663554458,407
+Saraburi,rainfall,8,-0.09353790247776558,407
+Satun,rainfall,8,-0.02378003948538302,407
+Si Sa Ket,rainfall,8,-0.0441001375951236,407
+Sing Buri,rainfall,8,-0.09822236141605407,407
+Songkhla,rainfall,8,-0.06673234277481904,407
+Sukhothai,rainfall,8,-0.015448840162463402,407
+Suphan Buri,rainfall,8,0.027975521229873415,407
+Surat Thani,rainfall,8,-0.06051624330327373,407
+Surin,rainfall,8,-0.052645794993729095,407
+Tak,rainfall,8,0.04646030782969214,407
+Trang,rainfall,8,-0.061807132392478974,407
+Trat,rainfall,8,-0.08967536443202268,407
+Ubon Ratchathani,rainfall,8,-0.095829991323566,407
+Udon Thani,rainfall,8,-0.04985975867960093,407
+Uthai Thani,rainfall,8,-0.10333681043849163,407
+Uttaradit,rainfall,8,0.0012514717274707567,407
+Yala,rainfall,8,-0.05819275401961485,407
+Yasothon,rainfall,8,-0.09592936483713338,407
+Amnat Charoen,rainfall,9,-0.08302751376559696,400
+Ang Thong,rainfall,9,0.08312824903023325,400
+Bangkok,rainfall,9,-0.007581055199562202,400
+Bueng Kan,rainfall,9,-0.19212678595030216,400
+Buri Ram,rainfall,9,-0.14851973119248202,400
+Chachoengsao,rainfall,9,-0.03943264481842939,400
+Chai Nat,rainfall,9,-0.0734089532973942,400
+Chaiyaphum,rainfall,9,-0.048717919150767924,400
+Chanthaburi,rainfall,9,-0.0714765951819784,400
+Chiang Mai,rainfall,9,0.006086720105269132,400
+Chiang Rai,rainfall,9,-0.12168276070095792,400
+Chon Buri,rainfall,9,-0.006890481534483624,400
+Chumphon,rainfall,9,-0.09192716289928429,400
+Kalasin,rainfall,9,-0.09386218348878982,400
+Kamphaeng Phet,rainfall,9,-0.01863803752346447,400
+Kanchanaburi,rainfall,9,-0.05538554077895928,400
+Khon Kaen,rainfall,9,-0.07318140333418363,400
+Krabi,rainfall,9,-0.05123508222748637,400
+Lampang,rainfall,9,-0.07286696078582632,400
+Lamphun,rainfall,9,0.007043637354064283,400
+Loei,rainfall,9,-0.16982717095964464,400
+Lop Buri,rainfall,9,-0.08886362399497015,400
+Mae Hong Son,rainfall,9,0.06778727948209569,400
+Maha Sarakham,rainfall,9,-0.05798398271749792,400
+Mukdahan,rainfall,9,-0.15362006852242907,400
+Nakhon Nayok,rainfall,9,-0.04429249355089536,400
+Nakhon Pathom,rainfall,9,-0.04442728596457692,400
+Nakhon Phanom,rainfall,9,-0.06535505366408362,400
+Nakhon Ratchasima,rainfall,9,-0.07799232179187646,400
+Nakhon Sawan,rainfall,9,-0.046936920294340545,400
+Nakhon Si Thammarat,rainfall,9,-0.08325971958164627,400
+Nan,rainfall,9,0.031202334747148716,400
+Narathiwat,rainfall,9,0.05222302368571521,400
+Nong Bua Lam Phu,rainfall,9,-0.11050310897850193,400
+Nong Khai,rainfall,9,-0.10505412488805488,400
+Nonthaburi,rainfall,9,0.04873274125704197,400
+Pathum Thani,rainfall,9,0.01830482593025768,400
+Pattani,rainfall,9,-0.04014719782948633,400
+Phangnga,rainfall,9,-0.10423898649190227,400
+Phatthalung,rainfall,9,-0.05963497714946157,400
+Phayao,rainfall,9,-0.10220953711206107,400
+Phetchabun,rainfall,9,-0.06388767155731209,400
+Phetchaburi,rainfall,9,-0.05267847893353404,400
+Phichit,rainfall,9,0.02505129937733531,400
+Phitsanulok,rainfall,9,-0.003037816896926788,400
+Phra Nakhon Si Ayutthaya,rainfall,9,-0.04887236583802076,400
+Phrae,rainfall,9,-0.015149983155107294,400
+Phuket,rainfall,9,-0.015678388059021133,400
+Prachin Buri,rainfall,9,-0.08106101078770776,400
+Prachuap Khiri Khan,rainfall,9,-0.049095965401157196,400
+Ranong,rainfall,9,0.053960107732562476,400
+Ratchaburi,rainfall,9,-0.07054229521294897,400
+Rayong,rainfall,9,-0.05921100339531916,400
+Roi Et,rainfall,9,-0.14191077198014243,400
+Sa Kaeo,rainfall,9,-0.01920457038907016,400
+Sakon Nakhon,rainfall,9,-0.05242000939790391,400
+Samut Prakan,rainfall,9,0.0071531770840744455,400
+Samut Sakhon,rainfall,9,-0.04180111500580633,400
+Samut Songkhram,rainfall,9,-0.05559515261024004,400
+Saraburi,rainfall,9,-0.14101285665921462,400
+Satun,rainfall,9,-0.010623779419594333,400
+Si Sa Ket,rainfall,9,-0.03675843556763115,400
+Sing Buri,rainfall,9,-0.05134279887778687,400
+Songkhla,rainfall,9,-0.08497684758858726,400
+Sukhothai,rainfall,9,-0.057621781496353795,400
+Suphan Buri,rainfall,9,0.03366282053994923,400
+Surat Thani,rainfall,9,-0.05605107985756295,400
+Surin,rainfall,9,-0.08259403030531128,400
+Tak,rainfall,9,0.08004689444161148,400
+Trang,rainfall,9,-0.06675539848787777,400
+Trat,rainfall,9,-0.0922296988492278,400
+Ubon Ratchathani,rainfall,9,-0.09319672635570381,400
+Udon Thani,rainfall,9,-0.06487423114960746,400
+Uthai Thani,rainfall,9,-0.0900978427422602,400
+Uttaradit,rainfall,9,-0.04557227792537611,400
+Yala,rainfall,9,-0.07925584500021729,400
+Yasothon,rainfall,9,-0.15151416002011678,400
+Amnat Charoen,rainfall,10,-0.06711854334794659,393
+Ang Thong,rainfall,10,0.05400540494434901,393
+Bangkok,rainfall,10,0.01901390553277692,393
+Bueng Kan,rainfall,10,-0.20435604921679296,393
+Buri Ram,rainfall,10,-0.1117626192629592,393
+Chachoengsao,rainfall,10,-0.036065812631277144,393
+Chai Nat,rainfall,10,-0.11564038160459308,393
+Chaiyaphum,rainfall,10,-0.04636733009840782,393
+Chanthaburi,rainfall,10,-0.06639455906043629,393
+Chiang Mai,rainfall,10,-0.003929126264841179,393
+Chiang Rai,rainfall,10,-0.09604335113449101,393
+Chon Buri,rainfall,10,-0.025979843999943943,393
+Chumphon,rainfall,10,-0.11138898935890182,393
+Kalasin,rainfall,10,-0.07219994817386333,393
+Kamphaeng Phet,rainfall,10,-0.017826936901293295,393
+Kanchanaburi,rainfall,10,-0.011937564926194872,393
+Khon Kaen,rainfall,10,-0.08340883046185725,393
+Krabi,rainfall,10,-0.053649829832257113,393
+Lampang,rainfall,10,-0.10453916066507102,393
+Lamphun,rainfall,10,-0.005201961530221552,393
+Loei,rainfall,10,-0.18441969238854763,393
+Lop Buri,rainfall,10,-0.109994434713293,393
+Mae Hong Son,rainfall,10,0.0706978940132606,393
+Maha Sarakham,rainfall,10,-0.0852759231921183,393
+Mukdahan,rainfall,10,-0.11990191221423827,393
+Nakhon Nayok,rainfall,10,-0.010042551038458813,393
+Nakhon Pathom,rainfall,10,-0.03056190544406063,393
+Nakhon Phanom,rainfall,10,-0.10332176419571878,393
+Nakhon Ratchasima,rainfall,10,-0.08764098789644006,393
+Nakhon Sawan,rainfall,10,-0.05341001746279117,393
+Nakhon Si Thammarat,rainfall,10,-0.11828296639818327,393
+Nan,rainfall,10,0.0026707513141597788,393
+Narathiwat,rainfall,10,0.025553703107309075,393
+Nong Bua Lam Phu,rainfall,10,-0.1256403346954919,393
+Nong Khai,rainfall,10,-0.13845602944878355,393
+Nonthaburi,rainfall,10,0.02739703887691407,393
+Pathum Thani,rainfall,10,0.025155664158857907,393
+Pattani,rainfall,10,-0.026492581334863298,393
+Phangnga,rainfall,10,-0.10305811671720934,393
+Phatthalung,rainfall,10,-0.03241252403971217,393
+Phayao,rainfall,10,-0.11829103457514163,393
+Phetchabun,rainfall,10,-0.05185030612311194,393
+Phetchaburi,rainfall,10,-0.04557923572945075,393
+Phichit,rainfall,10,-0.029983008109931764,393
+Phitsanulok,rainfall,10,0.0011220027351129373,393
+Phra Nakhon Si Ayutthaya,rainfall,10,-0.05341826470677511,393
+Phrae,rainfall,10,-0.03457699997395974,393
+Phuket,rainfall,10,-0.07240475753183898,393
+Prachin Buri,rainfall,10,-0.07495090724074138,393
+Prachuap Khiri Khan,rainfall,10,-0.09754324771593623,393
+Ranong,rainfall,10,0.08126569130280306,393
+Ratchaburi,rainfall,10,-0.04914255658204494,393
+Rayong,rainfall,10,-0.057369054082540845,393
+Roi Et,rainfall,10,-0.1324262279598245,393
+Sa Kaeo,rainfall,10,-0.012302297826342727,393
+Sakon Nakhon,rainfall,10,-0.04805291518542289,393
+Samut Prakan,rainfall,10,0.001294243675055748,393
+Samut Sakhon,rainfall,10,-0.05805091977323667,393
+Samut Songkhram,rainfall,10,-0.0891793902452492,393
+Saraburi,rainfall,10,-0.08549553728422475,393
+Satun,rainfall,10,-0.06087854943735811,393
+Si Sa Ket,rainfall,10,0.0014257262179267873,393
+Sing Buri,rainfall,10,-0.03586845410236925,393
+Songkhla,rainfall,10,-0.07741502648659579,393
+Sukhothai,rainfall,10,-0.09201472697632086,393
+Suphan Buri,rainfall,10,0.07508902200515205,393
+Surat Thani,rainfall,10,-0.0909014839512362,393
+Surin,rainfall,10,-0.08640668832047269,393
+Tak,rainfall,10,0.05219916384275225,393
+Trang,rainfall,10,-0.06849679459235362,393
+Trat,rainfall,10,-0.13794906270803456,393
+Ubon Ratchathani,rainfall,10,-0.07015727953373786,393
+Udon Thani,rainfall,10,-0.11406018155872408,393
+Uthai Thani,rainfall,10,-0.07308701346860233,393
+Uttaradit,rainfall,10,-0.04893713243055466,393
+Yala,rainfall,10,-0.05106560530121109,393
+Yasothon,rainfall,10,-0.08077518484057807,393
+Amnat Charoen,rainfall,11,-0.0992972074976516,386
+Ang Thong,rainfall,11,0.02836438671762829,386
+Bangkok,rainfall,11,-0.004633954330650267,386
+Bueng Kan,rainfall,11,-0.19388184015498466,386
+Buri Ram,rainfall,11,-0.12614252092960557,386
+Chachoengsao,rainfall,11,-0.0502779404395931,386
+Chai Nat,rainfall,11,-0.10423847051823334,386
+Chaiyaphum,rainfall,11,-0.06971475929888396,386
+Chanthaburi,rainfall,11,-0.070141572927626,386
+Chiang Mai,rainfall,11,-0.016661650276929937,386
+Chiang Rai,rainfall,11,-0.11859845670865495,386
+Chon Buri,rainfall,11,-0.025060343429528936,386
+Chumphon,rainfall,11,-0.08549668858972563,386
+Kalasin,rainfall,11,-0.07604794120711371,386
+Kamphaeng Phet,rainfall,11,-0.02403136480909652,386
+Kanchanaburi,rainfall,11,-0.04465696542494938,386
+Khon Kaen,rainfall,11,-0.06900194882296978,386
+Krabi,rainfall,11,-0.06138090527281636,386
+Lampang,rainfall,11,-0.1101910337330594,386
+Lamphun,rainfall,11,-0.014199768466009736,386
+Loei,rainfall,11,-0.16175574757006042,386
+Lop Buri,rainfall,11,-0.1017146966420803,386
+Mae Hong Son,rainfall,11,0.0696907551064036,386
+Maha Sarakham,rainfall,11,-0.0677503033174902,386
+Mukdahan,rainfall,11,-0.1456123438040934,386
+Nakhon Nayok,rainfall,11,-0.04658061500372977,386
+Nakhon Pathom,rainfall,11,-0.035154171422969185,386
+Nakhon Phanom,rainfall,11,-0.15426786609209128,386
+Nakhon Ratchasima,rainfall,11,-0.11510203911460316,386
+Nakhon Sawan,rainfall,11,-0.04876187827333935,386
+Nakhon Si Thammarat,rainfall,11,-0.11443377068333685,386
+Nan,rainfall,11,-0.027719448897604877,386
+Narathiwat,rainfall,11,0.03478508802449759,386
+Nong Bua Lam Phu,rainfall,11,-0.0735122721287114,386
+Nong Khai,rainfall,11,-0.14201592836480947,386
+Nonthaburi,rainfall,11,-0.0015727155602300055,386
+Pathum Thani,rainfall,11,0.037858369210232216,386
+Pattani,rainfall,11,-0.03011932020165201,386
+Phangnga,rainfall,11,-0.09214110461577889,386
+Phatthalung,rainfall,11,-0.08155894354269527,386
+Phayao,rainfall,11,-0.10586250793546394,386
+Phetchabun,rainfall,11,-0.08097494008199557,386
+Phetchaburi,rainfall,11,-0.10234451243543284,386
+Phichit,rainfall,11,-0.025588564152732685,386
+Phitsanulok,rainfall,11,-0.0010312680256919762,386
+Phra Nakhon Si Ayutthaya,rainfall,11,-0.05539738843513392,386
+Phrae,rainfall,11,-0.08736976380519244,386
+Phuket,rainfall,11,-0.012161175929138367,386
+Prachin Buri,rainfall,11,-0.05334100062201123,386
+Prachuap Khiri Khan,rainfall,11,-0.11993987279226132,386
+Ranong,rainfall,11,-0.04890929055366665,386
+Ratchaburi,rainfall,11,-0.06474366099983565,386
+Rayong,rainfall,11,-0.05611369065699175,386
+Roi Et,rainfall,11,-0.12294801953142821,386
+Sa Kaeo,rainfall,11,0.0015565985621980585,386
+Sakon Nakhon,rainfall,11,-0.061123186358690844,386
+Samut Prakan,rainfall,11,-0.02249739028396319,386
+Samut Sakhon,rainfall,11,-0.09972002518649864,386
+Samut Songkhram,rainfall,11,-0.05064520879476185,386
+Saraburi,rainfall,11,-0.10866159533461611,386
+Satun,rainfall,11,-0.0894717610352385,386
+Si Sa Ket,rainfall,11,0.030317522269330176,386
+Sing Buri,rainfall,11,-0.041737110167608914,386
+Songkhla,rainfall,11,-0.11044600431419041,386
+Sukhothai,rainfall,11,-0.09496822181368768,386
+Suphan Buri,rainfall,11,0.04687887311027786,386
+Surat Thani,rainfall,11,-0.043627310984097105,386
+Surin,rainfall,11,-0.10736070823212239,386
+Tak,rainfall,11,0.06928965374726875,386
+Trang,rainfall,11,-0.08021371378083646,386
+Trat,rainfall,11,-0.11967418945132242,386
+Ubon Ratchathani,rainfall,11,-0.0824604911514955,386
+Udon Thani,rainfall,11,-0.1017668513987508,386
+Uthai Thani,rainfall,11,-0.06285812174200188,386
+Uttaradit,rainfall,11,-0.11364027589212333,386
+Yala,rainfall,11,-0.04337957077481566,386
+Yasothon,rainfall,11,-0.08509895465668522,386
+Amnat Charoen,rainfall,12,-0.14879843581476662,379
+Ang Thong,rainfall,12,0.006151074512047005,379
+Bangkok,rainfall,12,0.020210400926959544,379
+Bueng Kan,rainfall,12,-0.23755625389578974,379
+Buri Ram,rainfall,12,-0.1389118686862328,379
+Chachoengsao,rainfall,12,-0.053365428436122235,379
+Chai Nat,rainfall,12,-0.11408470946480306,379
+Chaiyaphum,rainfall,12,-0.08535533015896182,379
+Chanthaburi,rainfall,12,-0.08041114230473759,379
+Chiang Mai,rainfall,12,-0.07148060874484646,379
+Chiang Rai,rainfall,12,-0.1312775113398738,379
+Chon Buri,rainfall,12,-0.04628127810973376,379
+Chumphon,rainfall,12,-0.12431872604981299,379
+Kalasin,rainfall,12,-0.053540717041604936,379
+Kamphaeng Phet,rainfall,12,-0.010402582115987909,379
+Kanchanaburi,rainfall,12,-0.08193461040370704,379
+Khon Kaen,rainfall,12,-0.08563741879438728,379
+Krabi,rainfall,12,-0.03975396928831796,379
+Lampang,rainfall,12,-0.1138473304403499,379
+Lamphun,rainfall,12,-0.050544419259345594,379
+Loei,rainfall,12,-0.1634013927338007,379
+Lop Buri,rainfall,12,-0.07669171498723197,379
+Mae Hong Son,rainfall,12,0.05889364929584371,379
+Maha Sarakham,rainfall,12,-0.09195244831346631,379
+Mukdahan,rainfall,12,-0.1623898248573129,379
+Nakhon Nayok,rainfall,12,-0.072237660062391,379
+Nakhon Pathom,rainfall,12,-0.03790830735091732,379
+Nakhon Phanom,rainfall,12,-0.13164043557127061,379
+Nakhon Ratchasima,rainfall,12,-0.1301387270897432,379
+Nakhon Sawan,rainfall,12,-0.022041455840417366,379
+Nakhon Si Thammarat,rainfall,12,-0.149231172020506,379
+Nan,rainfall,12,-0.02720056500654329,379
+Narathiwat,rainfall,12,0.010205705039705555,379
+Nong Bua Lam Phu,rainfall,12,-0.06359935671560081,379
+Nong Khai,rainfall,12,-0.11514418655179219,379
+Nonthaburi,rainfall,12,0.03931878187155376,379
+Pathum Thani,rainfall,12,0.06763985017054941,379
+Pattani,rainfall,12,-0.027592295269918594,379
+Phangnga,rainfall,12,-0.10302320324443831,379
+Phatthalung,rainfall,12,-0.07827347469941813,379
+Phayao,rainfall,12,-0.11470916906128971,379
+Phetchabun,rainfall,12,-0.08126392872533887,379
+Phetchaburi,rainfall,12,-0.07694878646369938,379
+Phichit,rainfall,12,-0.07478387616354079,379
+Phitsanulok,rainfall,12,0.0005429174838277211,379
+Phra Nakhon Si Ayutthaya,rainfall,12,-0.05275447068780977,379
+Phrae,rainfall,12,-0.08810701086371013,379
+Phuket,rainfall,12,-0.04759207404576597,379
+Prachin Buri,rainfall,12,-0.04401763804768937,379
+Prachuap Khiri Khan,rainfall,12,-0.07905879910080839,379
+Ranong,rainfall,12,-0.041219568795601666,379
+Ratchaburi,rainfall,12,-0.0403783014876809,379
+Rayong,rainfall,12,-0.08038556379717494,379
+Roi Et,rainfall,12,-0.08494843824834362,379
+Sa Kaeo,rainfall,12,-0.021897418435550986,379
+Sakon Nakhon,rainfall,12,-0.1013634411107911,379
+Samut Prakan,rainfall,12,0.02352013044061249,379
+Samut Sakhon,rainfall,12,-0.05080334299494149,379
+Samut Songkhram,rainfall,12,-0.049001499040016966,379
+Saraburi,rainfall,12,-0.06774233243311435,379
+Satun,rainfall,12,-0.0516105161919446,379
+Si Sa Ket,rainfall,12,0.022886723971001024,379
+Sing Buri,rainfall,12,-0.13058904323937306,379
+Songkhla,rainfall,12,-0.12058632291956399,379
+Sukhothai,rainfall,12,-0.09849094328698875,379
+Suphan Buri,rainfall,12,0.0272077158809249,379
+Surat Thani,rainfall,12,-0.08416881088086133,379
+Surin,rainfall,12,-0.09940427181280367,379
+Tak,rainfall,12,0.06971356207710404,379
+Trang,rainfall,12,-0.094253128575583,379
+Trat,rainfall,12,-0.08816781872649034,379
+Ubon Ratchathani,rainfall,12,-0.10961304382268709,379
+Udon Thani,rainfall,12,-0.1278984389124746,379
+Uthai Thani,rainfall,12,-0.06022760725523379,379
+Uttaradit,rainfall,12,-0.10938275809671028,379
+Yala,rainfall,12,-0.0931256600097289,379
+Yasothon,rainfall,12,-0.09888732560554074,379
+Amnat Charoen,humidity,0,-0.2704175879823486,463
+Ang Thong,humidity,0,-0.20058657305703942,463
+Bangkok,humidity,0,-0.2101115072460123,463
+Bueng Kan,humidity,0,-0.2749194122945134,463
+Buri Ram,humidity,0,-0.37971240609680595,463
+Chachoengsao,humidity,0,-0.24122033934785175,463
+Chai Nat,humidity,0,-0.3115685600475909,463
+Chaiyaphum,humidity,0,-0.33839912313149323,463
+Chanthaburi,humidity,0,-0.21594217599770446,463
+Chiang Mai,humidity,0,-0.15695490468888607,463
+Chiang Rai,humidity,0,-0.2421469638828315,463
+Chon Buri,humidity,0,-0.3078235674769355,463
+Chumphon,humidity,0,-0.08002327883982387,463
+Kalasin,humidity,0,-0.3267528633307216,463
+Kamphaeng Phet,humidity,0,-0.17931043571404562,463
+Kanchanaburi,humidity,0,-0.14858923945504374,463
+Khon Kaen,humidity,0,-0.3364231241232889,463
+Krabi,humidity,0,0.01141447748731458,463
+Lampang,humidity,0,-0.24212331513528307,463
+Lamphun,humidity,0,-0.10515687946734868,463
+Loei,humidity,0,-0.39307955327319605,463
+Lop Buri,humidity,0,-0.3426537389972228,463
+Mae Hong Son,humidity,0,0.04888805250229768,463
+Maha Sarakham,humidity,0,-0.29710591615059967,463
+Mukdahan,humidity,0,-0.31502103760069383,463
+Nakhon Nayok,humidity,0,-0.20669908336876794,463
+Nakhon Pathom,humidity,0,-0.23949116866499698,463
+Nakhon Phanom,humidity,0,-0.18734894103302716,463
+Nakhon Ratchasima,humidity,0,-0.3962475299333867,463
+Nakhon Sawan,humidity,0,-0.2683745673075968,463
+Nakhon Si Thammarat,humidity,0,-0.08260480675204739,463
+Nan,humidity,0,-0.12424801616377705,463
+Narathiwat,humidity,0,0.013962950086697169,463
+Nong Bua Lam Phu,humidity,0,-0.3012954327941231,463
+Nong Khai,humidity,0,-0.19467897800939987,463
+Nonthaburi,humidity,0,-0.22559357395729834,463
+Pathum Thani,humidity,0,-0.19985489112542315,463
+Pattani,humidity,0,0.06762440507335982,463
+Phangnga,humidity,0,-0.014487979231847647,463
+Phatthalung,humidity,0,0.024918155573780697,463
+Phayao,humidity,0,-0.25820164703512627,463
+Phetchabun,humidity,0,-0.30782056127524804,463
+Phetchaburi,humidity,0,-0.16955085440217305,463
+Phichit,humidity,0,-0.06617950029912412,463
+Phitsanulok,humidity,0,-0.08894839510197748,463
+Phra Nakhon Si Ayutthaya,humidity,0,-0.23165633542618708,463
+Phrae,humidity,0,-0.22190819724897823,463
+Phuket,humidity,0,0.027775508309717655,463
+Prachin Buri,humidity,0,-0.20111457141646108,463
+Prachuap Khiri Khan,humidity,0,-0.08383367902782152,463
+Ranong,humidity,0,0.09046487151875753,463
+Ratchaburi,humidity,0,-0.20630019948841338,463
+Rayong,humidity,0,-0.3373524107194971,463
+Roi Et,humidity,0,-0.33410927453356876,463
+Sa Kaeo,humidity,0,-0.17704466921871975,463
+Sakon Nakhon,humidity,0,-0.1485510316112967,463
+Samut Prakan,humidity,0,-0.2711821209251759,463
+Samut Sakhon,humidity,0,-0.2336952521724875,463
+Samut Songkhram,humidity,0,-0.24726552729058057,463
+Saraburi,humidity,0,-0.35007497708801183,463
+Satun,humidity,0,-0.07184853940723826,463
+Si Sa Ket,humidity,0,-0.31776720708194656,463
+Sing Buri,humidity,0,-0.21332701803797888,463
+Songkhla,humidity,0,0.061536698201627056,463
+Sukhothai,humidity,0,-0.2619020861823336,463
+Suphan Buri,humidity,0,-0.16308213794131965,463
+Surat Thani,humidity,0,-0.03532584605206141,463
+Surin,humidity,0,-0.296698474165572,463
+Tak,humidity,0,-0.0003006880006233806,463
+Trang,humidity,0,-0.03176883460894072,463
+Trat,humidity,0,-0.14119588992487556,463
+Ubon Ratchathani,humidity,0,-0.3655796519708785,463
+Udon Thani,humidity,0,-0.23516567810901032,463
+Uthai Thani,humidity,0,-0.26484221262769936,463
+Uttaradit,humidity,0,-0.26969298572314654,463
+Yala,humidity,0,-0.017636229740729883,463
+Yasothon,humidity,0,-0.2458194050212805,463
+Amnat Charoen,humidity,1,-0.2629159965012591,456
+Ang Thong,humidity,1,-0.1557022315470885,456
+Bangkok,humidity,1,-0.1752608671991374,456
+Bueng Kan,humidity,1,-0.304383321758359,456
+Buri Ram,humidity,1,-0.37108010497761107,456
+Chachoengsao,humidity,1,-0.19134685420391123,456
+Chai Nat,humidity,1,-0.2810442937355525,456
+Chaiyaphum,humidity,1,-0.32789021274523594,456
+Chanthaburi,humidity,1,-0.20585502017522905,456
+Chiang Mai,humidity,1,-0.14678917079316198,456
+Chiang Rai,humidity,1,-0.2258710951019824,456
+Chon Buri,humidity,1,-0.2754015448717384,456
+Chumphon,humidity,1,-0.08377271297026012,456
+Kalasin,humidity,1,-0.3313725518733952,456
+Kamphaeng Phet,humidity,1,-0.16863318553911874,456
+Kanchanaburi,humidity,1,-0.1810615211362869,456
+Khon Kaen,humidity,1,-0.31770401355941374,456
+Krabi,humidity,1,0.021839759689556395,456
+Lampang,humidity,1,-0.24095931838927703,456
+Lamphun,humidity,1,-0.09505497704417876,456
+Loei,humidity,1,-0.38496151059455097,456
+Lop Buri,humidity,1,-0.2999725337547797,456
+Mae Hong Son,humidity,1,0.06679682714533404,456
+Maha Sarakham,humidity,1,-0.2617058235519684,456
+Mukdahan,humidity,1,-0.3453944887309568,456
+Nakhon Nayok,humidity,1,-0.20407670460660052,456
+Nakhon Pathom,humidity,1,-0.21131839095203067,456
+Nakhon Phanom,humidity,1,-0.18695906322977715,456
+Nakhon Ratchasima,humidity,1,-0.37283374232585337,456
+Nakhon Sawan,humidity,1,-0.2259654285920218,456
+Nakhon Si Thammarat,humidity,1,-0.0612754744967114,456
+Nan,humidity,1,-0.11534905006377481,456
+Narathiwat,humidity,1,0.016273748012963815,456
+Nong Bua Lam Phu,humidity,1,-0.2868775966224892,456
+Nong Khai,humidity,1,-0.19279877327193323,456
+Nonthaburi,humidity,1,-0.20555812028412104,456
+Pathum Thani,humidity,1,-0.17479401771479922,456
+Pattani,humidity,1,0.07502934637992524,456
+Phangnga,humidity,1,0.0032296288037228543,456
+Phatthalung,humidity,1,0.040291776568971545,456
+Phayao,humidity,1,-0.24446297358058489,456
+Phetchabun,humidity,1,-0.30045757955069974,456
+Phetchaburi,humidity,1,-0.14454802248893647,456
+Phichit,humidity,1,-0.05455325971211831,456
+Phitsanulok,humidity,1,-0.054537603936756704,456
+Phra Nakhon Si Ayutthaya,humidity,1,-0.20303946274695872,456
+Phrae,humidity,1,-0.2112392211559886,456
+Phuket,humidity,1,0.043965685994258805,456
+Prachin Buri,humidity,1,-0.20394570048019603,456
+Prachuap Khiri Khan,humidity,1,-0.02567034648165275,456
+Ranong,humidity,1,0.14499805812182373,456
+Ratchaburi,humidity,1,-0.1742291105086329,456
+Rayong,humidity,1,-0.30171562664811846,456
+Roi Et,humidity,1,-0.3090356505073695,456
+Sa Kaeo,humidity,1,-0.1658252882549135,456
+Sakon Nakhon,humidity,1,-0.12776517482915434,456
+Samut Prakan,humidity,1,-0.25062728357672504,456
+Samut Sakhon,humidity,1,-0.20315766130432045,456
+Samut Songkhram,humidity,1,-0.21774015244087502,456
+Saraburi,humidity,1,-0.29828147098192714,456
+Satun,humidity,1,-0.01342208152603865,456
+Si Sa Ket,humidity,1,-0.2940230842023398,456
+Sing Buri,humidity,1,-0.21938353479872288,456
+Songkhla,humidity,1,0.05400106055409522,456
+Sukhothai,humidity,1,-0.22305357458943295,456
+Suphan Buri,humidity,1,-0.1212722802591574,456
+Surat Thani,humidity,1,-0.05342019927358866,456
+Surin,humidity,1,-0.2864983201512341,456
+Tak,humidity,1,0.0393205505554162,456
+Trang,humidity,1,-0.038987583225195674,456
+Trat,humidity,1,-0.14765226337330195,456
+Ubon Ratchathani,humidity,1,-0.34959824236571907,456
+Udon Thani,humidity,1,-0.22705977141539527,456
+Uthai Thani,humidity,1,-0.24935303439932946,456
+Uttaradit,humidity,1,-0.24273283305415133,456
+Yala,humidity,1,-0.026471089255419147,456
+Yasothon,humidity,1,-0.2531860110041289,456
+Amnat Charoen,humidity,2,-0.2695763166341916,449
+Ang Thong,humidity,2,-0.1337337835643175,449
+Bangkok,humidity,2,-0.1383027097253155,449
+Bueng Kan,humidity,2,-0.29789223032172435,449
+Buri Ram,humidity,2,-0.34109223021056617,449
+Chachoengsao,humidity,2,-0.18361144768197196,449
+Chai Nat,humidity,2,-0.2725160103186183,449
+Chaiyaphum,humidity,2,-0.30615282913885605,449
+Chanthaburi,humidity,2,-0.21117723691958806,449
+Chiang Mai,humidity,2,-0.1301182565130932,449
+Chiang Rai,humidity,2,-0.22751468069557035,449
+Chon Buri,humidity,2,-0.2531549691495311,449
+Chumphon,humidity,2,-0.08256948022216815,449
+Kalasin,humidity,2,-0.2875865593722186,449
+Kamphaeng Phet,humidity,2,-0.14022802336610699,449
+Kanchanaburi,humidity,2,-0.1586837698101487,449
+Khon Kaen,humidity,2,-0.27994103296381595,449
+Krabi,humidity,2,0.05247581124149702,449
+Lampang,humidity,2,-0.2290699471061196,449
+Lamphun,humidity,2,-0.08873974848620908,449
+Loei,humidity,2,-0.39140626807306333,449
+Lop Buri,humidity,2,-0.2825474829144717,449
+Mae Hong Son,humidity,2,0.08491318933959079,449
+Maha Sarakham,humidity,2,-0.25649364960865173,449
+Mukdahan,humidity,2,-0.35336612005678103,449
+Nakhon Nayok,humidity,2,-0.185009362683789,449
+Nakhon Pathom,humidity,2,-0.16264749460756042,449
+Nakhon Phanom,humidity,2,-0.2006750094228683,449
+Nakhon Ratchasima,humidity,2,-0.3517554883868914,449
+Nakhon Sawan,humidity,2,-0.20090619371793142,449
+Nakhon Si Thammarat,humidity,2,-0.04546585003711952,449
+Nan,humidity,2,-0.1324785514643444,449
+Narathiwat,humidity,2,0.014094218242537536,449
+Nong Bua Lam Phu,humidity,2,-0.24528251735819168,449
+Nong Khai,humidity,2,-0.17062189503141456,449
+Nonthaburi,humidity,2,-0.16182941210256388,449
+Pathum Thani,humidity,2,-0.16838439500270377,449
+Pattani,humidity,2,0.07887211502097483,449
+Phangnga,humidity,2,0.0009080367081744157,449
+Phatthalung,humidity,2,0.026015532807020725,449
+Phayao,humidity,2,-0.2686340199107986,449
+Phetchabun,humidity,2,-0.31188453829661783,449
+Phetchaburi,humidity,2,-0.14478404870559083,449
+Phichit,humidity,2,-0.012934901435185657,449
+Phitsanulok,humidity,2,-0.042691034398234004,449
+Phra Nakhon Si Ayutthaya,humidity,2,-0.18623367084380127,449
+Phrae,humidity,2,-0.20203550665679748,449
+Phuket,humidity,2,0.042125446561383874,449
+Prachin Buri,humidity,2,-0.19430778981284483,449
+Prachuap Khiri Khan,humidity,2,0.013801636825328593,449
+Ranong,humidity,2,0.16458988562541518,449
+Ratchaburi,humidity,2,-0.1384450279206779,449
+Rayong,humidity,2,-0.2659405910601799,449
+Roi Et,humidity,2,-0.28762049679589086,449
+Sa Kaeo,humidity,2,-0.15316109361462046,449
+Sakon Nakhon,humidity,2,-0.13687214262949413,449
+Samut Prakan,humidity,2,-0.2245048520521794,449
+Samut Sakhon,humidity,2,-0.1776406976974281,449
+Samut Songkhram,humidity,2,-0.22504905450541773,449
+Saraburi,humidity,2,-0.27718015120984896,449
+Satun,humidity,2,-0.042172440374980094,449
+Si Sa Ket,humidity,2,-0.2753489989443805,449
+Sing Buri,humidity,2,-0.19560464730099064,449
+Songkhla,humidity,2,0.0472942517764344,449
+Sukhothai,humidity,2,-0.20286872729203095,449
+Suphan Buri,humidity,2,-0.1085613604677962,449
+Surat Thani,humidity,2,-0.03291125639513528,449
+Surin,humidity,2,-0.25888814624059253,449
+Tak,humidity,2,0.06186240792576124,449
+Trang,humidity,2,-0.032335685176000876,449
+Trat,humidity,2,-0.10914534474334187,449
+Ubon Ratchathani,humidity,2,-0.34062175204157386,449
+Udon Thani,humidity,2,-0.1802261754988494,449
+Uthai Thani,humidity,2,-0.21055584406292027,449
+Uttaradit,humidity,2,-0.22847571684506712,449
+Yala,humidity,2,0.011853331134443154,449
+Yasothon,humidity,2,-0.2602069959843646,449
+Amnat Charoen,humidity,3,-0.23814500477833467,442
+Ang Thong,humidity,3,-0.1302843803424112,442
+Bangkok,humidity,3,-0.10499848489491298,442
+Bueng Kan,humidity,3,-0.30423971653255083,442
+Buri Ram,humidity,3,-0.31302509571240117,442
+Chachoengsao,humidity,3,-0.17311662602936576,442
+Chai Nat,humidity,3,-0.2659201070401716,442
+Chaiyaphum,humidity,3,-0.30031022008668595,442
+Chanthaburi,humidity,3,-0.21572957618629296,442
+Chiang Mai,humidity,3,-0.1293967883870614,442
+Chiang Rai,humidity,3,-0.23025090442536636,442
+Chon Buri,humidity,3,-0.25105198360128866,442
+Chumphon,humidity,3,-0.06159228087697768,442
+Kalasin,humidity,3,-0.2662918774662214,442
+Kamphaeng Phet,humidity,3,-0.11301062335394636,442
+Kanchanaburi,humidity,3,-0.13809361828266942,442
+Khon Kaen,humidity,3,-0.25561995246370084,442
+Krabi,humidity,3,0.06759370540301993,442
+Lampang,humidity,3,-0.22239684446012553,442
+Lamphun,humidity,3,-0.0954042431063077,442
+Loei,humidity,3,-0.4183731843311819,442
+Lop Buri,humidity,3,-0.28196409246738996,442
+Mae Hong Son,humidity,3,0.07461552417196349,442
+Maha Sarakham,humidity,3,-0.2514386295828601,442
+Mukdahan,humidity,3,-0.32630566591491317,442
+Nakhon Nayok,humidity,3,-0.18836159957824902,442
+Nakhon Pathom,humidity,3,-0.12678668017950998,442
+Nakhon Phanom,humidity,3,-0.18734281038005046,442
+Nakhon Ratchasima,humidity,3,-0.3368910682870126,442
+Nakhon Sawan,humidity,3,-0.17952269843674262,442
+Nakhon Si Thammarat,humidity,3,-0.041461349255798856,442
+Nan,humidity,3,-0.1570803543150097,442
+Narathiwat,humidity,3,0.014212735916574367,442
+Nong Bua Lam Phu,humidity,3,-0.24982852872958494,442
+Nong Khai,humidity,3,-0.17231164076465982,442
+Nonthaburi,humidity,3,-0.1332506748055022,442
+Pathum Thani,humidity,3,-0.16047873019375905,442
+Pattani,humidity,3,0.08219334183937381,442
+Phangnga,humidity,3,-0.0022157160962276963,442
+Phatthalung,humidity,3,0.00039613020878485433,442
+Phayao,humidity,3,-0.2441686804227121,442
+Phetchabun,humidity,3,-0.30848009992415065,442
+Phetchaburi,humidity,3,-0.13259383046824677,442
+Phichit,humidity,3,0.0176216418659753,442
+Phitsanulok,humidity,3,-0.041278537505592204,442
+Phra Nakhon Si Ayutthaya,humidity,3,-0.16802460439540892,442
+Phrae,humidity,3,-0.17655715031131233,442
+Phuket,humidity,3,0.06898147707438383,442
+Prachin Buri,humidity,3,-0.17141343773777978,442
+Prachuap Khiri Khan,humidity,3,-0.007548566052471783,442
+Ranong,humidity,3,0.2019707651037203,442
+Ratchaburi,humidity,3,-0.10149780007498056,442
+Rayong,humidity,3,-0.25038159908455837,442
+Roi Et,humidity,3,-0.2611392640298474,442
+Sa Kaeo,humidity,3,-0.1408434350924864,442
+Sakon Nakhon,humidity,3,-0.07135541884200311,442
+Samut Prakan,humidity,3,-0.1871565782069035,442
+Samut Sakhon,humidity,3,-0.15602862406294124,442
+Samut Songkhram,humidity,3,-0.20276209254293123,442
+Saraburi,humidity,3,-0.23656367419853744,442
+Satun,humidity,3,-0.060619212149289524,442
+Si Sa Ket,humidity,3,-0.24242516045922327,442
+Sing Buri,humidity,3,-0.1910594634106413,442
+Songkhla,humidity,3,0.039482297520501516,442
+Sukhothai,humidity,3,-0.17697114569862787,442
+Suphan Buri,humidity,3,-0.08558325817448065,442
+Surat Thani,humidity,3,-0.0508299558149143,442
+Surin,humidity,3,-0.2510562916278265,442
+Tak,humidity,3,0.07753898842186605,442
+Trang,humidity,3,-0.06888125194599552,442
+Trat,humidity,3,-0.11953537420054225,442
+Ubon Ratchathani,humidity,3,-0.3254674330228705,442
+Udon Thani,humidity,3,-0.15871884597913552,442
+Uthai Thani,humidity,3,-0.2073807129833537,442
+Uttaradit,humidity,3,-0.20802572146484818,442
+Yala,humidity,3,-0.04148930500587051,442
+Yasothon,humidity,3,-0.22476539037782847,442
+Amnat Charoen,humidity,4,-0.23298785743451594,435
+Ang Thong,humidity,4,-0.12295245170465317,435
+Bangkok,humidity,4,-0.08152279290955292,435
+Bueng Kan,humidity,4,-0.32974115436212154,435
+Buri Ram,humidity,4,-0.30860952708373063,435
+Chachoengsao,humidity,4,-0.166123388749458,435
+Chai Nat,humidity,4,-0.28946557676391843,435
+Chaiyaphum,humidity,4,-0.2961841731929727,435
+Chanthaburi,humidity,4,-0.21104146993146178,435
+Chiang Mai,humidity,4,-0.10167821905212217,435
+Chiang Rai,humidity,4,-0.23062025985781268,435
+Chon Buri,humidity,4,-0.21415028691229263,435
+Chumphon,humidity,4,-0.05670995599996085,435
+Kalasin,humidity,4,-0.28927138208497494,435
+Kamphaeng Phet,humidity,4,-0.12176137675090469,435
+Kanchanaburi,humidity,4,-0.15166383677616324,435
+Khon Kaen,humidity,4,-0.2558744572340588,435
+Krabi,humidity,4,0.0492325879671811,435
+Lampang,humidity,4,-0.193629994560763,435
+Lamphun,humidity,4,-0.10013412753801856,435
+Loei,humidity,4,-0.40493613988928984,435
+Lop Buri,humidity,4,-0.26492109501553424,435
+Mae Hong Son,humidity,4,0.09571340626012044,435
+Maha Sarakham,humidity,4,-0.25528024267545313,435
+Mukdahan,humidity,4,-0.33358389264161614,435
+Nakhon Nayok,humidity,4,-0.17603660025641113,435
+Nakhon Pathom,humidity,4,-0.09445226363544558,435
+Nakhon Phanom,humidity,4,-0.21782200952333583,435
+Nakhon Ratchasima,humidity,4,-0.3197402968494191,435
+Nakhon Sawan,humidity,4,-0.1532116034862975,435
+Nakhon Si Thammarat,humidity,4,-0.04699790213970088,435
+Nan,humidity,4,-0.11936295254952324,435
+Narathiwat,humidity,4,0.06858225089055198,435
+Nong Bua Lam Phu,humidity,4,-0.23336545998450348,435
+Nong Khai,humidity,4,-0.1899060482115332,435
+Nonthaburi,humidity,4,-0.11906889252244302,435
+Pathum Thani,humidity,4,-0.14580656034104594,435
+Pattani,humidity,4,0.06916737558156548,435
+Phangnga,humidity,4,-0.01152817703411408,435
+Phatthalung,humidity,4,0.006444655615572999,435
+Phayao,humidity,4,-0.25352778685825156,435
+Phetchabun,humidity,4,-0.3260085655898293,435
+Phetchaburi,humidity,4,-0.1163556608097997,435
+Phichit,humidity,4,0.017754261517344733,435
+Phitsanulok,humidity,4,-0.028251356474842334,435
+Phra Nakhon Si Ayutthaya,humidity,4,-0.1636595992765262,435
+Phrae,humidity,4,-0.17087721497710678,435
+Phuket,humidity,4,0.04375827153705619,435
+Prachin Buri,humidity,4,-0.18589571286471876,435
+Prachuap Khiri Khan,humidity,4,0.005479002115281894,435
+Ranong,humidity,4,0.20202299516433367,435
+Ratchaburi,humidity,4,-0.08052758782977115,435
+Rayong,humidity,4,-0.24675787451172193,435
+Roi Et,humidity,4,-0.27129149926181334,435
+Sa Kaeo,humidity,4,-0.13203634391825686,435
+Sakon Nakhon,humidity,4,-0.1210795787685881,435
+Samut Prakan,humidity,4,-0.15265075364064043,435
+Samut Sakhon,humidity,4,-0.14086581515725097,435
+Samut Songkhram,humidity,4,-0.18490857158806281,435
+Saraburi,humidity,4,-0.22328333429678437,435
+Satun,humidity,4,-0.014903734150595578,435
+Si Sa Ket,humidity,4,-0.2200723324471612,435
+Sing Buri,humidity,4,-0.21105884720640936,435
+Songkhla,humidity,4,0.0483362174660355,435
+Sukhothai,humidity,4,-0.15407387742484382,435
+Suphan Buri,humidity,4,-0.06812674255265008,435
+Surat Thani,humidity,4,-0.06880462468500186,435
+Surin,humidity,4,-0.24433549452557227,435
+Tak,humidity,4,0.067986858413632,435
+Trang,humidity,4,-0.05987635305813178,435
+Trat,humidity,4,-0.11770341380518747,435
+Ubon Ratchathani,humidity,4,-0.31636578869488013,435
+Udon Thani,humidity,4,-0.13359140964214838,435
+Uthai Thani,humidity,4,-0.21564006589991522,435
+Uttaradit,humidity,4,-0.19953135555862858,435
+Yala,humidity,4,-0.05471205156890845,435
+Yasothon,humidity,4,-0.2813328751775369,435
+Amnat Charoen,humidity,5,-0.24476983257884505,428
+Ang Thong,humidity,5,-0.11430960213801994,428
+Bangkok,humidity,5,-0.0733146124597021,428
+Bueng Kan,humidity,5,-0.321902353805031,428
+Buri Ram,humidity,5,-0.31915062305273384,428
+Chachoengsao,humidity,5,-0.1650164976091007,428
+Chai Nat,humidity,5,-0.2630942431339407,428
+Chaiyaphum,humidity,5,-0.2968777879083859,428
+Chanthaburi,humidity,5,-0.22754233845981656,428
+Chiang Mai,humidity,5,-0.12572390554611268,428
+Chiang Rai,humidity,5,-0.21938501804156832,428
+Chon Buri,humidity,5,-0.20771981992726993,428
+Chumphon,humidity,5,-0.030352294853969716,428
+Kalasin,humidity,5,-0.24948578672967697,428
+Kamphaeng Phet,humidity,5,-0.10707367822682096,428
+Kanchanaburi,humidity,5,-0.16325739011825469,428
+Khon Kaen,humidity,5,-0.2615875809765908,428
+Krabi,humidity,5,0.08318050302468802,428
+Lampang,humidity,5,-0.17939779216705679,428
+Lamphun,humidity,5,-0.07751795842836906,428
+Loei,humidity,5,-0.4172155153611761,428
+Lop Buri,humidity,5,-0.24134658913914167,428
+Mae Hong Son,humidity,5,0.0981010175899699,428
+Maha Sarakham,humidity,5,-0.2619626565277956,428
+Mukdahan,humidity,5,-0.349133629756739,428
+Nakhon Nayok,humidity,5,-0.17037105432388436,428
+Nakhon Pathom,humidity,5,-0.08496773966678875,428
+Nakhon Phanom,humidity,5,-0.24390875545670526,428
+Nakhon Ratchasima,humidity,5,-0.312962202497977,428
+Nakhon Sawan,humidity,5,-0.14391033693672212,428
+Nakhon Si Thammarat,humidity,5,-0.03100591763070697,428
+Nan,humidity,5,-0.13793575550336742,428
+Narathiwat,humidity,5,0.07180723916861743,428
+Nong Bua Lam Phu,humidity,5,-0.237127913776566,428
+Nong Khai,humidity,5,-0.2114971006322166,428
+Nonthaburi,humidity,5,-0.10659090869957101,428
+Pathum Thani,humidity,5,-0.13316546073284166,428
+Pattani,humidity,5,0.07728821435258373,428
+Phangnga,humidity,5,0.0015090630451093196,428
+Phatthalung,humidity,5,-0.014124462947651817,428
+Phayao,humidity,5,-0.25670991864181447,428
+Phetchabun,humidity,5,-0.3283996359544545,428
+Phetchaburi,humidity,5,-0.10888323063803183,428
+Phichit,humidity,5,0.013372874524803019,428
+Phitsanulok,humidity,5,-0.024855871294932726,428
+Phra Nakhon Si Ayutthaya,humidity,5,-0.15996662138994142,428
+Phrae,humidity,5,-0.1525464989852331,428
+Phuket,humidity,5,0.0327912661824591,428
+Prachin Buri,humidity,5,-0.14737082646128957,428
+Prachuap Khiri Khan,humidity,5,0.012532359056016722,428
+Ranong,humidity,5,0.13655880384212432,428
+Ratchaburi,humidity,5,-0.08361877450031109,428
+Rayong,humidity,5,-0.23889272359679267,428
+Roi Et,humidity,5,-0.26679376495938106,428
+Sa Kaeo,humidity,5,-0.13330573461849163,428
+Sakon Nakhon,humidity,5,-0.14201160292447235,428
+Samut Prakan,humidity,5,-0.139906209923063,428
+Samut Sakhon,humidity,5,-0.12569837393679853,428
+Samut Songkhram,humidity,5,-0.154913592071931,428
+Saraburi,humidity,5,-0.2304380982847089,428
+Satun,humidity,5,0.019685249673589974,428
+Si Sa Ket,humidity,5,-0.2287836351171289,428
+Sing Buri,humidity,5,-0.1985832221904366,428
+Songkhla,humidity,5,0.022212504823198868,428
+Sukhothai,humidity,5,-0.1666624002065457,428
+Suphan Buri,humidity,5,-0.04427976223866238,428
+Surat Thani,humidity,5,-0.08595433565193969,428
+Surin,humidity,5,-0.26100145683187126,428
+Tak,humidity,5,0.1286297633969281,428
+Trang,humidity,5,-0.0689075061112677,428
+Trat,humidity,5,-0.09687783167490067,428
+Ubon Ratchathani,humidity,5,-0.30958408834921786,428
+Udon Thani,humidity,5,-0.15138014681785092,428
+Uthai Thani,humidity,5,-0.20568633615412601,428
+Uttaradit,humidity,5,-0.2116306901217944,428
+Yala,humidity,5,-0.04754272331002143,428
+Yasothon,humidity,5,-0.2560358974877296,428
+Amnat Charoen,humidity,6,-0.28057902016096076,421
+Ang Thong,humidity,6,-0.09705761844789319,421
+Bangkok,humidity,6,-0.06844570026229582,421
+Bueng Kan,humidity,6,-0.36589150929213726,421
+Buri Ram,humidity,6,-0.34618699656069846,421
+Chachoengsao,humidity,6,-0.12879232628983736,421
+Chai Nat,humidity,6,-0.2751456571824858,421
+Chaiyaphum,humidity,6,-0.3002730107717693,421
+Chanthaburi,humidity,6,-0.21658469182564216,421
+Chiang Mai,humidity,6,-0.13194075314524836,421
+Chiang Rai,humidity,6,-0.23050815648161804,421
+Chon Buri,humidity,6,-0.1826009976649481,421
+Chumphon,humidity,6,-0.05308258962898147,421
+Kalasin,humidity,6,-0.270537399439849,421
+Kamphaeng Phet,humidity,6,-0.1078130333414232,421
+Kanchanaburi,humidity,6,-0.1921123759134927,421
+Khon Kaen,humidity,6,-0.26618214566789195,421
+Krabi,humidity,6,0.09681193544225326,421
+Lampang,humidity,6,-0.188716779932418,421
+Lamphun,humidity,6,-0.11451478845742499,421
+Loei,humidity,6,-0.43959217570193365,421
+Lop Buri,humidity,6,-0.2388585268688113,421
+Mae Hong Son,humidity,6,0.11298777123843144,421
+Maha Sarakham,humidity,6,-0.28754843870414765,421
+Mukdahan,humidity,6,-0.4030002619470732,421
+Nakhon Nayok,humidity,6,-0.16572364043895005,421
+Nakhon Pathom,humidity,6,-0.07062882128619927,421
+Nakhon Phanom,humidity,6,-0.2616186544537373,421
+Nakhon Ratchasima,humidity,6,-0.30862987020296967,421
+Nakhon Sawan,humidity,6,-0.13008072552541428,421
+Nakhon Si Thammarat,humidity,6,-0.043800828861224446,421
+Nan,humidity,6,-0.14413884507160915,421
+Narathiwat,humidity,6,0.07066894847430583,421
+Nong Bua Lam Phu,humidity,6,-0.2752799357698291,421
+Nong Khai,humidity,6,-0.22379560541136753,421
+Nonthaburi,humidity,6,-0.09164489646028466,421
+Pathum Thani,humidity,6,-0.11237527830237182,421
+Pattani,humidity,6,0.10151051712413686,421
+Phangnga,humidity,6,-0.02630324875870952,421
+Phatthalung,humidity,6,-0.03992929748096776,421
+Phayao,humidity,6,-0.25564360258166935,421
+Phetchabun,humidity,6,-0.36808331333493094,421
+Phetchaburi,humidity,6,-0.09595468184187166,421
+Phichit,humidity,6,0.0033053147613554476,421
+Phitsanulok,humidity,6,-0.03516742205373216,421
+Phra Nakhon Si Ayutthaya,humidity,6,-0.15337071706199984,421
+Phrae,humidity,6,-0.15339939963376972,421
+Phuket,humidity,6,0.028343082657211367,421
+Prachin Buri,humidity,6,-0.1769051712565821,421
+Prachuap Khiri Khan,humidity,6,0.050879925354238256,421
+Ranong,humidity,6,0.1901937466240783,421
+Ratchaburi,humidity,6,-0.07991523550800467,421
+Rayong,humidity,6,-0.2398805532769512,421
+Roi Et,humidity,6,-0.292672569690532,421
+Sa Kaeo,humidity,6,-0.12183652398794564,421
+Sakon Nakhon,humidity,6,-0.19008463561177713,421
+Samut Prakan,humidity,6,-0.1267223314898113,421
+Samut Sakhon,humidity,6,-0.10550172874463687,421
+Samut Songkhram,humidity,6,-0.15771372496250471,421
+Saraburi,humidity,6,-0.24589358388746654,421
+Satun,humidity,6,-0.045663815868281415,421
+Si Sa Ket,humidity,6,-0.22531500425366305,421
+Sing Buri,humidity,6,-0.2050244084256605,421
+Songkhla,humidity,6,0.018449640328263784,421
+Sukhothai,humidity,6,-0.15267124012187067,421
+Suphan Buri,humidity,6,-0.04219167714871716,421
+Surat Thani,humidity,6,-0.10176176558828016,421
+Surin,humidity,6,-0.2669242826637213,421
+Tak,humidity,6,0.16087756369147063,421
+Trang,humidity,6,-0.05454290263971224,421
+Trat,humidity,6,-0.07629432876053324,421
+Ubon Ratchathani,humidity,6,-0.3150994585223627,421
+Udon Thani,humidity,6,-0.16532277648378277,421
+Uthai Thani,humidity,6,-0.21058054584873107,421
+Uttaradit,humidity,6,-0.2222854510018419,421
+Yala,humidity,6,-0.049671555111948984,421
+Yasothon,humidity,6,-0.31155027082268383,421
+Amnat Charoen,humidity,7,-0.29286288904403535,414
+Ang Thong,humidity,7,-0.10834213686489713,414
+Bangkok,humidity,7,-0.05358594077330482,414
+Bueng Kan,humidity,7,-0.3969924563026717,414
+Buri Ram,humidity,7,-0.36828703086182274,414
+Chachoengsao,humidity,7,-0.12326887162675479,414
+Chai Nat,humidity,7,-0.2720536658132675,414
+Chaiyaphum,humidity,7,-0.2869121304057965,414
+Chanthaburi,humidity,7,-0.21336648218163742,414
+Chiang Mai,humidity,7,-0.15236827517960158,414
+Chiang Rai,humidity,7,-0.25807711521791504,414
+Chon Buri,humidity,7,-0.16561634116701968,414
+Chumphon,humidity,7,-0.06601575604782813,414
+Kalasin,humidity,7,-0.27825779975525416,414
+Kamphaeng Phet,humidity,7,-0.0925106436951779,414
+Kanchanaburi,humidity,7,-0.19260280027168877,414
+Khon Kaen,humidity,7,-0.27620253008286283,414
+Krabi,humidity,7,0.06012834072937857,414
+Lampang,humidity,7,-0.2201830820682795,414
+Lamphun,humidity,7,-0.13709108970921302,414
+Loei,humidity,7,-0.47219224418628686,414
+Lop Buri,humidity,7,-0.24543923780330756,414
+Mae Hong Son,humidity,7,0.10554256303930834,414
+Maha Sarakham,humidity,7,-0.2805550127424312,414
+Mukdahan,humidity,7,-0.4053798162596195,414
+Nakhon Nayok,humidity,7,-0.14167515283379525,414
+Nakhon Pathom,humidity,7,-0.034662707453150136,414
+Nakhon Phanom,humidity,7,-0.24545057968125597,414
+Nakhon Ratchasima,humidity,7,-0.315526174600497,414
+Nakhon Sawan,humidity,7,-0.12278198996909802,414
+Nakhon Si Thammarat,humidity,7,-0.015206250837648944,414
+Nan,humidity,7,-0.13960431750680818,414
+Narathiwat,humidity,7,0.07740532209100194,414
+Nong Bua Lam Phu,humidity,7,-0.27865189841100113,414
+Nong Khai,humidity,7,-0.23431549155741116,414
+Nonthaburi,humidity,7,-0.07527337058716985,414
+Pathum Thani,humidity,7,-0.10906302659587004,414
+Pattani,humidity,7,0.07536301123284996,414
+Phangnga,humidity,7,-0.04584361255020361,414
+Phatthalung,humidity,7,-0.055351369908344265,414
+Phayao,humidity,7,-0.27534764546751106,414
+Phetchabun,humidity,7,-0.3758173347346451,414
+Phetchaburi,humidity,7,-0.07276090667590494,414
+Phichit,humidity,7,0.006416150783898835,414
+Phitsanulok,humidity,7,-0.029935344279966268,414
+Phra Nakhon Si Ayutthaya,humidity,7,-0.15509731421682746,414
+Phrae,humidity,7,-0.17235066136375188,414
+Phuket,humidity,7,0.07484867559010729,414
+Prachin Buri,humidity,7,-0.18593053779675084,414
+Prachuap Khiri Khan,humidity,7,0.04440848302429509,414
+Ranong,humidity,7,0.15094831735290762,414
+Ratchaburi,humidity,7,-0.07181479140331377,414
+Rayong,humidity,7,-0.2585805167646276,414
+Roi Et,humidity,7,-0.3185849313387777,414
+Sa Kaeo,humidity,7,-0.09887863301905586,414
+Sakon Nakhon,humidity,7,-0.19961951337030506,414
+Samut Prakan,humidity,7,-0.1309306285041207,414
+Samut Sakhon,humidity,7,-0.08513323093120609,414
+Samut Songkhram,humidity,7,-0.15618953413592893,414
+Saraburi,humidity,7,-0.261884794211189,414
+Satun,humidity,7,-0.059943876287912985,414
+Si Sa Ket,humidity,7,-0.22412310575072164,414
+Sing Buri,humidity,7,-0.20286480966357567,414
+Songkhla,humidity,7,0.0005431136061246777,414
+Sukhothai,humidity,7,-0.2041283430093161,414
+Suphan Buri,humidity,7,0.0018283896151731563,414
+Surat Thani,humidity,7,-0.08025251291694206,414
+Surin,humidity,7,-0.28277845703388194,414
+Tak,humidity,7,0.17889712339197827,414
+Trang,humidity,7,-0.08844728383338041,414
+Trat,humidity,7,-0.045064839575103516,414
+Ubon Ratchathani,humidity,7,-0.2974372698711469,414
+Udon Thani,humidity,7,-0.173123091739246,414
+Uthai Thani,humidity,7,-0.1900975159898531,414
+Uttaradit,humidity,7,-0.23037811861721308,414
+Yala,humidity,7,-0.032267968674429465,414
+Yasothon,humidity,7,-0.31058779350713106,414
+Amnat Charoen,humidity,8,-0.32461134788238,407
+Ang Thong,humidity,8,-0.10011549940053427,407
+Bangkok,humidity,8,-0.03787742327296079,407
+Bueng Kan,humidity,8,-0.43160360096854716,407
+Buri Ram,humidity,8,-0.36789938773349873,407
+Chachoengsao,humidity,8,-0.1193332732313364,407
+Chai Nat,humidity,8,-0.2762167711927888,407
+Chaiyaphum,humidity,8,-0.3075951033796538,407
+Chanthaburi,humidity,8,-0.20641306383610777,407
+Chiang Mai,humidity,8,-0.1792102500650674,407
+Chiang Rai,humidity,8,-0.26852137998880826,407
+Chon Buri,humidity,8,-0.14412649967776772,407
+Chumphon,humidity,8,-0.09869288383563617,407
+Kalasin,humidity,8,-0.3143164204650378,407
+Kamphaeng Phet,humidity,8,-0.07048674523891377,407
+Kanchanaburi,humidity,8,-0.19616148219105492,407
+Khon Kaen,humidity,8,-0.27509052233026976,407
+Krabi,humidity,8,0.03191086654602688,407
+Lampang,humidity,8,-0.2578946396492596,407
+Lamphun,humidity,8,-0.1341042688907152,407
+Loei,humidity,8,-0.47550169751095256,407
+Lop Buri,humidity,8,-0.27700609397275266,407
+Mae Hong Son,humidity,8,0.11863609812473597,407
+Maha Sarakham,humidity,8,-0.2904343697443796,407
+Mukdahan,humidity,8,-0.4324524230332462,407
+Nakhon Nayok,humidity,8,-0.13021133027302526,407
+Nakhon Pathom,humidity,8,-0.029739538415828756,407
+Nakhon Phanom,humidity,8,-0.2910082978235453,407
+Nakhon Ratchasima,humidity,8,-0.3207602112267427,407
+Nakhon Sawan,humidity,8,-0.12441851099835362,407
+Nakhon Si Thammarat,humidity,8,-0.05188361882073849,407
+Nan,humidity,8,-0.1606250065639736,407
+Narathiwat,humidity,8,0.06801949547254896,407
+Nong Bua Lam Phu,humidity,8,-0.3404027620510531,407
+Nong Khai,humidity,8,-0.22434162489024015,407
+Nonthaburi,humidity,8,-0.05337893490429143,407
+Pathum Thani,humidity,8,-0.08915107519013234,407
+Pattani,humidity,8,0.07614875653831837,407
+Phangnga,humidity,8,-0.07637767816447631,407
+Phatthalung,humidity,8,-0.06358814960136772,407
+Phayao,humidity,8,-0.2717450637610859,407
+Phetchabun,humidity,8,-0.37218081999343067,407
+Phetchaburi,humidity,8,-0.06394712282712291,407
+Phichit,humidity,8,-0.019508562779680848,407
+Phitsanulok,humidity,8,-0.027892425685306213,407
+Phra Nakhon Si Ayutthaya,humidity,8,-0.13737920065259362,407
+Phrae,humidity,8,-0.1744480818112521,407
+Phuket,humidity,8,0.07645030576608242,407
+Prachin Buri,humidity,8,-0.182733538982576,407
+Prachuap Khiri Khan,humidity,8,0.043719836740331544,407
+Ranong,humidity,8,0.12681432359564118,407
+Ratchaburi,humidity,8,-0.06476268250250274,407
+Rayong,humidity,8,-0.221176686900954,407
+Roi Et,humidity,8,-0.3330454459634045,407
+Sa Kaeo,humidity,8,-0.10160671024049674,407
+Sakon Nakhon,humidity,8,-0.25862582691936986,407
+Samut Prakan,humidity,8,-0.09074765210667847,407
+Samut Sakhon,humidity,8,-0.060338794650715316,407
+Samut Songkhram,humidity,8,-0.1427363931366534,407
+Saraburi,humidity,8,-0.2895444618749186,407
+Satun,humidity,8,0.008460006489733017,407
+Si Sa Ket,humidity,8,-0.18351373422367337,407
+Sing Buri,humidity,8,-0.17587036812869505,407
+Songkhla,humidity,8,0.007827913000326793,407
+Sukhothai,humidity,8,-0.20860774724401737,407
+Suphan Buri,humidity,8,0.0030412616790615903,407
+Surat Thani,humidity,8,-0.08166139698514183,407
+Surin,humidity,8,-0.2920406706545497,407
+Tak,humidity,8,0.19044278729877107,407
+Trang,humidity,8,-0.11330940229814519,407
+Trat,humidity,8,-0.028159389955746367,407
+Ubon Ratchathani,humidity,8,-0.28079280513357596,407
+Udon Thani,humidity,8,-0.22082767816977913,407
+Uthai Thani,humidity,8,-0.17737521768051953,407
+Uttaradit,humidity,8,-0.2799318289274349,407
+Yala,humidity,8,-0.08100770621539063,407
+Yasothon,humidity,8,-0.2977591349935606,407
+Amnat Charoen,humidity,9,-0.31327235005262094,400
+Ang Thong,humidity,9,-0.07076269907333198,400
+Bangkok,humidity,9,-0.018403240020250122,400
+Bueng Kan,humidity,9,-0.48174599821739433,400
+Buri Ram,humidity,9,-0.37775895993000036,400
+Chachoengsao,humidity,9,-0.10200165629295407,400
+Chai Nat,humidity,9,-0.2616472730614034,400
+Chaiyaphum,humidity,9,-0.30731720396457374,400
+Chanthaburi,humidity,9,-0.22274194426920993,400
+Chiang Mai,humidity,9,-0.19872125132287963,400
+Chiang Rai,humidity,9,-0.28044143034171276,400
+Chon Buri,humidity,9,-0.1397074109701036,400
+Chumphon,humidity,9,-0.13388927443826762,400
+Kalasin,humidity,9,-0.3181109853394737,400
+Kamphaeng Phet,humidity,9,-0.09048818475096022,400
+Kanchanaburi,humidity,9,-0.18979274586387285,400
+Khon Kaen,humidity,9,-0.28591007714408956,400
+Krabi,humidity,9,0.031968110546206775,400
+Lampang,humidity,9,-0.27916881180043523,400
+Lamphun,humidity,9,-0.14898738724375768,400
+Loei,humidity,9,-0.49176923491952496,400
+Lop Buri,humidity,9,-0.26941674017191186,400
+Mae Hong Son,humidity,9,0.11358158025556259,400
+Maha Sarakham,humidity,9,-0.27459124379554034,400
+Mukdahan,humidity,9,-0.4166873076006333,400
+Nakhon Nayok,humidity,9,-0.15194719790540806,400
+Nakhon Pathom,humidity,9,-0.011552978997664639,400
+Nakhon Phanom,humidity,9,-0.3329339534469226,400
+Nakhon Ratchasima,humidity,9,-0.32142763392271195,400
+Nakhon Sawan,humidity,9,-0.10902396776029712,400
+Nakhon Si Thammarat,humidity,9,-0.046281851761573505,400
+Nan,humidity,9,-0.14925362639869885,400
+Narathiwat,humidity,9,0.0625011777418463,400
+Nong Bua Lam Phu,humidity,9,-0.31978622861719697,400
+Nong Khai,humidity,9,-0.22298829367897888,400
+Nonthaburi,humidity,9,-0.034205560741525955,400
+Pathum Thani,humidity,9,-0.06648670614160651,400
+Pattani,humidity,9,0.059703103088727186,400
+Phangnga,humidity,9,-0.11642131891299613,400
+Phatthalung,humidity,9,-0.08173106445518148,400
+Phayao,humidity,9,-0.30975974373048243,400
+Phetchabun,humidity,9,-0.3726744148166175,400
+Phetchaburi,humidity,9,-0.047850863810908105,400
+Phichit,humidity,9,-0.03579371091683018,400
+Phitsanulok,humidity,9,-0.025166127217957353,400
+Phra Nakhon Si Ayutthaya,humidity,9,-0.12314826728954908,400
+Phrae,humidity,9,-0.16750262540173044,400
+Phuket,humidity,9,0.05493749926172241,400
+Prachin Buri,humidity,9,-0.15134239892593784,400
+Prachuap Khiri Khan,humidity,9,0.05733917355760856,400
+Ranong,humidity,9,0.14446415251538097,400
+Ratchaburi,humidity,9,-0.03055641115990156,400
+Rayong,humidity,9,-0.22852887651776957,400
+Roi Et,humidity,9,-0.35199674947922754,400
+Sa Kaeo,humidity,9,-0.09295179594787611,400
+Sakon Nakhon,humidity,9,-0.25695219650978535,400
+Samut Prakan,humidity,9,-0.07419796373727335,400
+Samut Sakhon,humidity,9,-0.05560986580865005,400
+Samut Songkhram,humidity,9,-0.12625756534383803,400
+Saraburi,humidity,9,-0.301249011985286,400
+Satun,humidity,9,-0.011113723120839115,400
+Si Sa Ket,humidity,9,-0.1519867624172651,400
+Sing Buri,humidity,9,-0.14581897626930207,400
+Songkhla,humidity,9,-0.009812873830461437,400
+Sukhothai,humidity,9,-0.2080179033762289,400
+Suphan Buri,humidity,9,0.03341027444642852,400
+Surat Thani,humidity,9,-0.11219167581479121,400
+Surin,humidity,9,-0.3009067697723162,400
+Tak,humidity,9,0.19992424952655952,400
+Trang,humidity,9,-0.1389820691675019,400
+Trat,humidity,9,-0.03919843428649708,400
+Ubon Ratchathani,humidity,9,-0.2690778692366827,400
+Udon Thani,humidity,9,-0.20586134996200897,400
+Uthai Thani,humidity,9,-0.15348497482228943,400
+Uttaradit,humidity,9,-0.29721922701713277,400
+Yala,humidity,9,-0.0995158342016275,400
+Yasothon,humidity,9,-0.31526479318988826,400
+Amnat Charoen,humidity,10,-0.3543507987393977,393
+Ang Thong,humidity,10,-0.10580764597981339,393
+Bangkok,humidity,10,-0.009110405893670678,393
+Bueng Kan,humidity,10,-0.4783862943719659,393
+Buri Ram,humidity,10,-0.37191073228276417,393
+Chachoengsao,humidity,10,-0.08159377070910437,393
+Chai Nat,humidity,10,-0.26462718307000144,393
+Chaiyaphum,humidity,10,-0.3146247911485765,393
+Chanthaburi,humidity,10,-0.23229074813444237,393
+Chiang Mai,humidity,10,-0.2119381375296324,393
+Chiang Rai,humidity,10,-0.2814056701523195,393
+Chon Buri,humidity,10,-0.14354583748564906,393
+Chumphon,humidity,10,-0.13423904283975008,393
+Kalasin,humidity,10,-0.3065529022249407,393
+Kamphaeng Phet,humidity,10,-0.07010696851757282,393
+Kanchanaburi,humidity,10,-0.18966661345244684,393
+Khon Kaen,humidity,10,-0.2767705818580214,393
+Krabi,humidity,10,0.020439205177167765,393
+Lampang,humidity,10,-0.2677335485365868,393
+Lamphun,humidity,10,-0.15935003438749373,393
+Loei,humidity,10,-0.49464655722099304,393
+Lop Buri,humidity,10,-0.2541347051108738,393
+Mae Hong Son,humidity,10,0.12233810019165899,393
+Maha Sarakham,humidity,10,-0.2635307698470766,393
+Mukdahan,humidity,10,-0.37527659677105785,393
+Nakhon Nayok,humidity,10,-0.11850844815387916,393
+Nakhon Pathom,humidity,10,-0.013319832407826027,393
+Nakhon Phanom,humidity,10,-0.3213748055609215,393
+Nakhon Ratchasima,humidity,10,-0.3333759706075634,393
+Nakhon Sawan,humidity,10,-0.1090604525241755,393
+Nakhon Si Thammarat,humidity,10,-0.06857398285388476,393
+Nan,humidity,10,-0.15153198000889892,393
+Narathiwat,humidity,10,0.030072428346883853,393
+Nong Bua Lam Phu,humidity,10,-0.3151704195744749,393
+Nong Khai,humidity,10,-0.2710360003885636,393
+Nonthaburi,humidity,10,-0.010412359486031662,393
+Pathum Thani,humidity,10,-0.0700143357147112,393
+Pattani,humidity,10,0.07346687172102472,393
+Phangnga,humidity,10,-0.08767720896701997,393
+Phatthalung,humidity,10,-0.0949608539138455,393
+Phayao,humidity,10,-0.2922336026448393,393
+Phetchabun,humidity,10,-0.36762736222581427,393
+Phetchaburi,humidity,10,-0.04565671381166531,393
+Phichit,humidity,10,-0.0746688142157473,393
+Phitsanulok,humidity,10,-0.024657426865744556,393
+Phra Nakhon Si Ayutthaya,humidity,10,-0.10693727040861423,393
+Phrae,humidity,10,-0.1622167251355662,393
+Phuket,humidity,10,0.018650226989255718,393
+Prachin Buri,humidity,10,-0.15264880668042377,393
+Prachuap Khiri Khan,humidity,10,0.04005597476993546,393
+Ranong,humidity,10,0.08524195345033085,393
+Ratchaburi,humidity,10,-0.01054205009942576,393
+Rayong,humidity,10,-0.24007518131427658,393
+Roi Et,humidity,10,-0.3483684766323167,393
+Sa Kaeo,humidity,10,-0.10202658998282432,393
+Sakon Nakhon,humidity,10,-0.2712268764823465,393
+Samut Prakan,humidity,10,-0.09491887583103147,393
+Samut Sakhon,humidity,10,-0.041610007096935187,393
+Samut Songkhram,humidity,10,-0.09154154816333224,393
+Saraburi,humidity,10,-0.27527666887277874,393
+Satun,humidity,10,-0.019294526841818774,393
+Si Sa Ket,humidity,10,-0.12966680452938337,393
+Sing Buri,humidity,10,-0.15547135220772784,393
+Songkhla,humidity,10,-0.008848848951755695,393
+Sukhothai,humidity,10,-0.21212423154002308,393
+Suphan Buri,humidity,10,0.04798117264311817,393
+Surat Thani,humidity,10,-0.1262077245738681,393
+Surin,humidity,10,-0.2766861366461117,393
+Tak,humidity,10,0.21811634717047979,393
+Trang,humidity,10,-0.17090849924720902,393
+Trat,humidity,10,-0.032257579831477416,393
+Ubon Ratchathani,humidity,10,-0.27809690931822806,393
+Udon Thani,humidity,10,-0.19840151027760822,393
+Uthai Thani,humidity,10,-0.13448661310120397,393
+Uttaradit,humidity,10,-0.2932130934415511,393
+Yala,humidity,10,-0.09846912497046828,393
+Yasothon,humidity,10,-0.2877696419462845,393
+Amnat Charoen,humidity,11,-0.4086908286867419,386
+Ang Thong,humidity,11,-0.12497381410298374,386
+Bangkok,humidity,11,-0.0010961525119857448,386
+Bueng Kan,humidity,11,-0.4971020795790841,386
+Buri Ram,humidity,11,-0.39036387356327656,386
+Chachoengsao,humidity,11,-0.06939745209808247,386
+Chai Nat,humidity,11,-0.2625455383866046,386
+Chaiyaphum,humidity,11,-0.3306155007224669,386
+Chanthaburi,humidity,11,-0.23741232057896716,386
+Chiang Mai,humidity,11,-0.2242336725612734,386
+Chiang Rai,humidity,11,-0.2782993785407636,386
+Chon Buri,humidity,11,-0.13741217125790334,386
+Chumphon,humidity,11,-0.1186552280213293,386
+Kalasin,humidity,11,-0.2990499140197761,386
+Kamphaeng Phet,humidity,11,-0.04832712280897466,386
+Kanchanaburi,humidity,11,-0.21327660223515635,386
+Khon Kaen,humidity,11,-0.27191524226544744,386
+Krabi,humidity,11,-0.008975160879732798,386
+Lampang,humidity,11,-0.2471386501215027,386
+Lamphun,humidity,11,-0.179750725501507,386
+Loei,humidity,11,-0.5052535686913525,386
+Lop Buri,humidity,11,-0.25547896333027115,386
+Mae Hong Son,humidity,11,0.13926687767977478,386
+Maha Sarakham,humidity,11,-0.26238126205520873,386
+Mukdahan,humidity,11,-0.3974583698418198,386
+Nakhon Nayok,humidity,11,-0.13299056261809936,386
+Nakhon Pathom,humidity,11,0.009537059413983516,386
+Nakhon Phanom,humidity,11,-0.3231192194977915,386
+Nakhon Ratchasima,humidity,11,-0.3554226791002306,386
+Nakhon Sawan,humidity,11,-0.10177599772235639,386
+Nakhon Si Thammarat,humidity,11,-0.05646567755255549,386
+Nan,humidity,11,-0.17550617240720792,386
+Narathiwat,humidity,11,0.01624897258517941,386
+Nong Bua Lam Phu,humidity,11,-0.2788103096427938,386
+Nong Khai,humidity,11,-0.2956471462894599,386
+Nonthaburi,humidity,11,0.003122058008559735,386
+Pathum Thani,humidity,11,-0.0326796843535133,386
+Pattani,humidity,11,0.0427338906912365,386
+Phangnga,humidity,11,-0.144399959855374,386
+Phatthalung,humidity,11,-0.1571917443078587,386
+Phayao,humidity,11,-0.27840791102419465,386
+Phetchabun,humidity,11,-0.39159280252575884,386
+Phetchaburi,humidity,11,-0.05578735037705998,386
+Phichit,humidity,11,-0.07935472708088485,386
+Phitsanulok,humidity,11,-0.016138073277487664,386
+Phra Nakhon Si Ayutthaya,humidity,11,-0.11057590740362896,386
+Phrae,humidity,11,-0.15601879218909884,386
+Phuket,humidity,11,0.023450082284517622,386
+Prachin Buri,humidity,11,-0.16997718234187406,386
+Prachuap Khiri Khan,humidity,11,0.06950892583985906,386
+Ranong,humidity,11,0.005137880491933442,386
+Ratchaburi,humidity,11,-0.010127752841851446,386
+Rayong,humidity,11,-0.23977677588948454,386
+Roi Et,humidity,11,-0.3220943348512062,386
+Sa Kaeo,humidity,11,-0.11374970919114553,386
+Sakon Nakhon,humidity,11,-0.2475369365049994,386
+Samut Prakan,humidity,11,-0.09143760605382488,386
+Samut Sakhon,humidity,11,-0.038893658614042356,386
+Samut Songkhram,humidity,11,-0.06835166611377799,386
+Saraburi,humidity,11,-0.2746712269659781,386
+Satun,humidity,11,-0.05973662565610164,386
+Si Sa Ket,humidity,11,-0.13021930874684218,386
+Sing Buri,humidity,11,-0.16238125813832888,386
+Songkhla,humidity,11,-0.026608849238081673,386
+Sukhothai,humidity,11,-0.21041624088625296,386
+Suphan Buri,humidity,11,0.019740239904783834,386
+Surat Thani,humidity,11,-0.09245859744763545,386
+Surin,humidity,11,-0.28642413426038094,386
+Tak,humidity,11,0.2150550658322679,386
+Trang,humidity,11,-0.18788286639045707,386
+Trat,humidity,11,-0.03800299290881723,386
+Ubon Ratchathani,humidity,11,-0.2880220795391298,386
+Udon Thani,humidity,11,-0.18577836372282736,386
+Uthai Thani,humidity,11,-0.13931076414822643,386
+Uttaradit,humidity,11,-0.3098840050975067,386
+Yala,humidity,11,-0.11155430524351599,386
+Yasothon,humidity,11,-0.2949189330781708,386
+Amnat Charoen,humidity,12,-0.4116998142901702,379
+Ang Thong,humidity,12,-0.13269090860674046,379
+Bangkok,humidity,12,0.003817811900022704,379
+Bueng Kan,humidity,12,-0.49885946481245735,379
+Buri Ram,humidity,12,-0.39638503292665467,379
+Chachoengsao,humidity,12,-0.06898275243826932,379
+Chai Nat,humidity,12,-0.27687565257271524,379
+Chaiyaphum,humidity,12,-0.3421350862226459,379
+Chanthaburi,humidity,12,-0.24139261963175307,379
+Chiang Mai,humidity,12,-0.25266057914468376,379
+Chiang Rai,humidity,12,-0.2726866137830601,379
+Chon Buri,humidity,12,-0.15777240803043296,379
+Chumphon,humidity,12,-0.14722581228939854,379
+Kalasin,humidity,12,-0.2832522782885775,379
+Kamphaeng Phet,humidity,12,-0.012230448228238886,379
+Kanchanaburi,humidity,12,-0.20592871254595316,379
+Khon Kaen,humidity,12,-0.2820122451046705,379
+Krabi,humidity,12,0.009243206285812438,379
+Lampang,humidity,12,-0.2554416107868102,379
+Lamphun,humidity,12,-0.18912703862005842,379
+Loei,humidity,12,-0.4908520992435661,379
+Lop Buri,humidity,12,-0.22564781597028438,379
+Mae Hong Son,humidity,12,0.12937787131515435,379
+Maha Sarakham,humidity,12,-0.2654243269767783,379
+Mukdahan,humidity,12,-0.4235955095956206,379
+Nakhon Nayok,humidity,12,-0.10024260073625152,379
+Nakhon Pathom,humidity,12,0.012531990295218624,379
+Nakhon Phanom,humidity,12,-0.3085158318787499,379
+Nakhon Ratchasima,humidity,12,-0.35746380022175045,379
+Nakhon Sawan,humidity,12,-0.0681693239254689,379
+Nakhon Si Thammarat,humidity,12,-0.061019302874600743,379
+Nan,humidity,12,-0.1624545187328968,379
+Narathiwat,humidity,12,-0.00111051595567635,379
+Nong Bua Lam Phu,humidity,12,-0.2833214319968515,379
+Nong Khai,humidity,12,-0.28426849217418043,379
+Nonthaburi,humidity,12,0.01181185283038873,379
+Pathum Thani,humidity,12,-0.01834500802550707,379
+Pattani,humidity,12,0.03429374542198707,379
+Phangnga,humidity,12,-0.14784663324317085,379
+Phatthalung,humidity,12,-0.16575918251154767,379
+Phayao,humidity,12,-0.27127497155352953,379
+Phetchabun,humidity,12,-0.35934876473988586,379
+Phetchaburi,humidity,12,-0.04170937457980924,379
+Phichit,humidity,12,-0.06561757966781481,379
+Phitsanulok,humidity,12,-0.03881780087862576,379
+Phra Nakhon Si Ayutthaya,humidity,12,-0.11130885950780023,379
+Phrae,humidity,12,-0.1522571169580464,379
+Phuket,humidity,12,0.01058021683399464,379
+Prachin Buri,humidity,12,-0.16519890074750027,379
+Prachuap Khiri Khan,humidity,12,0.07498165350610782,379
+Ranong,humidity,12,0.03726671039728813,379
+Ratchaburi,humidity,12,-0.004265611492760685,379
+Rayong,humidity,12,-0.23143028147712552,379
+Roi Et,humidity,12,-0.3169412271301184,379
+Sa Kaeo,humidity,12,-0.12828083401923693,379
+Sakon Nakhon,humidity,12,-0.24851862935331281,379
+Samut Prakan,humidity,12,-0.05668480788602994,379
+Samut Sakhon,humidity,12,-0.026185967518939757,379
+Samut Songkhram,humidity,12,-0.0607062077370715,379
+Saraburi,humidity,12,-0.24877036907731423,379
+Satun,humidity,12,-0.06396777942543587,379
+Si Sa Ket,humidity,12,-0.11969567718769218,379
+Sing Buri,humidity,12,-0.2030344632839612,379
+Songkhla,humidity,12,-0.02539065341453899,379
+Sukhothai,humidity,12,-0.1979341700343,379
+Suphan Buri,humidity,12,0.01890070486796947,379
+Surat Thani,humidity,12,-0.10671627179462455,379
+Surin,humidity,12,-0.2754943799414096,379
+Tak,humidity,12,0.23099459290266122,379
+Trang,humidity,12,-0.2452356840449679,379
+Trat,humidity,12,-0.04734647479632393,379
+Ubon Ratchathani,humidity,12,-0.30690049662414615,379
+Udon Thani,humidity,12,-0.16774220355544348,379
+Uthai Thani,humidity,12,-0.10283481154670987,379
+Uttaradit,humidity,12,-0.2962665425804111,379
+Yala,humidity,12,-0.16640289695358598,379
+Yasothon,humidity,12,-0.3125412340520407,379

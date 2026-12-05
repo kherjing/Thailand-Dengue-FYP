@@ -899,9 +899,72 @@ elif page=='Province Analytics':
             else:st.info('No 2026 case history found for this province.')
     else:missing_file(CASES,'2026 case history')
     section('Risk boundaries for selected province')
-    low=pr.get('low_cutoff_per_100k',np.nan);high=pr.get('high_cutoff_per_100k',np.nan)
-    if pd.notna(low) and pd.notna(high):
-        st.write(f'Low: ≤ **{low:.3f}** /100k   |   Moderate: > **{low:.3f}** to **{high:.3f}** /100k   |   High: > **{high:.3f}** /100k')
+    low = pd.to_numeric(pr.get('low_cutoff_per_100k', np.nan), errors='coerce')
+    high = pd.to_numeric(pr.get('high_cutoff_per_100k', np.nan), errors='coerce')
+    forecast_incidence = pd.to_numeric(pr.get('predicted_weekly_incidence_per_100k', np.nan), errors='coerce')
+    if pd.notna(low) and pd.notna(high) and 0 <= low <= high:
+        # P50 and P75 remain the stored province-specific thresholds; this is display-only.
+        bands = st.columns(3, gap='small')
+        for col, label, condition, bg, fg in zip(
+            bands,
+            ('Low', 'Moderate', 'High'),
+            (f'≤ {low:.3f} /100k', f'> {low:.3f} to {high:.3f} /100k', f'> {high:.3f} /100k'),
+            ('#143d35', '#49391f', '#4d2935'),
+            ('#6ee2b7', '#ffd17a', '#ff91a2'),
+        ):
+            with col:
+                st.markdown(
+                    f'<div style="background:{bg};border:1px solid {fg}44;border-radius:11px;'
+                    f'padding:13px 15px;min-height:80px;">'
+                    f'<div style="color:{fg};font-size:14px;font-weight:750;">{label}</div>'
+                    f'<div style="color:#e5edf9;font-size:13px;margin-top:6px;">{condition}</div></div>',
+                    unsafe_allow_html=True,
+                )
+
+        # Extend the drawn High segment far enough to show the selected forecast.
+        # The right chart edge is a display limit, NOT a fourth risk boundary.
+        limit = max(high * 1.45, float(forecast_incidence) * 1.18 if pd.notna(forecast_incidence) else 0, 0.25)
+        risk_fig = go.Figure()
+        for left, right, fill in (
+            (0, low, '#2fc99a'),
+            (low, high, '#f2b84b'),
+            (high, limit, '#fc647b'),
+        ):
+            if right > left:
+                risk_fig.add_shape(type='rect', x0=left, x1=right, y0=0.17, y1=0.47,
+                                   line=dict(width=0), fillcolor=fill, layer='below')
+        for boundary in (low, high):
+            risk_fig.add_vline(x=float(boundary), line_width=1, line_dash='dot', line_color='#e9f2ff')
+        if pd.notna(forecast_incidence) and forecast_incidence >= 0:
+            risk_fig.add_trace(go.Scatter(
+                x=[float(forecast_incidence)], y=[0.32], mode='markers',
+                marker=dict(symbol='diamond', size=17, color='#ffffff',
+                            line=dict(color='#10182a', width=2)),
+                hovertemplate='Forecast incidence: %{x:.3f} per 100k<extra></extra>',
+                showlegend=False,
+            ))
+            risk_fig.add_annotation(
+                x=float(forecast_incidence), y=0.86, showarrow=True,
+                ax=0, ay=-20, arrowcolor='#ffffff', arrowsize=0.8,
+                text=f'Forecast: {forecast_incidence:.3f} /100k',
+                font=dict(size=12, color='#ffffff'), bgcolor='#24334b', borderpad=5,
+            )
+        risk_fig.update_layout(
+            height=155, margin=dict(l=8, r=8, t=12, b=32),
+            paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
+            font=dict(color='#c9d6e9'), dragmode=False,
+            xaxis=dict(range=[0, limit], title='Predicted weekly incidence per 100,000',
+                       title_font=dict(size=11), tickfont=dict(size=10),
+                       gridcolor='#25354c', zeroline=False, fixedrange=True),
+            yaxis=dict(range=[0, 1.2], visible=False, fixedrange=True),
+        )
+        st.plotly_chart(risk_fig, use_container_width=True, config={'displayModeBar': False})
+        if pd.notna(forecast_incidence):
+            st.caption(f'Selected province: {province} · Predicted risk: {pr.risk_level} · '
+                       f'The white diamond marks its forecast incidence. '
+                       'The scale uses province-specific historical P50/P75 boundaries.')
+    else:
+        st.info('Valid provincial risk thresholds are not available for this forecast.')
     st.caption('Risk uses the current year population where available; 2026 may use 2025 as a documented proxy.')
 
     section('Province incidence trend', 'Population proxy is used for 2026 unless current provincial denominators are available.')
