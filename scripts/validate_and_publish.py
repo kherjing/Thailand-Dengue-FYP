@@ -179,8 +179,16 @@ def validated_national_week(week_period):
     if (int(row['year']), int(row['week'])) != tuple(week_period[:2]):
         raise SystemExit('FAILED: national KPI week does not match collected provincial records')
     start, end = canonical_ddc_period(row)
-    if (start, end) != tuple(week_period[2:4]):
-        raise SystemExit('FAILED: national KPI reporting dates do not match collected provincial records')
+    national_dates = (start.isoformat(), end.isoformat())
+    provincial_dates = tuple(week_period[2:4])
+    if national_dates != provincial_dates:
+        raise SystemExit(
+            'FAILED: national KPI reporting dates do not match collected provincial records: '
+            f'national={national_dates}, provincial={provincial_dates}'
+        )
+    print(f'VERIFIED national/provincial reporting period: '
+          f'{row["year"]} W{int(row["week"]):02d} '
+          f'{national_dates[0]} to {national_dates[1]}', flush=True)
     v = str(row['weekly_new_cases']).strip()
     if not v.isdecimal() or int(v) < 0:
         raise SystemExit('FAILED: invalid official national weekly case value')

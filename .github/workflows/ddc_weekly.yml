@@ -82,6 +82,7 @@ jobs:
           # Remove stale weekly exports; retained cumulative masters are restored below.
           rm -f scripts/ddc_selenium_output/thailand_ddc_summary_*_W*.csv
           rm -f scripts/ddc_selenium_output/thailand_ddc_regional_*_W*.csv
+          rm -f scripts/ddc_selenium_output/thailand_ddc_national_*_W*.csv
           mkdir -p scripts/ddc_selenium_output/click_recordings
           mkdir -p data/recent
 
