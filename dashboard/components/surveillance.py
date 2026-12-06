@@ -464,7 +464,7 @@ def page_overview():
 
     next_forecast = int(risk.predicted_cases.sum()) if risk is not None else None
     week_new = int(official['weekly_new_cases']) if official else None
-    ytd = int(official['ytd_cases']) if official and official.get('ytd_cases') is not None else None
+    ytd = int(official['ytd_cases']) if official else None
     delta = None
     if (week_new is not None and previous_official is not None
             and previous_official['weekly_new_cases'] > 0):
@@ -478,8 +478,6 @@ def page_overview():
             f'<div class="ov-kpi-foot">{escape(note)}</div>'
             '</div>', unsafe_allow_html=True)
 
-    st.caption('Monitor Thailand-wide dengue surveillance and the latest 77-province LightGBM forecast. National DDC figures are shown only when verified official totals are available.')
-
     # 4 KPI cards from the provided design, without substituting partial counts.
     columns = st.columns(4, gap='small')
     cards = [
@@ -489,7 +487,7 @@ def page_overview():
          f'DDC week {week} · reported' if week_new is not None else 'Official weekly total unavailable'),
         ('Week-over-Week', f'{delta:+.1f}%' if delta is not None else '—',
          'Official national week-to-week change' if delta is not None else 'Comparable national totals unavailable'),
-        ('Current-Week Forecast', f'{next_forecast:,}' if next_forecast is not None else '—',
+        ('Next Week Forecast', f'{next_forecast:,}' if next_forecast is not None else '—',
          'LightGBM · 77 provinces' if next_forecast is not None else 'Forecast not available'),
     ]
     for col, (label, value, note) in zip(columns, cards):
@@ -562,7 +560,6 @@ def page_overview():
     with bottom_left, st.container(border=True):
         st.markdown('<div class="ov-card-title">Weather Conditions</div>',
                     unsafe_allow_html=True)
-        st.caption('Summarises the latest complete week of mean provincial temperature, humidity and rainfall across Thailand.')
         weather = csv(BASE / 'data/interim/thailand_weather_weekly.csv')
         weather_ok = False
         if weather is not None and {'week_start','province_id'}.issubset(weather.columns):
@@ -596,7 +593,6 @@ def page_overview():
     with bottom_right, st.container(border=True):
         st.markdown('<div class="ov-card-title">Provinces to Monitor</div>',
                     unsafe_allow_html=True)
-        st.caption('Highlights provinces with the highest forecast incidence per 100,000 residents, rather than the greatest absolute case counts.')
         if risk is None or not {'province_en','predicted_weekly_incidence_per_100k'}.issubset(risk.columns):
             st.info('Province forecasts are not available.')
         else:
@@ -903,77 +899,156 @@ def _forecast_province_history(name, risk):
 
 
 def _render_national_forecast_trend(risk):
-    """Official DDC nationwide weekly totals; LightGBM nationwide forecast marker.
+    """Show real national weekly history plus next-week nationwide forecast.
 
-    Do not substitute provincial Top-5 subsets or estimated provincial values for
-    the official nationwide historical series.
+    Priority: verified official DDC national weekly totals. DDC Top-5 province
+    extracts are never treated as complete national case counts. Partial
+    observations are clearly distinguished and never joined to the forecast.
     """
     from .ddc_reports import official_summary_frame
 
+    if risk is None or risk.empty:
+        st.info('No current dengue forecast is available.')
+        return
+    risk = risk.copy()
+    risk['forecast_week_start'] = pd.to_datetime(risk['forecast_week_start'], errors='coerce')
+    starts = risk['forecast_week_start'].dropna().unique()
+    if len(starts) != 1:
+        st.warning('Forecast dates are missing or inconsistent across provinces.')
+        return
+    forecast_start = pd.Timestamp(starts[0]).normalize()
     fig = go.Figure()
-    latest_forecast = pd.to_datetime(risk['forecast_week_start'].iloc[0], errors='coerce')
-    official_available = False
+    national = pd.DataFrame(columns=['week_start', 'cases'])
     try:
         raw = official_summary_frame()
-        if raw is not None and not raw.empty:
+        needed = {'year', 'week', 'weekly_new_cases', 'source_url'}
+        if raw is not None and needed.issubset(raw.columns):
             raw = raw.copy()
-            needed = {'year','week','week_start','weekly_new_cases','source_url'}
-            if needed.issubset(raw.columns):
+            for col in ['year', 'week', 'weekly_new_cases']:
+                raw[col] = pd.to_numeric(raw[col], errors='coerce')
+            raw = raw.loc[
+                raw['year'].notna() & raw['week'].notna()
+                & raw['weekly_new_cases'].notna()
+                & raw['weekly_new_cases'].ge(0)
+                & raw['source_url'].fillna('').astype(str).str.strip().ne('')
+            ]
+            # The source stores DDC epidemiological week starts; do not
+            # reinterpret them as ISO week numbers.
+            if 'week_start' in raw.columns:
                 raw['week_start'] = pd.to_datetime(raw['week_start'], errors='coerce')
-                raw['weekly_new_cases'] = pd.to_numeric(raw['weekly_new_cases'], errors='coerce')
-                valid = (raw['week_start'].notna() & raw['weekly_new_cases'].ge(0)
-                         & raw['source_url'].fillna('').astype(str).str.startswith('https://dvis3.ddc.moph.go.th/'))
-                nat = raw.loc[valid].sort_values('week_start')
-                if pd.notna(latest_forecast):
-                    nat = nat.loc[nat.week_start.lt(latest_forecast)]
-                nat = nat.drop_duplicates('week_start', keep='last').tail(12)
-                if not nat.empty:
-                    fig.add_trace(go.Scatter(
-                        x=nat.week_start, y=nat.weekly_new_cases,
-                        mode='lines+markers', name='Historical Dengue Cases (DDC)',
-                        line=dict(color='#e7b663', width=2.4),
-                        marker=dict(size=7, color='#e7b663'),
-                        hovertemplate='Week of %{x|%d %b %Y}<br>Official DDC cases: %{y:,.0f}<extra></extra>'))
-                    official_available = True
-    except (KeyError, OSError, TypeError, ValueError) as exc:
-        st.warning(f'Could not load official national DDC history: {exc}')
-    if not official_available:
-        st.info('Official national weekly cases are not yet available. '
-                'The chart will show them once the All Regions DDC extraction is published.')
-    try:
-        if (len(risk) == 77 and risk['province_id'].nunique() == 77
-                and risk['forecast_week_start'].nunique() == 1):
-            forecast = pd.to_numeric(risk['predicted_cases'], errors='raise')
-            if forecast.notna().all() and (forecast >= 0).all():
-                fig.add_trace(go.Scatter(
-                    x=[latest_forecast], y=[int(forecast.sum())], mode='markers',
-                    marker=dict(size=15, symbol='diamond', color='#4ad5a2',
-                                line=dict(width=1, color='#defbf2')),
-                    name='LightGBM Forecast (77 Provinces)',
-                    hovertemplate='Forecast: %{y:,.0f} cases<extra></extra>'))
-        else:
-            st.warning('National forecast marker requires 77 unique provinces for one week.')
-    except (ValueError, TypeError) as exc:
-        st.warning(f'Could not aggregate national forecast: {exc}')
-    fig.update_layout(xaxis_title='', yaxis_title='Dengue cases',
-                      legend=dict(orientation='h', y=-.26),
-                      margin=dict(l=10, r=15, t=20, b=70))
-    st.plotly_chart(chart_theme(fig, 380), use_container_width=True)
-    if official_available:
-        st.caption('Historical cases are official DDC national weekly totals. '
-                   'The forecast sums LightGBM predictions across 77 provinces.')
+            else:
+                raw['week_start'] = pd.NaT
+            raw = raw.loc[raw['week_start'].notna()
+                          & raw['week_start'].lt(forecast_start)]
+            # If duplicates exist, a later publication supersedes an older one.
+            if 'recorded_at' in raw.columns:
+                raw = raw.sort_values('recorded_at')
+            raw = raw.drop_duplicates('week_start', keep='last')
+            national = (raw[['week_start', 'weekly_new_cases']]
+                        .rename(columns={'weekly_new_cases': 'cases'})
+                        .sort_values('week_start').tail(12).reset_index(drop=True))
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        st.warning(f'Unable to read official national weekly history: {exc}')
 
+    # If official totals are entirely unavailable, show only provincially
+    # OBSERVED partial totals and identify them as incomplete.
+    partial = pd.DataFrame(columns=['week_start', 'cases', 'observed'])
+    if national.empty:
+        try:
+            history, _, _ = all_history()
+            h = history.copy()
+            h['week_start'] = pd.to_datetime(h['week_start'], errors='coerce')
+            h['dengue_cases'] = pd.to_numeric(h['dengue_cases'], errors='coerce')
+            h = h.loc[h['week_start'].lt(forecast_start)
+                      & h['case_status'].isin(['observed', 'observed_historical'])
+                      & h['dengue_cases'].notna()]
+            weeks = (h.groupby('week_start', as_index=False)
+                     .agg(cases=('dengue_cases', 'sum'),
+                          observed=('province_id', 'nunique'))
+                     .sort_values('week_start').tail(12))
+            complete = weeks.loc[weeks['observed'].eq(77)]
+            if not complete.empty:
+                national = complete[['week_start', 'cases']].copy()
+            partial = weeks.loc[weeks['observed'].lt(77)].copy()
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            st.warning(f'Historical provincial series unavailable: {exc}')
+
+    # Time spacing is always weekly. Never imply an unobserved weekly total is 0.
+    if not national.empty:
+        national = national.sort_values('week_start')
+        # Split observed periods at gaps, so lines do not cross missing weeks.
+        segment = (national['week_start'].diff().dt.days.ne(7)).cumsum()
+        for i, (_, part) in enumerate(national.groupby(segment)):
+            fig.add_trace(go.Scatter(
+                x=part['week_start'], y=part['cases'], mode='lines+markers',
+                name='Historical Dengue Cases (official DDC)' if i == 0 else None,
+                showlegend=(i == 0),
+                line=dict(color='#f2b84b', width=2.5),
+                marker=dict(color='#f2b84b', size=8),
+                hovertemplate='Week starting %{x|%d %b %Y}<br>Official DDC cases: %{y:,.0f}<extra></extra>'))
+    elif not partial.empty:
+        fig.add_trace(go.Scatter(
+            x=partial['week_start'], y=partial['cases'], mode='markers',
+            name='Observed provinces only (not national)',
+            marker=dict(color='#f2b84b', size=10, symbol='x'),
+            customdata=partial[['observed']].to_numpy(),
+            hovertemplate='Week starting %{x|%d %b %Y}<br>Observed subset: %{y:,.0f}'
+                          '<br>Observed provinces: %{customdata[0]}/77<extra></extra>'))
+
+    if (len(risk) == 77 and 'province_id' in risk.columns
+            and risk['province_id'].nunique() == 77):
+        values = pd.to_numeric(risk['predicted_cases'], errors='coerce')
+        if values.notna().all() and values.ge(0).all():
+            total = int(values.sum())
+            fig.add_trace(go.Scatter(
+                x=[forecast_start], y=[total], mode='markers',
+                name='LightGBM Forecast (77 Provinces)',
+                marker=dict(size=15, symbol='diamond', color='#4ad5a2',
+                            line=dict(width=1, color='#defbf2')),
+                hovertemplate='Forecast week %{x|%d %b %Y}<br>Predicted cases: %{y:,.0f}<extra></extra>'))
+        else:
+            st.warning('Forecast contains missing or negative provincial predictions.')
+    else:
+        st.warning('National forecast requires 77 unique provincial predictions.')
+
+    # Plotly otherwise makes daily ticks from two timestamps seven days apart.
+    # Using explicit weekly tick positions produces a sensible weekly chart.
+    dates = ([pd.Timestamp(v) for v in national['week_start']]
+             if not national.empty else [pd.Timestamp(v) for v in partial['week_start']])
+    dates.append(forecast_start)
+    dates = sorted(set(dates))
+    if len(dates) > 12:
+        dates = dates[-12:]
+    fig.update_layout(
+        xaxis_title='', yaxis_title='Dengue cases',
+        legend=dict(orientation='h', y=-.28),
+        margin=dict(l=10, r=15, t=20, b=75),
+        hovermode='x unified',
+    )
+    fig.update_xaxes(tickmode='array', tickvals=dates,
+                     ticktext=[d.strftime('%d %b') for d in dates],
+                     tickangle=0, showgrid=False)
+    st.plotly_chart(chart_theme(fig, 380), use_container_width=True)
+    if len(national) < 2:
+        st.info('A historical trend line requires at least two verified weekly national totals. '
+                'Only the available official weeks are shown; earlier weeks must be backfilled '
+                'from DDC before a longer 2026 trend can be drawn.')
+    elif national['week_start'].diff().dt.days.ne(7).sum() > 1:
+        st.caption('Gaps in the official weekly series are intentionally left unconnected.')
+    if not partial.empty and national.empty:
+        st.caption('Amber x-markers are observed provincial subsets, NOT national totals. '
+                   'Unreported provinces have not been treated as zero.')
 
 def page_forecast_map(risk):
     """Restore the previous wireframe layout: filters, KPIs, map + right details."""
     st.title('Dengue Risk Map')
-    st.caption('Compare predicted dengue incidence across Thailand’s 77 provinces. Use the region and province filters to explore forecast hotspots.')
     risk=risk.copy()
     risk['predicted_weekly_incidence_per_100k']=pd.to_numeric(
         risk.predicted_weekly_incidence_per_100k,errors='coerce')
     risk['predicted_cases']=pd.to_numeric(risk.predicted_cases,errors='coerce')
     start=str(risk.forecast_week_start.iloc[0])
     end=str(risk.forecast_week_end.iloc[0])
+    st.markdown('<div class="wire-page-desc">Explore province-level forecast dengue incidence, risk patterns, and hotspots.</div>',unsafe_allow_html=True)
 
     # Previous order restored: filters above KPI cards.
     region_opts=['All Regions']+(sorted(risk.health_region.dropna().astype(str).unique().tolist(), key=lambda v:(0,int(float(v))) if v.replace('.','',1).isdigit() else (1,v))
@@ -1000,7 +1075,7 @@ def page_forecast_map(risk):
     with left:
         with st.container(border=True):
             st.markdown('#### Forecast Risk Choropleth')
-            st.caption('Hover over a province to view its predicted cases and incidence per 100,000. Darker blue indicates higher incidence.')
+            st.caption('77-province predicted weekly incidence · pale blue = lower · dark blue = higher')
             refs=ref_data()
             polygons,error=_validated_map_polygons(refs)
             if error:
@@ -1014,12 +1089,13 @@ def page_forecast_map(risk):
                     config={'displayModeBar':True,'displaylogo':False,
                             'scrollZoom':True,'responsive':True,
                             'modeBarButtonsToRemove':['lasso2d','select2d']})
+                st.caption(f'Incidence scale: 0–{vmax:.2f} per 100,000. Hover over a province or its border to see its cases, incidence rate and risk; use the toolbar to zoom and pan.')
     with right:
         # Restored: selected-province summary always stays above the hotspot list.
         with st.container(border=True):
             st.markdown('#### Selected Province Forecast')
-            st.caption('Select a province above for its predicted cases, incidence and risk. Otherwise, see the total for the filtered area.')
             if focus is None:
+                st.caption('Select a province to view the individual next-week forecast.')
                 selected_stats = [
                     ('Provinces in view', f'{len(filtered)} / 77'),
                     ('Predicted dengue cases', f'{int(filtered.predicted_cases.sum()):,}'),
@@ -1044,7 +1120,6 @@ def page_forecast_map(risk):
                 )
             if focus:
                 st.markdown('##### Historical → predicted')
-                st.caption('Follow recent observed or estimated provincial cases through to the latest forecast for this province.')
                 _forecast_province_history(focus, risk)
 
         # Display Top 10 hotspots only in the All Provinces view.
@@ -1053,7 +1128,6 @@ def page_forecast_map(risk):
         if focus is None:
             with st.container(border=True):
                 st.markdown('#### Forecast Hotspots · Highest Predicted Incidence')
-                st.caption('Top 10 provinces ranked by predicted incidence per 100,000, not by case count.')
                 top = (active.dropna(subset=['predicted_weekly_incidence_per_100k'])
                        .sort_values('predicted_weekly_incidence_per_100k', ascending=False)
                        .head(10).reset_index(drop=True))
