@@ -19,6 +19,9 @@ PATTERN = re.compile(r'thailand_ddc_summary_(\d{4})_W(\d{2})\.csv$')
 NATIONAL_NAME = 'thailand_ddc_official_summary.csv'
 NATIONAL_FIELDS = ['year','week','week_start','week_end','weekly_new_cases','source_url','recorded_at']
 NATIONAL_PATTERN = re.compile(r'thailand_ddc_national_(\d{4})_W(\d{2})\.csv$')
+REGIONAL_NAME = 'thailand_ddc_regional_totals_master.csv'
+REGIONAL_FIELDS = ['year','week','week_start','week_end','health_region','regional_total_cases','total_source']
+REGIONAL_PATTERN = re.compile(r'thailand_ddc_regional_(\d{4})_W(\d{2})\.csv$')
 
 
 def read_records(p):
@@ -100,6 +103,25 @@ def canonical_ddc_period(row):
             parse_ddc_date(row['week_end'], exp_end))
 
 
+def strictly_verify_fresh_dates(row, label):
+    """Reject wrong dates in this run rather than silently rewriting them.
+
+    Historical masters may contain old date-format errors and are normalized by
+    canonical_ddc_period. New collector exports MUST carry the correct ISO dates.
+    """
+    y, w = int(row['year']), int(row['week'])
+    expected_start, expected_end = expected_ddc_period(y, w)
+    actual = (str(row['week_start']).strip(), str(row['week_end']).strip())
+    expected = (expected_start.isoformat(), expected_end.isoformat())
+    if actual != expected:
+        raise SystemExit(
+            f'FAILED: {label} has incorrect reporting dates for {y} W{w:02d}; '
+            f'actual={actual}, expected={expected}. '
+            'Collector and official DDC week selection must be checked. '
+            'No incorrect dates will be published.'
+        )
+
+
 def period(row):
     return (int(row['year']), int(row['week']),
             canonical_ddc_period(row)[0].isoformat(),
@@ -176,6 +198,7 @@ def validated_national_week(week_period):
     if len(rows) != 1:
         raise SystemExit('FAILED: national KPI must contain exactly one row')
     row = rows[0]
+    strictly_verify_fresh_dates(row, 'new national KPI')
     if (int(row['year']), int(row['week'])) != tuple(week_period[:2]):
         raise SystemExit('FAILED: national KPI week does not match collected provincial records')
     start, end = canonical_ddc_period(row)
@@ -196,6 +219,124 @@ def validated_national_week(week_period):
         raise SystemExit('FAILED: national KPI missing official DDC source URL')
     row['week_start'], row['week_end'] = start.isoformat(), end.isoformat()
     return row, path
+
+
+def _read_csv_validated(path, required, description):
+    if not path.is_file():
+        raise SystemExit(f'FAILED: missing {description}: {path}')
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        if not set(required).issubset(reader.fieldnames or []):
+            raise SystemExit(f'FAILED: invalid {description} columns: {path}')
+        return list(reader)
+
+
+def validate_regionals(new_period, fresh):
+    """Verify the actual DDC KPI exports for 13 regions; never synthesize totals."""
+    files = sorted(p for p in SRC.glob('thailand_ddc_regional_*_W*.csv')
+                   if REGIONAL_PATTERN.fullmatch(p.name))
+    if len(files) != 1:
+        raise SystemExit(f'FAILED: expected exactly one fresh regional KPI CSV, got {[p.name for p in files]}')
+    path = files[0]
+    rows = _read_csv_validated(path, REGIONAL_FIELDS, 'fresh regional KPI CSV')
+    if len(rows) != 13:
+        raise SystemExit(f'FAILED: expected 13 regional KPI rows, got {len(rows)}')
+    file_match = REGIONAL_PATTERN.fullmatch(path.name)
+    file_week = (int(file_match.group(1)), int(file_match.group(2)))
+    if file_week != tuple(new_period[:2]):
+        raise SystemExit('FAILED: regional KPI filename does not match collected week')
+    seen = set()
+    top5_sums = {}
+    for item in fresh:
+        key = int(item['health_region'])
+        top5_sums[key] = top5_sums.get(key, 0) + int(item['dengue_cases'])
+    for row in rows:
+        try:
+            yr, wk, region = int(row['year']), int(row['week']), int(row['health_region'])
+            total = int(row['regional_total_cases'])
+        except (ValueError, TypeError, KeyError) as exc:
+            raise SystemExit(f'FAILED: invalid regional KPI row: {row!r}: {exc}') from exc
+        if (yr, wk) != tuple(new_period[:2]) or not 1 <= region <= 13 or total < 0:
+            raise SystemExit(f'FAILED: regional KPI wrong week/region/count: {row!r}')
+        if row.get('total_source') not in {'ddc_kpi_tableau_csv', 'ddc_new_cases_kpi'}:
+            raise SystemExit(f'FAILED: regional KPI unverified source: {row!r}')
+        strictly_verify_fresh_dates(row, 'new regional KPI')
+        if period(row)[2:] != tuple(new_period[2:]):
+            raise SystemExit(f'FAILED: regional KPI date mismatch for region {region}')
+        if region in seen:
+            raise SystemExit(f'FAILED: duplicate regional KPI region {region}')
+        seen.add(region)
+        if top5_sums[region] > total:
+            raise SystemExit(f'FAILED: regional KPI {region} below collected Top-5 counts '
+                             f'({total} < {top5_sums[region]})')
+    if seen != set(range(1, 14)):
+        raise SystemExit(f'FAILED: regional KPI coverage missing: {sorted(set(range(1,14))-seen)}')
+    print(f'VERIFIED regional KPIs: {new_period[0]} W{new_period[1]:02d}, 13 regions', flush=True)
+    return rows, path
+
+
+def merge_regional_history(fresh_regionals, collector_regionals, provincial_week_keys):
+    """Keep old region-weeks, and replace only the newly verified week.
+
+    Collector regional master is backup for pre-existing regional KPI weeks only.
+    The regional published master is never silently completed by estimating counts.
+    """
+    historical_path = DST / REGIONAL_NAME
+    old = (_read_csv_validated(historical_path, REGIONAL_FIELDS, 'published regional master')
+           if historical_path.exists() else [])
+    incoming = {(int(r['year']), int(r['week']), int(r['health_region'])): r
+                for r in fresh_regionals}
+    latest_week = (int(fresh_regionals[0]['year']), int(fresh_regionals[0]['week']))
+    allowed = set(provincial_week_keys)
+    merged = {}
+    for source, rows in [('published regional master', old),
+                         ('collector regional master', collector_regionals)]:
+        seen = set()
+        for r in rows:
+            try:
+                key = (int(r['year']), int(r['week']), int(r['health_region']))
+                total = int(r['regional_total_cases'])
+            except (KeyError, ValueError, TypeError) as exc:
+                raise SystemExit(f'FAILED: malformed {source} row: {r!r}: {exc}') from exc
+            if key in seen or not 1 <= key[2] <= 13 or total < 0:
+                raise SystemExit(f'FAILED: duplicate/invalid {source} regional KPI: {key}')
+            seen.add(key)
+            if r.get('total_source') not in {'ddc_kpi_tableau_csv','ddc_new_cases_kpi'}:
+                raise SystemExit(f'FAILED: regional KPI provenance invalid in {source}: {key}')
+            if key[:2] not in allowed:
+                raise SystemExit(f'FAILED: regional KPI for unrecognized provincial week: {key}')
+            canonical_ddc_period(r)
+            if key[:2] != latest_week and key not in merged:
+                merged[key] = r
+    merged.update(incoming)
+    # Regional KPI coverage is required only since switch-over to direct KPI
+    # reconciliation, matching the forecasting pipeline's existing requirement.
+    required = {(yr, wk, reg) for yr, wk in allowed if (yr, wk) >= (2026, 48)
+                for reg in range(1,14)}
+    missing = sorted(required-set(merged))
+    if missing:
+        raise SystemExit(f'FAILED: independently reported regional KPI weeks missing: {missing[:20]}. '
+                         'Restore/backfill actual DDC exports; never fabricate regional totals.')
+    output = []
+    for key, row in sorted(merged.items()):
+        a,b = canonical_ddc_period(row)
+        norm = {field: row.get(field, '') for field in REGIONAL_FIELDS}
+        norm['week_start'],norm['week_end'] = a.isoformat(),b.isoformat()
+        output.append(norm)
+    return output
+
+
+def publish_regional_history(rows, fresh_path):
+    DST.mkdir(parents=True, exist_ok=True)
+    out = DST / REGIONAL_NAME
+    temp = out.with_suffix('.tmp')
+    with temp.open('w', encoding='utf-8-sig', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=REGIONAL_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(temp, out)
+    shutil.copy2(fresh_path, DST / fresh_path.name)
+    print(f'PUBLISHED regional KPI master: {len(rows)} region-weeks', flush=True)
 
 
 def publish_national_week(row, fresh_path):
@@ -232,6 +373,8 @@ def main():
     weekly=files[0]
     fresh=read_records(weekly)
     check_records(fresh,'new weekly CSV',require_complete=True)
+    for item in fresh:
+        strictly_verify_fresh_dates(item, 'new provincial CSV')
     new_period=period(fresh[0])
     filename=PATTERN.fullmatch(weekly.name)
     if int(filename.group(1))!=new_period[0] or int(filename.group(2))!=new_period[1]:
@@ -243,7 +386,20 @@ def main():
         raise SystemExit('FAILED: new weekly CSV does not match collector master records')
 
     national_row, national_path = validated_national_week(new_period)
+    fresh_regionals, regional_path = validate_regionals(new_period, fresh)
 
+    # Preflight existing national master BEFORE any provincial output is replaced.
+    existing_national = DST / NATIONAL_NAME
+    if existing_national.exists():
+        with existing_national.open(encoding='utf-8-sig', newline='') as handle:
+            rdr = csv.DictReader(handle)
+            if not set(NATIONAL_FIELDS).issubset(rdr.fieldnames or []):
+                raise SystemExit('FAILED: existing official national summary schema incorrect')
+            for old in rdr:
+                try:
+                    int(old['year']); int(old['week']); int(old['weekly_new_cases'])
+                except (KeyError, ValueError, TypeError) as err:
+                    raise SystemExit(f'FAILED: corrupt existing national summary: {err}') from err
     historical=read_records(DST / NAME)
     if historical:
         check_records(historical,'published master')
@@ -260,6 +416,11 @@ def main():
         r['week_start'] = a.isoformat()
         r['week_end'] = b.isoformat()
     merged.sort(key=lambda r:(r['week_start'],int(r['health_region']),r['province_th']))
+    collector_regional_path = SRC / REGIONAL_NAME
+    collector_regionals = (_read_csv_validated(collector_regional_path, REGIONAL_FIELDS,
+                          'collector regional master') if collector_regional_path.exists() else [])
+    regional_history = merge_regional_history(fresh_regionals, collector_regionals,
+        {period(r)[:2] for r in merged})
 
     DST.mkdir(parents=True,exist_ok=True)
     output=DST / NAME
@@ -270,6 +431,7 @@ def main():
     os.replace(temp,output)
     shutil.copy2(weekly,DST / weekly.name)
     publish_national_week(national_row, national_path)
+    publish_regional_history(regional_history, regional_path)
     print(f'VALIDATED new collection: {new_period}, {len(fresh)} rows / 13 regions')
     print(f'PUBLISHED cumulative master: {len(merged)} rows, {len({period(r)[:2] for r in merged})} weeks')
     print('Old weeks (including any newer provisional week) preserved unless explicitly re-collected.')

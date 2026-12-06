@@ -3,6 +3,11 @@ name: Thailand DDC Weekly Dengue Collector
 
 on:
   workflow_dispatch:
+    inputs:
+      target_week_end:
+        description: "Optional completed DDC week end (YYYY-MM-DD) for backfill, e.g. 2026-12-05"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -72,6 +77,9 @@ jobs:
           python -m py_compile scripts/ddc_auto_collector.py
           python -m py_compile scripts/validate_and_publish.py
 
+      - name: Check DDC validation logic against regression tests
+        run: python -m unittest discover -s tests -p 'test_ddc_validator.py' -v
+
       # =========================================
       # STEP 7 - Create required directories
       # =========================================
@@ -105,6 +113,7 @@ jobs:
           CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
           CHROMEDRIVER_BINARY: ${{ steps.chrome.outputs.chromedriver-path }}
           PYTHONUNBUFFERED: "1"
+          DDC_TARGET_WEEK_END: ${{ inputs.target_week_end || '' }}
         run: |
           python -u scripts/ddc_auto_collector.py
 
