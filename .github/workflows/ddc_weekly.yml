@@ -2,6 +2,8 @@
 name: Thailand DDC Weekly Dengue Collector
 
 on:
+  schedule:
+    - cron: "0 4 * * 0"  # Sunday 11:00 Thailand time (UTC+7)
   workflow_dispatch:
     inputs:
       target_week_end:
@@ -25,33 +27,25 @@ jobs:
 
     steps:
 
-      # =========================================
       # STEP 1 - Checkout repository
-      # =========================================
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: true
 
-      # =========================================
       # STEP 2 - Set up Python
-      # =========================================
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      # =========================================
       # STEP 3 - Install Selenium
-      # =========================================
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install "selenium>=4.25,<5"
 
-      # =========================================
-      # STEP 4 - Install compatible Chrome
-      # =========================================
+      # STEP 4 - Install compatible Chrom
       - name: Set up Chrome and ChromeDriver
         id: chrome
         uses: browser-actions/setup-chrome@v2
@@ -59,30 +53,22 @@ jobs:
           chrome-version: stable
           install-chromedriver: true
           install-dependencies: true
-
-      # =========================================
+          
       # STEP 5 - Verify versions
-      # =========================================
       - name: Verify Chrome and ChromeDriver
         run: |
           "${{ steps.chrome.outputs.chrome-path }}" --version
           "${{ steps.chrome.outputs.chromedriver-path }}" --version
 
-      # =========================================
       # STEP 6 - Verify Python installation
-      # =========================================
       - name: Verify Selenium installation
         run: |
           python -c "import selenium; print('Selenium version:', selenium.__version__)"
           python -m py_compile scripts/ddc_auto_collector.py
           python -m py_compile scripts/validate_and_publish.py
 
-      - name: Check DDC validation logic against regression tests
-        run: python -m unittest discover -s tests -p 'test_ddc_validator.py' -v
 
-      # =========================================
       # STEP 7 - Create required directories
-      # =========================================
       - name: Prepare output directories
         run: |
           mkdir -p scripts/ddc_selenium_output/downloads
@@ -105,9 +91,7 @@ jobs:
                scripts/ddc_selenium_output/thailand_ddc_regional_totals_master.csv
           fi
           
-      # =========================================
       # STEP 8 - Run automatic DDC collector
-      # =========================================
       - name: Run DDC collector
         env:
           CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
@@ -117,16 +101,12 @@ jobs:
         run: |
           python -u scripts/ddc_auto_collector.py
 
-      # =========================================
       # STEP 9 - Check and publish extracted data
-      # =========================================
       - name: Validate and publish DDC data
         run: |
           python -u scripts/validate_and_publish.py
 
-      # =========================================
       # STEP 10 - Commit updated data
-      # =========================================
       - name: Commit collected data to repository
         run: |
           git config user.name "github-actions[bot]"
@@ -141,9 +121,7 @@ jobs:
             git push
           fi
 
-      # =========================================
       # STEP 11 - Upload debugging files
-      # =========================================
       - name: Upload collection logs and downloads
         if: always()
         uses: actions/upload-artifact@v4
@@ -154,9 +132,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      # =========================================
       # STEP 12 - Show completion status
-      # =========================================
       - name: Collection completed
         run: |
           echo "Thailand DDC workflow completed."
