@@ -1,8 +1,3 @@
-"""Validate newly collected DDC week and safely merge it with historical master.
-
-A run may collect Week 43 even when a provisional Week 44 exists in the master.
-The *current run* is identified from its weekly CSV, NOT max(master.week).
-"""
 from pathlib import Path
 from datetime import date, timedelta, datetime
 import csv

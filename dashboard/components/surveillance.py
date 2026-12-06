@@ -1,8 +1,3 @@
-"""Observational DDC Overview. Never reports estimated provincial values as DDC observations.
-
-Uses the project's recorded week_start/week_end, not ISO epidemiological weeks.
-Province boundaries are required for a choropleth; no fabricated shapes.
-"""
 from __future__ import annotations
 import json
 import os
