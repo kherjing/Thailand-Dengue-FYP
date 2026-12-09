@@ -1,7 +1,3 @@
-"""Read-only artifact gateway for existing Streamlit page datasets.
-
-Explicit allowlist only; no caller-controlled file paths, training or writes.
-"""
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from backend import github_source as source
@@ -26,7 +22,7 @@ CSV_ARTIFACTS = {
     "test_predictions": "artifacts_fyp/five_ml_model_training/predictions_2025.csv",
     "risk_confusion": "data/reports/risk_evaluation_2025/confusion_matrix_2025.csv",
     "risk_predictions": "data/reports/risk_evaluation_2025/risk_predictions_2025.csv",
-    "official_ddc_summary": "data/raw/thailand_ddc_official_summary.csv",
+    "official_ddc_summary": "data/recent/thailand_ddc_official_summary.csv",
 }
 JSON_ARTIFACTS = {
     "model_metadata": "artifacts_fyp/five_ml_model_training/selected_model_metadata.json",

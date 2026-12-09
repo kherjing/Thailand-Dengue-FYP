@@ -121,7 +121,7 @@ ARTIFACT_KEYS = {
     "artifacts_fyp/five_ml_model_training/predictions_2025.csv": "test_predictions",
     "data/reports/risk_evaluation_2025/confusion_matrix_2025.csv": "risk_confusion",
     "data/reports/risk_evaluation_2025/risk_predictions_2025.csv": "risk_predictions",
-    "data/raw/thailand_ddc_official_summary.csv": "official_ddc_summary",
+    "data/recent/thailand_ddc_official_summary.csv": "official_ddc_summary",
     "artifacts_fyp/five_ml_model_training/selected_model_metadata.json": "model_metadata",
     "data/reports/risk_evaluation_2025/risk_metrics_2025.json": "risk_metrics",
     "data/processed/weekly_pipeline_manifest.json": "manifest",
