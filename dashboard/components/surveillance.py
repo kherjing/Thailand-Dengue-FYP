@@ -1048,7 +1048,7 @@ def page_forecast_map(risk):
     # Previous order restored: filters above KPI cards.
     region_opts=['All Regions']+(sorted(risk.health_region.dropna().astype(str).unique().tolist(), key=lambda v:(0,int(float(v))) if v.replace('.','',1).isdigit() else (1,v))
                                 if 'health_region' in risk else [])
-    f1,f3,f4=st.columns([1.15,.9,1.1,1.15],gap='small')
+    f1,f3,f4=st.columns([1.15,1.1,1.15],gap='small')
     with f1: st.selectbox('Forecast week',[start],disabled=True,key='risk_issue_week')
     # with f2: st.selectbox('Horizon',['1 week'],disabled=True,key='risk_horizon')
     with f3: region=st.selectbox('Health Region',region_opts,key='risk_region')
