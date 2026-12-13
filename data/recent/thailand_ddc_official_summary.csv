@@ -1,5 +1,4 @@
 ﻿year,week,week_start,week_end,weekly_new_cases,source_url,recorded_at
-<<<<<<< HEAD
 2026,1,2026-01-01,2026-01-03,107,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-04T21:59:56+07:00
 2026,2,2026-01-04,2026-01-10,676,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-04T22:03:06+07:00
 2026,3,2026-01-11,2026-01-17,461,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-04T22:06:18+07:00
@@ -48,7 +47,4 @@
 2026,46,2026-11-08,2026-11-14,1510,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-05T01:14:53+07:00
 2026,47,2026-11-15,2026-11-21,1501,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-04T21:46:12+07:00
 2026,48,2026-11-22,2026-11-28,1517,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-04T21:49:22+07:00
-2026,49,2026-11-29,2026-12-05,1590,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-06T20:37:32+07:00
-=======
 2026,49,2026-11-29,2026-12-05,1590,https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS_Public_Weekly_Situation/sheet3?:showVizHome=no&:toolbar=yes&:embed=no,2026-12-06T20:58:10+07:00
->>>>>>> f864c2907e1d0a45685eb52f4cbea9c669883617
