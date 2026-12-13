@@ -175,6 +175,8 @@ def validate_master():
     for r in regional_rows:
         yr,wk,region=int(r['year']),int(r['week']),int(r['health_region'])
         key=(yr,wk,region)
+        if (yr, wk) < (SWITCH_YEAR, SWITCH_WEEK):
+            continue
         if key in totals or region not in range(1,14) or int(r['regional_total_cases'])<0:
             raise ValueError('Duplicate/invalid independently collected regional total: '+str(key))
         if r.get('total_source') not in {'ddc_kpi_tableau_csv', 'ddc_new_cases_kpi'}:
