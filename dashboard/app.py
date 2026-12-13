@@ -422,8 +422,8 @@ SECTION_DESCRIPTIONS = {
         'Compare earlier reported or estimated dengue cases with the forecast for the selected province. Adjust the historical-weeks slider to explore past trends.',
     'Risk boundaries for selected province':
         'See the province-specific P50 and P75 incidence thresholds used to assign Low, Moderate, and High relative risk.',
-    'Province incidence trend':
-        'Track how weekly dengue incidence per 100,000 residents has changed in the selected province. Historical estimates are included where reports are incomplete.',
+    # 'Province incidence trend':
+    #     'Track how weekly dengue incidence per 100,000 residents has changed in the selected province. Historical estimates are included where reports are incomplete.',
     'Compare provinces':
         'Select up to five provinces to compare historical dengue incidence on a common per-100,000 population scale.',
     'Weather and recent dengue cases':
@@ -882,8 +882,8 @@ elif page=='Province Analytics':
                 if 'cases_for_forecasting' in hd: hd['cases_plot']=pd.to_numeric(hd.cases_for_forecasting,errors='coerce')
                 elif 'dengue_cases' in hd: hd['cases_plot']=pd.to_numeric(hd.dengue_cases,errors='coerce')
                 else: hd['cases_plot']=np.nan
-                num_weeks=st.slider('Historical weeks shown',12,52,26,2)
-                view=hd.tail(num_weeks)
+                # Display the latest 26 historical reporting weeks
+                view = hd.tail(26)
                 fig=go.Figure()
                 if 'case_origin' in view:
                     for origin,part in view.groupby('case_origin'):
@@ -967,16 +967,16 @@ elif page=='Province Analytics':
         st.info('Valid provincial risk thresholds are not available for this forecast.')
     st.caption('Risk uses the current year population where available; 2026 may use 2025 as a documented proxy.')
 
-    section('Province incidence trend', 'Population proxy is used for 2026 unless current provincial denominators are available.')
-    if history is not None and 'population_denominator' in pr.index:
-        den=pd.to_numeric(pr.get('population_denominator'),errors='coerce')
-        if pd.notna(den) and den>0 and 'hd' in locals() and not hd.empty:
-            recent=hd.tail(52).copy()
-            recent['incidence_per_100k']=recent.cases_plot/den*100000
-            fig=px.line(recent,x='week_start',y='incidence_per_100k',markers=True,
-                        labels={'incidence_per_100k':'Incidence /100k','week_start':'Reporting week'})
-            st.plotly_chart(set_chart(fig,280),use_container_width=True)
-            st.caption(f'Historical 2026 incidences use the {int(pr.get("population_year",2025))} population proxy for visualization; estimated dengue records are included and remain estimated.')
+    # section('Province incidence trend', 'Population proxy is used for 2026 unless current provincial denominators are available.')
+    # if history is not None and 'population_denominator' in pr.index:
+    #     den=pd.to_numeric(pr.get('population_denominator'),errors='coerce')
+    #     if pd.notna(den) and den>0 and 'hd' in locals() and not hd.empty:
+    #         recent=hd.tail(52).copy()
+    #         recent['incidence_per_100k']=recent.cases_plot/den*100000
+    #         fig=px.line(recent,x='week_start',y='incidence_per_100k',markers=True,
+    #                     labels={'incidence_per_100k':'Incidence /100k','week_start':'Reporting week'})
+    #         st.plotly_chart(set_chart(fig,280),use_container_width=True)
+    #         st.caption(f'Historical 2026 incidences use the {int(pr.get("population_year",2025))} population proxy for visualization; estimated dengue records are included and remain estimated.')
     section('Compare provinces', 'Weekly incidence normalized using each province’s forecast population denominator.')
     chosen=st.multiselect('Comparison provinces',options,default=[province],max_selections=5,key='analytics_compare')
     if history is not None and chosen and 'cases_for_forecasting' in history:
@@ -1287,7 +1287,7 @@ elif page == 'Model Performance':
             )
     st.html("""<div class="mp-note"><b>Evaluation:</b> The 2022–2024 CV MAE summarises
       expanding-window validation used for model selection. The 2025 test was held out.
-      MAE and RMSE measure <b>case-count error</b>, not classification accuracy.</div>""")
+      MAE and RMSE measure <b>case-count error</b>.</div>""")
 
     # Focus the page on LightGBM predictions only.
     section('Actual vs predicted · 2025')
@@ -1378,7 +1378,46 @@ elif page == 'Model Performance':
         <div class="mp-risk-col">
           <div class="mp-risk-kicker">01 / Incidence calculation</div>
           <div class="mp-risk-title">Convert predicted cases to incidence</div>
-          <div class="mp-risk-formula"><span class="mp-risk-math">Predicted cases</span><br><span class="mp-risk-math" style="display:inline-block;border-top:1.6px solid #e9f2ff;padding-top:5px">Population</span> × 100,000</div>
+          
+            <div class="mp-risk-formula"
+                style="display:flex; align-items:center; gap:12px; margin:18px 0;">
+
+            <span style="
+                display:inline-flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                color:#e9f2ff;
+                font-size:20px;
+                line-height:1.4;
+            ">
+                <span style="
+                    display:block;
+                    width:100%;
+                    padding:0 12px 6px;
+                    border-bottom:1.6px solid #e9f2ff;
+                    text-align:center;
+                    white-space:nowrap;
+                    box-sizing:border-box;
+                ">
+                Predicted cases
+                </span>
+
+                <span style="padding-top:6px; text-align:center;">
+                Population
+                </span>
+            </span>
+
+            <span style="
+                color:#e9f2ff;
+                font-size:20px;
+                white-space:nowrap;
+            ">
+                × 100,000
+            </span>
+
+            </div>
+
           <div class="mp-risk-muted">Weekly cases per 100,000 residents.</div>
         </div>
         <div class="mp-risk-col">

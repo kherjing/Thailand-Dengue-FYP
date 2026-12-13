@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ﻿year,week,week_start,week_end,health_region,regional_total_cases,total_source
 2026,1,2026-01-01,2026-01-03,1,5,ddc_kpi_tableau_csv
 2026,1,2026-01-01,2026-01-03,2,0,ddc_kpi_tableau_csv
@@ -624,21 +623,6 @@
 2026,48,2026-11-22,2026-11-28,11,139,ddc_kpi_tableau_csv
 2026,48,2026-11-22,2026-11-28,12,270,ddc_kpi_tableau_csv
 2026,48,2026-11-22,2026-11-28,13,382,ddc_kpi_tableau_csv
-=======
-﻿year,week,week_start,week_end,health_region,regional_total_cases,total_source
-2026,48,2026-11-22,2026-11-28,1,47,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,2,26,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,3,18,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,4,126,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,5,212,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,6,205,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,7,28,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,8,7,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,9,40,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,10,16,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,11,139,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,12,270,ddc_kpi_tableau_csv
-2026,48,2026-11-22,2026-11-28,13,382,ddc_kpi_tableau_csv
 2026,49,2026-11-29,2026-12-05,1,41,ddc_kpi_tableau_csv
 2026,49,2026-11-29,2026-12-05,2,23,ddc_kpi_tableau_csv
 2026,49,2026-11-29,2026-12-05,3,9,ddc_kpi_tableau_csv
@@ -652,4 +636,3 @@
 2026,49,2026-11-29,2026-12-05,11,118,ddc_kpi_tableau_csv
 2026,49,2026-11-29,2026-12-05,12,242,ddc_kpi_tableau_csv
 2026,49,2026-11-29,2026-12-05,13,450,ddc_kpi_tableau_csv
->>>>>>> f864c2907e1d0a45685eb52f4cbea9c669883617

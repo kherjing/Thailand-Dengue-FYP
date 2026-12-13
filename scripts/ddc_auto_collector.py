@@ -438,7 +438,17 @@ def write_regional_master(rows, year, week):
     old = []
     if path.exists():
         with path.open(encoding='utf-8-sig', newline='') as f:
-            old = list(csv.DictReader(f))
+            reader = csv.DictReader(f)
+            if reader.fieldnames != REGION_FIELDS:
+                raise ValueError(
+                    f'Invalid regional master header: {reader.fieldnames!r}. '
+                    'Check for unresolved Git merge conflict markers (<<<<<<<, =======, >>>>>>>). '
+                    'Regional master was not overwritten.'
+                )
+            old = list(reader)
+        for line_no, record in enumerate(old, 2):
+            if None in record or any(not str(record.get(k) or '').strip() for k in REGION_FIELDS):
+                raise ValueError(f'Malformed regional master row {line_no}: {record!r}')
     old = [r for r in old if (str(r['year']), str(r['week'])) != (str(year), str(week))]
     old.extend(rows)
     old.sort(key=lambda r: (int(r['year']), int(r['week']), int(r['health_region'])))
