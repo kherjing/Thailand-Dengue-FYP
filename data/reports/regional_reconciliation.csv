@@ -25,3 +25,16 @@
 2026,49,2026-11-29,11,118,104,14,5,2,historical_weekly_share_rank_conflict,114,4,False,False
 2026,49,2026-11-29,12,242,214,28,5,2,historical_weekly_share_rank_conflict,228,14,False,False
 2026,49,2026-11-29,13,450,450,0,1,0,none_needed,450,0,False,True
+2026,50,2026-12-06,1,32,31,1,5,3,assumed_zero_top5_unallocated,31,1,False,False
+2026,50,2026-12-06,2,14,14,0,5,0,none_needed,14,0,False,True
+2026,50,2026-12-06,3,22,22,0,5,0,none_needed,22,0,False,True
+2026,50,2026-12-06,4,101,95,6,5,3,assumed_zero_top5_unallocated,95,6,False,False
+2026,50,2026-12-06,5,171,146,25,5,3,historical_weekly_share_rank_conflict,167,4,False,False
+2026,50,2026-12-06,6,208,204,4,5,3,historical_weekly_share,208,0,False,True
+2026,50,2026-12-06,7,33,33,0,4,0,none_needed,33,0,False,True
+2026,50,2026-12-06,8,12,10,2,5,2,assumed_zero_top5_unallocated,10,2,False,False
+2026,50,2026-12-06,9,19,19,0,4,0,none_needed,19,0,False,True
+2026,50,2026-12-06,10,15,15,0,5,0,none_needed,15,0,False,True
+2026,50,2026-12-06,11,109,96,13,5,2,historical_weekly_share_rank_conflict,100,9,False,False
+2026,50,2026-12-06,12,255,215,40,5,2,historical_weekly_share_rank_conflict,229,26,False,False
+2026,50,2026-12-06,13,344,344,0,1,0,none_needed,344,0,False,True

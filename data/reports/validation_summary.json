@@ -2,7 +2,7 @@
   "passed": true,
   "errors": [],
   "warnings": [
-    "3 region-week KPI conflicts (Top-5 sum > official total); original counts preserved, missing provinces handled downstream. Details: [{'year': 2026, 'week': 48, 'health_region': 1, 'observed_cases': 49.0, 'region_total': 47.0}, {'year': 2026, 'week': 48, 'health_region': 9, 'observed_cases': 41.0, 'region_total': 40.0}, {'year': 2026, 'week': 48, 'health_region': 13, 'observed_cases': 398.0, 'region_total': 382.0}]",
+    "3 region-week KPI conflicts (Top-5 sum > official total); original counts preserved, missing provinces handled downstream. Details: [{'year': 2026, 'week': 48, 'health_region': 1, 'observed_cases': 49.0, 'region_total': 47}, {'year': 2026, 'week': 48, 'health_region': 9, 'observed_cases': 41.0, 'region_total': 40}, {'year': 2026, 'week': 48, 'health_region': 13, 'observed_cases': 398.0, 'region_total': 382}]",
     "Unlisted DDC provinces are unknown, not zero"
   ],
   "weeks": 14,
