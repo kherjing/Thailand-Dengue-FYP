@@ -101,6 +101,22 @@ jobs:
         run: |
           python -u scripts/ddc_auto_collector.py
 
+      - name: Check DDC CSV files for merge conflicts
+        shell: bash
+        run: |
+          echo "Checking DDC CSV files..."
+
+          if grep -R -n -E \
+            --include='*.csv' \
+            '^(<<<<<<< |=======|>>>>>>> )' \
+            data/recent scripts/ddc_selenium_output; then
+
+            echo "::error::Git merge conflict markers detected."
+            exit 1
+          fi
+
+          echo "CSV conflict check passed."
+
       # STEP 9 - Check and publish extracted data
       - name: Validate and publish DDC data
         run: |
