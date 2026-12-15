@@ -1,4 +1,4 @@
-Thailand Dengue Forecasting - How to Run
+Thailand Dengue Forecasting
 
 1. Download the project
 
@@ -35,12 +35,3 @@ Open Terminal 2 in the project folder and run:
 
 Dashboard URL: http://localhost:8501
 Keep Terminal 2 open.
-
-6. Stop the application
-
-Press Ctrl + C in both terminals.
-
-Notes:
-- An internet connection may be required to retrieve updated data from GitHub.
-- You do not need to retrain the model just to open the dashboard.
-- The weekly data collection and forecasting jobs are configured in GitHub Actions.
